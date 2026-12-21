@@ -14,7 +14,7 @@ from .config import (
     TELEGRAM_TOKEN, TG_API_HASH, TOP_K, TZ,
 )
 from .hours import has_hours, hours_rule, legacy_hours, open_status
-from .search import KHMER_RE, PLACE_NAMES_KH, about_food, detect_lang, parse_query_filters, place_count
+from .search import BKK1, KHMER_RE, PLACE_NAMES_KH, about_food, detect_lang, parse_query_filters, place_count
 
 log = logging.getLogger("food_search.llm")
 
@@ -59,7 +59,7 @@ LEAD_TEXT = {
            "open_late": "open late", "under": "under ${v}", "at_most": "up to ${v}", "rated": "rated {v}+", "near_me": "closest first",
            "near": "closest to {name} first", "end": ".", "named": "Here it is: {name}.",
            "count": "{n} places", "phones": "{k} with a phone number", "all_phones": "all with a phone number",
-           "closest": " The closest is {name}, {d} away.",
+           "closest": " The closest is {name}, {d} in a straight line.",
            "named_many": "I found {k} places called “{what}”:",
            "relaxed": "Nothing matched {what}, so I left that out. ",
            "retried": "Nothing matched “{q}”, so I searched for “{v}” instead. ",
@@ -69,7 +69,7 @@ LEAD_TEXT = {
            "open_late": "បើកយប់", "under": "ក្រោម ${v}", "at_most": "មិនលើស ${v}", "rated": "ពិន្ទុ {v}+", "near_me": "ជិតខ្ញុំមុន",
            "near": "ជិត {name} មុន", "end": "។", "named": "នេះគឺ {name}។",
            "count": "{n} កន្លែង", "phones": "{k} មានលេខទូរស័ព្ទ", "all_phones": "ទាំងអស់មានលេខទូរស័ព្ទ",
-           "closest": " ជិតបំផុតគឺ {name} ចម្ងាយ {d}។",
+           "closest": " ជិតបំផុតគឺ {name} ចម្ងាយ {d} តាមបន្ទាត់ត្រង់។",
            "named_many": "ខ្ញុំរកឃើញ {k} កន្លែងឈ្មោះ “{what}”៖",
            "relaxed": "គ្មានហាង{what}ទេ ដូច្នេះខ្ញុំបានដកលក្ខខណ្ឌនោះចេញ។ ",
            "retried": "គ្មានលទ្ធផលសម្រាប់ “{q}” ទេ ដូច្នេះខ្ញុំបានស្វែងរក “{v}” ជំនួសវិញ។ ",
@@ -179,7 +179,8 @@ def format_cards(results, lang="en", max_items=TOP_K) -> str:
         bits = [fmt_price(r.price_usd), f"★ {r.rating:.1f}" if pd.notna(r.rating) else "★ n/a",
                 r.area, fmt_place_hours(r)]
         if pd.notna(getattr(r, "distance_km", np.nan)):
-            bits.append(f"{r.distance_km:.1f} km away")
+            label = "តាមបន្ទាត់ត្រង់" if lang == "kh" else "straight line"
+            bits.append(f"{r.distance_km:.1f} km ({label})")
         lines.append(f"{i}. {r.name} — {dish}\n   " + " · ".join(bits))
     return "\n".join(lines)
 
@@ -242,7 +243,8 @@ def build_prompt(query, results, lang="en") -> str:
         "  * a yes/no question (\"is there vegan food in Toul Kork?\"): start with yes or no.\n"
         "- Never invent restaurants, prices, opening hours or other facts. Mention a value only if it is in RESULTS.\n"
         "- Do not mention missing information (unknown prices, hours or ratings) unless the question asks about it.\n"
-        "- If the question says near me / near a place, prefer the closest places and give their distance.\n"
+        "- If the question says near me / near a place, prefer the closest places and give their straight-line distance.\n"
+        "- For travel distance or time, refer the user to Google Maps.\n"
         "- Use only facts that are written in RESULTS: no opinions about taste, quality or popularity.\n"
         "- If none of the RESULTS fit the question, say clearly that nothing matches.\n"
         "- \"delivery\" lists the delivery apps (Foodpanda, Grab) where the place was found; \"not found in our data\" means "
@@ -670,12 +672,14 @@ def carry_context(query, last_query, message=None) -> str:
     'cheaper ones' after 'pizza near me' -> 'pizza cheap near me'; after 'pizza in Toul Kork' -> '... in Toul Kork'.
     message = the user's own words: a place the model added to its rewrite ("kuy teav cheap Phnom Penh" for "any
     cheaper ones?") is not the user's, so the previous search's place is kept instead."""
+    _, said = parse_query_filters(message) if message else (None, None)
+    if said and said.get("area") == BKK1 and parse_query_filters(query)[1].get("area") != BKK1:
+        return message   # keep the user's sangkat if the model rewrites it as the parent district
     if not last_query:
         return query
     # "cheap" is a filter the search understands. Before reading the places: in "... near CADT cheaper" the word
     # would be read as part of the place. "cheaper than $2" keeps its price.
     query = re.sub(r"\bcheaper\b(?!\s+than\b)", "cheap", query, flags=re.I)
-    _, said = parse_query_filters(message) if message else (None, None)
     _, wrote = parse_query_filters(query)
     if said is not None and not (said.get("near") or said.get("area") or said.get("city")):
         for name in (wrote.get("near"), wrote.get("area"), wrote.get("city")):
@@ -907,7 +911,7 @@ def place_facts(n, r, hour_now) -> str:
     items = menu_items(r)
     menu_str = ", ".join(menu_line(it, "en") for it in items[:8])
     return (f"{n}. name: {name_val} | food: {food} | type: {kinds} | area: {area_val or NOT_IN_DATA}"
-            f" | distance: {'unknown' if pd.isna(d) else (f'{round(d * 100) * 10:.0f} m' if d < 1 else f'{d:.1f} km')}"
+            f" | straight-line distance: {'unknown' if pd.isna(d) else (f'{round(d * 100) * 10:.0f} m' if d < 1 else f'{d:.1f} km')}"
             f" | opening hours: {hours} | price: {fmt_price(price_val) if pd.notna(price_val) else NOT_IN_DATA}"
             f" | menu: {menu_str or NOT_IN_DATA} | stored menu items: {len(items) if items else NOT_IN_DATA}"
             f" | delivery: {delivery_text(r)}"
@@ -964,7 +968,7 @@ SUPERLATIVE_RE = re.compile(r"\b(cheapest|closest|nearest|best rated|highest rat
                             r"ថោកជាងគេ|ជិតជាងគេ|ថ្លៃជាងគេ", re.I)
 WHICH_RE = re.compile(r"\b(which|who has|is there one|are any|any of them)\b|មួយណា|ណាមួយ|ហាងណា", re.I)
 LABELS = {
-    "en": {"place": "Place", "food": "Food", "menu": "Menu", "price": "Price", "hours": "Hours", "distance": "Distance",
+    "en": {"place": "Place", "food": "Food", "menu": "Menu", "price": "Price", "hours": "Hours", "distance": "Straight-line distance",
            "area": "Area", "phone": "Phone", "link": "Page", "rating": "Rating", "delivery": "Delivery platform",
            "unknown": "not in our data",
            "open": "open now", "closed": "closed now", "dash": "— = not in our data",
@@ -978,7 +982,7 @@ LABELS = {
            "all_same": "All {k} places share one {what}: {v}",
            "menu_more": "+{k} more", "menu_full": "Send “menu of {n}” to see a whole menu.",
            "which": "Which place's menu? Send its number or name, e.g. “menu of 2”."},
-    "kh": {"place": "ហាង", "food": "ម្ហូប", "menu": "ម៉ឺនុយ", "price": "តម្លៃ", "hours": "ម៉ោងបើក", "distance": "ចម្ងាយ",
+    "kh": {"place": "ហាង", "food": "ម្ហូប", "menu": "ម៉ឺនុយ", "price": "តម្លៃ", "hours": "ម៉ោងបើក", "distance": "ចម្ងាយតាមបន្ទាត់ត្រង់",
            "area": "ទីតាំង", "phone": "ទូរស័ព្ទ", "link": "ទំព័រ", "rating": "ការវាយតម្លៃ", "delivery": "កម្មវិធីដឹកជញ្ជូន",
            "unknown": "មិនមានក្នុងទិន្នន័យ",
            "open": "កំពុងបើក", "closed": "បិទហើយ", "dash": "— = មិនមានក្នុងទិន្នន័យ",
@@ -1197,8 +1201,8 @@ OPEN_Q_RE = re.compile(r"\b(is|are)\b.*\bopen\b|\bopen (now|today|tonight|right 
                        r"បើកនៅ", re.I)
 FACT_TEXT = {
     "en": {"open_yes": "Yes, {p} is open now ({v}).", "open_no": "No, {p} is closed now. Its hours are {v}.",
-           "hours": "{p} is open {v}.", "price": "{p}: about {v}.", "phone": "{p}: {v}", "distance": "{p} is {v} away.",
-           "distance_from": "{p} is {v} from {o}.",
+           "hours": "{p} is open {v}.", "price": "{p}: about {v}.", "phone": "{p}: {v}", "distance": "{p} is {v} away in a straight line.",
+           "distance_from": "{p} is {v} from {o} in a straight line.",
            "area": "{p} is in {v}.", "link": "{p}: {v}", "rating": "{p} is rated {v}.", "food": "{p} serves {v}.",
            "delivery": "Yes, {p} delivers: order on {v}.",
            "unknown": "Our data has no {what} for {p}.",
@@ -1207,8 +1211,8 @@ FACT_TEXT = {
            "no_xy": "Our data has no map location for {p}, so I can't tell the distance.",
            "try_page": " Their {link} may have it.", "try_phone": " You could call them: {phone}."},
     "kh": {"open_yes": "បាទ {p} កំពុងបើក ({v})។", "open_no": "ទេ {p} បិទហើយ។ ម៉ោងបើក៖ {v}។",
-           "hours": "{p} បើក {v}។", "price": "{p}៖ ប្រហែល {v}។", "phone": "{p}៖ {v}", "distance": "{p} ឆ្ងាយ {v}។",
-           "distance_from": "{p} ឆ្ងាយពី {o} {v}។",
+           "hours": "{p} បើក {v}។", "price": "{p}៖ ប្រហែល {v}។", "phone": "{p}៖ {v}", "distance": "{p} ឆ្ងាយ {v} តាមបន្ទាត់ត្រង់។",
+           "distance_from": "{p} ឆ្ងាយពី {o} {v} តាមបន្ទាត់ត្រង់។",
            "area": "{p} នៅ {v}។", "link": "{p}៖ {v}", "rating": "{p} ទទួលបាន {v}។", "food": "{p} លក់ {v}។",
            "delivery": "បាទ {p} មានសេវាដឹកជញ្ជូន៖ កុម្ម៉ង់តាម {v}។",
            "unknown": "ទិន្នន័យរបស់យើងមិនមាន{what}សម្រាប់ {p} ទេ។",
@@ -1254,7 +1258,7 @@ def fact_sentence(message, fields, n, r, lang, hour_now, places):
 EXPENSIVE_RE = re.compile(r"\b(most expensive|priciest|highest price)\b|ថ្លៃជាងគេ", re.I)
 WHICH_TEXT = {
     "en": {"price_min": "{w} {be} the cheapest, about {v}.", "price_max": "{w} {be} the most expensive, about {v}.",
-           "price_all": "They all cost about {v}.", "distance": "{w} {be} the closest, {v} away.",
+           "price_all": "They all cost about {v}.", "distance": "{w} {be} the closest, {v} in a straight line.",
            "rating": "{w} {be} the best rated, {v}.", "rating_all": "They are all rated {v}.",
            "many": "{k} places tie at {v}: number {nums}.", "open": "Open now: {w}.",
            "open_many": "{k} of them are open now: number {nums}.",
@@ -1263,7 +1267,7 @@ WHICH_TEXT = {
            "has_many": "{k} of them have a {what} in our data: number {nums}.", "is": "is", "are": "are",
            "have1": "has", "have2": "have"},
     "kh": {"price_min": "{w} ថោកជាងគេ ប្រហែល {v}។", "price_max": "{w} ថ្លៃជាងគេ ប្រហែល {v}។",
-           "price_all": "ហាងទាំងអស់មានតម្លៃប្រហែល {v}។", "distance": "{w} ជិតជាងគេ ចម្ងាយ {v}។",
+           "price_all": "ហាងទាំងអស់មានតម្លៃប្រហែល {v}។", "distance": "{w} ជិតជាងគេ ចម្ងាយ {v} តាមបន្ទាត់ត្រង់។",
            "rating": "{w} ទទួលបានការវាយតម្លៃខ្ពស់ជាងគេ {v}។", "rating_all": "ហាងទាំងអស់ទទួលបាន {v}។",
            "many": "ហាង {k} កន្លែងស្មើគ្នា {v}៖ លេខ {nums}។", "open": "កំពុងបើក៖ {w}។",
            "open_many": "ហាង {k} កន្លែងកំពុងបើក៖ លេខ {nums}។",
@@ -1425,6 +1429,7 @@ def answer_followup(message, history, places, numbers=None, model_id=None, now=N
         "\"1. Costa\".\n"
         "- If the question asks which place fits (cheapest, closest, open now…), name the place(s) that fit and the "
         "one value that shows it.\n"
+        "- Label distances as straight-line distances. For travel distance or time, refer the user to Google Maps.\n"
         "- If PLACES does not have the fact (\"not in our data\"), say that in one sentence and suggest one next "
         "step (call them, check their page, or search again).\n"
         "- \"delivery\" lists the delivery apps (Foodpanda, Grab) where the place was found. If it says \"not found in our "

@@ -213,6 +213,7 @@ export function useChat({
     const reply: ChatResponse = taken >= all.length
       ? { kind: "chat", query, lang, provider: "facts", results: [], filters: {}, answer: lineIn(lang, "noMore", { q: searched }) }
       : { kind: "search", query, lang, provider: "facts", filters: {}, suggestions: source.data.suggestions,
+          retry_note: source.data.retry_note,
           answer: lineIn(lang, "moreLead", { from: numbers[taken], to: numbers[Math.min(taken + PLACE_PAGE, all.length) - 1],
                                               total: numbers[all.length - 1], q: searched }),
           results: all.slice(taken), numbers: numbers.slice(taken) };

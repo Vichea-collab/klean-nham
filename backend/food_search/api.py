@@ -30,7 +30,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
-from urllib.parse import parse_qsl
+from urllib.parse import parse_qsl, urlencode
 
 import numpy as np
 import pandas as pd
@@ -208,6 +208,9 @@ def place_json(r, lang, hour_now) -> dict:
     source_url = str(r["source_url"] if isinstance(r, (pd.Series, dict)) else getattr(r, "source_url", "") or "").strip()
     phone = str(r["phone_public"] if isinstance(r, (pd.Series, dict)) else getattr(r, "phone_public", "") or "").strip()
     page_url = str(r["page_url"] if isinstance(r, (pd.Series, dict)) else getattr(r, "page_url", "") or "").strip()
+    destination = f"{name_val} {city_val}".strip()
+    if pd.notna(lat_val) and pd.notna(lng_val):
+        destination = f"{lat_val:.6f},{lng_val:.6f}"
 
     # Parse menu items for place card display
     menu_raw = r.get("menu", "") if isinstance(r, (pd.Series, dict)) else getattr(r, "menu", "")
@@ -248,6 +251,7 @@ def place_json(r, lang, hour_now) -> dict:
         "open_now": open_status(r, hour_now),
         "distance_km": num(r.get("distance_km", np.nan) if isinstance(r, (pd.Series, dict)) else getattr(r, "distance_km", np.nan)),
         "maps_url": maps_url(lat_val, lng_val, name_val, city_val),
+        "directions_url": "https://www.google.com/maps/dir/?" + urlencode({"api": 1, "destination": destination}),
         "phone": phone if phone and phone.lower() != "nan" else None,
         "source": SOURCE_LABELS.get(source.lower(), source.capitalize()) if source and source.lower() != "nan" else None,
         "source_url": source_url if source_url.startswith(("http://", "https://")) else None,
@@ -474,7 +478,8 @@ def more_reply(body, query, lang, user_loc) -> dict:
         return {**base, "answer": t["none"].format(q=body.last_query)}
     return {**base, "kind": "search", "answer": t["more"].format(n=len(rest), q=body.last_query),
             "numbers": list(range(shown + 1, shown + 1 + len(rest))), "results": places_json(rest, lang),
-            "origin": out["origin"], "suggestions": next_questions("search", body.last_query, lang, places_json(rest, lang),
+            "origin": out["origin"], "retry_note": retry_note(results, lang).strip() or None,
+            "suggestions": next_questions("search", body.last_query, lang, places_json(rest, lang),
                                                                   parse_query_filters(body.last_query)[1])}
 
 
@@ -565,6 +570,7 @@ async def answer_chat(body: ChatRequest, request: Request):
         "no_match": no_match(lang, results) if len(results) == 0 else None,
         "origin": out["origin"],
         "filters": {k: v for k, v in results.attrs.get("filters", {}).items() if k != "near"},
+        "retry_note": retry_note(results, lang).strip() or None,
         "unverified_note": unverified_note(results, lang) or None,              # e.g. "under $5" with no prices in the data
         "results": cards,
         "suggestions": next_questions("search", search_query, lang, cards, parse_query_filters(search_query)[1]),

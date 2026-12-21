@@ -1,0 +1,16 @@
+[
+  {"query": "Cambodian cooking and cuisine", "intent": "An overview of Cambodian cuisine and its characteristic ingredients.", "relevance": {"Cambodian cuisine": 2, "Kroeung": 1, "Prahok": 1}},
+  {"query": "Khmer steamed fish curry", "intent": "The Cambodian steamed fish dish and its broader steamed curry family.", "relevance": {"Fish amok": 2, "Steamed curry": 1}},
+  {"query": "kuy teav Cambodian noodle soup", "intent": "The Cambodian soup kuy teav and its noodles.", "relevance": {"Kuyteav": 2, "Rice noodles": 1}},
+  {"query": "Khmer fermented fish paste prahok", "intent": "Prahok itself and a Cambodian dish built around it.", "relevance": {"Prahok": 2, "Prahok ktis": 1}},
+  {"query": "aromatic paste for Cambodian curries", "intent": "Cambodian kroeung and curries that use it.", "relevance": {"Kroeung": 2, "Fish amok": 1, "Saraman curry": 1}},
+  {"query": "Cambodian breakfast grilled pork rice", "intent": "The Cambodian pork and rice breakfast dish.", "relevance": {"Bay sach chruk": 2}},
+  {"query": "Khmer sour soup", "intent": "Cambodian sour soup and its coconut-milk variant.", "relevance": {"Samlor machu": 2, "Samlor machu ktis": 2}},
+  {"query": "Khmer fermented rice noodles num banh chok", "intent": "Num banhchok and the general rice noodle category.", "relevance": {"Num banhchok": 2, "Rice noodles": 1}},
+  {"query": "Cambodian sticky rice cakes wrapped in banana leaves", "intent": "Wrapped Cambodian rice cakes. Bamboo-cooked rice and rice itself give context.", "relevance": {"Num ansom": 2, "Num kom": 2, "Sticky rice in bamboo": 1, "Glutinous rice": 1}},
+  {"query": "pepper from Kampot Cambodia", "intent": "The Cambodian geographical indication for pepper.", "relevance": {"Kampot pepper": 2}},
+  {"query": "noodle soups in Southeast Asia", "intent": "Representative noodle soups across the region.", "relevance": {"Kuyteav": 2, "Pho": 2, "Laksa": 2, "Rice noodles": 1}},
+  {"query": "Thai hot sour soup", "intent": "The Thai hot-and-sour soup and its cuisine context.", "relevance": {"Tom yum": 2, "Thai cuisine": 1}},
+  {"query": "Cambodian mixed vegetable stew", "intent": "Samlar kako and the Cambodian cuisine overview.", "relevance": {"Samlar kako": 2, "Cambodian cuisine": 1}},
+  {"query": "fermented seafood condiments", "intent": "Fermented fish paste, fish sauce and shrimp paste as condiments.", "relevance": {"Prahok": 2, "Fish sauce": 2, "Shrimp paste": 2, "Prahok ktis": 1}}
+]

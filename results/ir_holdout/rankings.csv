@@ -1,9 +1,14 @@
 query_id,method,rank,place_id
 H01,BM25 + fuzzy,1,fp-fyiw
-H01,BM25 + fuzzy,2,fp-r2w2
-H01,BM25 + fuzzy,3,fp-vwqf
-H01,BM25 + fuzzy,4,fp-c8xc
+H01,BM25 + fuzzy,2,fp-vwqf
+H01,BM25 + fuzzy,3,fp-c8xc
+H01,BM25 + fuzzy,4,fp-r2w2
 H01,BM25 + fuzzy,5,fp-sbkt
+H01,Hybrid,1,fp-eqlf
+H01,Hybrid,2,osm-n5615195872
+H01,Hybrid,3,fp-hqyz
+H01,Hybrid,4,overture-941e4b65-7be
+H01,Hybrid,5,overture-6c993e3f-23d
 H01,Hybrid + reranker,1,overture-7b9e78e1-7a7
 H01,Hybrid + reranker,2,overture-c7cd2afe-9dc
 H01,Hybrid + reranker,3,overture-6c993e3f-23d
@@ -14,6 +19,11 @@ H02,BM25 + fuzzy,2,overture-e7060e43-7c8
 H02,BM25 + fuzzy,3,fp-kd8a
 H02,BM25 + fuzzy,4,fp-jarx
 H02,BM25 + fuzzy,5,fp-hof7
+H02,Hybrid,1,fp-kbkd
+H02,Hybrid,2,fp-q81z
+H02,Hybrid,3,osm-n6041103985
+H02,Hybrid,4,overture-5a462de4-d02
+H02,Hybrid,5,overture-6551214b-d1c
 H02,Hybrid + reranker,1,overture-d9caa618-4ea
 H02,Hybrid + reranker,2,overture-6551214b-d1c
 H02,Hybrid + reranker,3,overture-e15058e5-5bd
@@ -24,6 +34,11 @@ H03,BM25 + fuzzy,2,fp-oxfe
 H03,BM25 + fuzzy,3,fp-uv1j
 H03,BM25 + fuzzy,4,fp-ex9n
 H03,BM25 + fuzzy,5,fp-u2sp
+H03,Hybrid,1,osm-n5271783722
+H03,Hybrid,2,fp-r5x1
+H03,Hybrid,3,overture-c61e34f8-cc2
+H03,Hybrid,4,overture-8c095081-d75
+H03,Hybrid,5,overture-fbe0c99d-7dc
 H03,Hybrid + reranker,1,overture-3fd648f7-261
 H03,Hybrid + reranker,2,overture-8c095081-d75
 H03,Hybrid + reranker,3,overture-c61e34f8-cc2
@@ -34,6 +49,11 @@ H04,BM25 + fuzzy,2,overture-ba1132bb-c75
 H04,BM25 + fuzzy,3,overture-92c0e324-f27
 H04,BM25 + fuzzy,4,overture-3444dca9-2f1
 H04,BM25 + fuzzy,5,overture-784d798a-0a7
+H04,Hybrid,1,overture-ba1132bb-c75
+H04,Hybrid,2,osm-n11273530625
+H04,Hybrid,3,overture-9d27a6ce-09c
+H04,Hybrid,4,fp-k4w6
+H04,Hybrid,5,fp-eqlf
 H04,Hybrid + reranker,1,overture-ba1132bb-c75
 H04,Hybrid + reranker,2,osm-n11273530625
 H04,Hybrid + reranker,3,overture-72624d4d-f46
@@ -43,7 +63,10 @@ H05,BM25 + fuzzy,1,fp-grex
 H05,BM25 + fuzzy,2,fp-td68
 H05,BM25 + fuzzy,3,overture-b84e2214-80c
 H05,BM25 + fuzzy,4,fp-ytpu
-H05,BM25 + fuzzy,5,overture-92c0e324-f27
+H05,BM25 + fuzzy,5,fp-mgse
+H05,Hybrid,1,fp-tl4f
+H05,Hybrid,2,fp-mgse
+H05,Hybrid,3,fp-gnwc
 H05,Hybrid + reranker,1,fp-mgse
 H05,Hybrid + reranker,2,fp-tl4f
 H05,Hybrid + reranker,3,fp-gnwc
@@ -52,6 +75,8 @@ H06,BM25 + fuzzy,2,canby-0016
 H06,BM25 + fuzzy,3,canby-0014
 H06,BM25 + fuzzy,4,fp-l63i
 H06,BM25 + fuzzy,5,fp-u1ry
+H06,Hybrid,1,fp-u1ry
+H06,Hybrid,2,overture-6279bc32-b0a
 H06,Hybrid + reranker,1,overture-6279bc32-b0a
 H06,Hybrid + reranker,2,fp-u1ry
 H07,BM25 + fuzzy,1,fp-u1ry
@@ -59,6 +84,9 @@ H07,BM25 + fuzzy,2,overture-6279bc32-b0a
 H07,BM25 + fuzzy,3,canby-0013
 H07,BM25 + fuzzy,4,canby-0016
 H07,BM25 + fuzzy,5,osm-n5456245822
+H07,Hybrid,1,osm-n5456245822
+H07,Hybrid,2,fp-lbid
+H07,Hybrid,3,fp-nlfi
 H07,Hybrid + reranker,1,osm-n5456245822
 H07,Hybrid + reranker,2,fp-lbid
 H07,Hybrid + reranker,3,fp-nlfi
@@ -67,6 +95,9 @@ H08,BM25 + fuzzy,2,overture-6279bc32-b0a
 H08,BM25 + fuzzy,3,canby-0013
 H08,BM25 + fuzzy,4,canby-0016
 H08,BM25 + fuzzy,5,osm-n5456245822
+H08,Hybrid,1,fp-kyq4
+H08,Hybrid,2,fp-adgd
+H08,Hybrid,3,fp-oxt8
 H08,Hybrid + reranker,1,fp-kyq4
 H08,Hybrid + reranker,2,fp-adgd
 H08,Hybrid + reranker,3,fp-oxt8
@@ -75,6 +106,11 @@ H09,BM25 + fuzzy,2,overture-e7060e43-7c8
 H09,BM25 + fuzzy,3,fp-kd8a
 H09,BM25 + fuzzy,4,fp-jarx
 H09,BM25 + fuzzy,5,fp-hof7
+H09,Hybrid,1,fp-eqlf
+H09,Hybrid,2,fp-hqyz
+H09,Hybrid,3,fp-ef38
+H09,Hybrid,4,fp-k4w6
+H09,Hybrid,5,osm-n9326127717
 H09,Hybrid + reranker,1,fp-hqyz
 H09,Hybrid + reranker,2,fp-eqlf
 H09,Hybrid + reranker,3,fp-k4w6
@@ -85,6 +121,9 @@ H10,BM25 + fuzzy,2,overture-92c0e324-f27
 H10,BM25 + fuzzy,3,overture-ba1132bb-c75
 H10,BM25 + fuzzy,4,overture-3444dca9-2f1
 H10,BM25 + fuzzy,5,overture-784d798a-0a7
+H10,Hybrid,1,fp-tl4f
+H10,Hybrid,2,fp-mgse
+H10,Hybrid,3,fp-gnwc
 H10,Hybrid + reranker,1,fp-mgse
 H10,Hybrid + reranker,2,fp-tl4f
 H10,Hybrid + reranker,3,fp-gnwc
@@ -93,12 +132,18 @@ H11,BM25 + fuzzy,2,canby-0016
 H11,BM25 + fuzzy,3,canby-0014
 H11,BM25 + fuzzy,4,fp-l63i
 H11,BM25 + fuzzy,5,fp-u1ry
+H11,Hybrid,1,overture-6279bc32-b0a
 H11,Hybrid + reranker,1,overture-6279bc32-b0a
 H12,BM25 + fuzzy,1,overture-1c39bbab-e7f
 H12,BM25 + fuzzy,2,fp-ezl9
 H12,BM25 + fuzzy,3,overture-0fcfa98c-8c8
 H12,BM25 + fuzzy,4,overture-4840660b-a81
 H12,BM25 + fuzzy,5,overture-ca8c62d4-941
+H12,Hybrid,1,fp-ezl9
+H12,Hybrid,2,fp-rpu5
+H12,Hybrid,3,fp-jc8s
+H12,Hybrid,4,fp-srch
+H12,Hybrid,5,fp-al7o
 H12,Hybrid + reranker,1,fp-ezl9
 H12,Hybrid + reranker,2,fp-yfa8
 H12,Hybrid + reranker,3,fp-rpu5
@@ -109,6 +154,11 @@ H13,BM25 + fuzzy,2,overture-41a186de-f66
 H13,BM25 + fuzzy,3,overture-4126ca1e-2dc
 H13,BM25 + fuzzy,4,fp-gya6
 H13,BM25 + fuzzy,5,fp-tjfo
+H13,Hybrid,1,fp-k4w6
+H13,Hybrid,2,fp-clte
+H13,Hybrid,3,fp-j3u4
+H13,Hybrid,4,fp-adgd
+H13,Hybrid,5,fp-kxog
 H13,Hybrid + reranker,1,fp-k4w6
 H13,Hybrid + reranker,2,fp-clte
 H13,Hybrid + reranker,3,fp-j3u4
@@ -119,16 +169,26 @@ H14,BM25 + fuzzy,2,overture-1c39bbab-e7f
 H14,BM25 + fuzzy,3,fp-tea5
 H14,BM25 + fuzzy,4,fp-rj8c
 H14,BM25 + fuzzy,5,fp-qxt3
-H14,Hybrid + reranker,1,fp-tgt9
-H14,Hybrid + reranker,2,fp-nlfi
-H14,Hybrid + reranker,3,fp-e2wd
-H14,Hybrid + reranker,4,fp-tyal
-H14,Hybrid + reranker,5,fp-hj3f
+H14,Hybrid,1,fp-d10m
+H14,Hybrid,2,fp-go3i
+H14,Hybrid,3,fp-lbid
+H14,Hybrid,4,fp-nlfi
+H14,Hybrid,5,fp-tr01
+H14,Hybrid + reranker,1,fp-nlfi
+H14,Hybrid + reranker,2,fp-lbid
+H14,Hybrid + reranker,3,fp-tr01
+H14,Hybrid + reranker,4,fp-d10m
+H14,Hybrid + reranker,5,fp-go3i
 H15,BM25 + fuzzy,1,fp-myqt
 H15,BM25 + fuzzy,2,fp-xgda
 H15,BM25 + fuzzy,3,fp-x0fq
 H15,BM25 + fuzzy,4,fp-u0q5
 H15,BM25 + fuzzy,5,fp-mkjh
+H15,Hybrid,1,fp-kcgr
+H15,Hybrid,2,fp-g96a
+H15,Hybrid,3,fp-o9mz
+H15,Hybrid,4,fp-ltvx
+H15,Hybrid,5,overture-d94c93fd-856
 H15,Hybrid + reranker,1,fp-g96a
 H15,Hybrid + reranker,2,fp-ltvx
 H15,Hybrid + reranker,3,fp-o9mz
@@ -139,6 +199,11 @@ H16,BM25 + fuzzy,2,overture-c8b7de6f-ed5
 H16,BM25 + fuzzy,3,fp-caya
 H16,BM25 + fuzzy,4,overture-f771d688-d58
 H16,BM25 + fuzzy,5,overture-88e18b49-181
+H16,Hybrid,1,fp-j1rn
+H16,Hybrid,2,fp-r6ub
+H16,Hybrid,3,osm-n4753326826
+H16,Hybrid,4,osm-n4329308831
+H16,Hybrid,5,osm-n5155109505
 H16,Hybrid + reranker,1,osm-n5155109505
 H16,Hybrid + reranker,2,overture-c3c88152-16b
 H16,Hybrid + reranker,3,fp-r6ub
@@ -149,6 +214,11 @@ H17,BM25 + fuzzy,2,fp-fvlr
 H17,BM25 + fuzzy,3,fp-xaxj
 H17,BM25 + fuzzy,4,fp-vs1p
 H17,BM25 + fuzzy,5,fp-s62o
+H17,Hybrid,1,overture-e5c358aa-ca5
+H17,Hybrid,2,overture-9f03ddcc-2cf
+H17,Hybrid,3,overture-c0e7cc3b-0ab
+H17,Hybrid,4,overture-1c232e61-ec2
+H17,Hybrid,5,overture-e5929a50-3c7
 H17,Hybrid + reranker,1,overture-02735d7a-705
 H17,Hybrid + reranker,2,overture-e5c358aa-ca5
 H17,Hybrid + reranker,3,overture-c0e7cc3b-0ab
@@ -184,12 +254,18 @@ H23,BM25 + fuzzy,2,overture-1e577177-975
 H23,BM25 + fuzzy,3,overture-4d06d565-4b5
 H23,BM25 + fuzzy,4,osm-n4861669721
 H23,BM25 + fuzzy,5,overture-b00e8854-ab7
+H23,Hybrid,1,fp-vz2e
 H23,Hybrid + reranker,1,fp-vz2e
 H24,BM25 + fuzzy,1,overture-812c6f2e-762
 H24,BM25 + fuzzy,2,overture-c09964e9-6c2
 H24,BM25 + fuzzy,3,overture-af87ab65-039
 H24,BM25 + fuzzy,4,overture-fada54ad-72d
 H24,BM25 + fuzzy,5,overture-ce4d301a-db4
+H24,Hybrid,1,fp-qr37
+H24,Hybrid,2,fp-rpu5
+H24,Hybrid,3,fp-q330
+H24,Hybrid,4,fp-w3jh
+H24,Hybrid,5,fp-wggv
 H24,Hybrid + reranker,1,fp-bgwg
 H24,Hybrid + reranker,2,fp-wggv
 H24,Hybrid + reranker,3,fp-w3jh

@@ -42,6 +42,26 @@ def test_no_model_answering_gives_the_lead_line(chat, monkeypatch):
     assert d["provider"] == "facts" and d["answer"].startswith("Here's what I found") and d["results"]
 
 
+def test_search_and_more_include_relaxed_filter_note(chat, monkeypatch):
+    from food_search import api
+
+    retrieve = api.search_with_retry
+
+    def with_relaxed_filter(*args, **kwargs):
+        places = retrieve(*args, **kwargs)
+        places.attrs["relaxed"] = {"max_price": 3.0}
+        return places
+
+    monkeypatch.setattr(api, "search_with_retry", with_relaxed_filter)
+    query = "cheap pizza"
+    first = chat(query, direct=True, model="none")
+    expected = "Nothing matched under $3, so I left that out."
+    assert first["results"] and first["retry_note"] == expected
+
+    more = chat("more", last_query=query, context_ids=[p["id"] for p in first["results"][:5]])
+    assert more["results"] and more["retry_note"] == expected
+
+
 def test_results_only_and_more_call_no_model(chat, model):
     d = chat("cheap pizza", direct=True, model="none")
     assert d["provider"] == "facts" and d["answer"].startswith("Here's what I found")

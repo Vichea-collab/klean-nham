@@ -150,6 +150,8 @@ def build(rejudge=False):
         query, kind, words = spec[0], spec[1], [w.lower() for w in spec[2]]
         landmark = spec[3] if len(spec) > 3 else None
         _, flt = S.parse_query_filters(query)
+        area = flt.get("area")
+        area_matches = S.area_matches(df, area) if area else None
         spot = S.geocode_place(landmark) if landmark else None
         before = old[old["query"] == query] if len(old) else pd.DataFrame()
         pool = [i for i in before["id"] if i in df.index] if len(before) else []
@@ -166,8 +168,8 @@ def build(rejudge=False):
                 hit = next((w for w in words if w in weak_text(r)), None)
                 evidence = "category/tags only" if hit else "none"
             where_ok, where = True, ""
-            if flt.get("area"):
-                where_ok = r["area_key"] == S.normalize_text(flt["area"])
+            if area_matches is not None:
+                where_ok = bool(area_matches.at[pid])
                 where = f"area {r['area']}"
             elif flt.get("city"):
                 where_ok = r["city_key"] == S.normalize_text(flt["city"])
@@ -180,7 +182,8 @@ def build(rejudge=False):
             reason = (f"has '{hit}' ({evidence})" if hit else "dish words not in its name/menu" + ("" if needs_strong(query, kind) else "/category")) + (f"; {where}" if where else "")
             label = rule_label
             prev = before[before["id"] == pid] if len(before) else pd.DataFrame()
-            if len(prev) and not rejudge and int(prev["label"].iloc[0]) != int(prev["rule_label"].iloc[0]):
+            if (len(prev) and not rejudge and (area != S.BKK1 or where_ok)
+                    and int(prev["label"].iloc[0]) != int(prev["rule_label"].iloc[0])):
                 label, reason = int(prev["label"].iloc[0]), "checked by hand"      # a person's label wins
             judgments.append({"query": query, "id": pid, "label": label, "rule_label": rule_label, "name": r["name"],
                               "dish": r["dish_en"], "area": r["area"], "evidence": evidence, "reason": reason})

@@ -1,0 +1,18 @@
+{
+  "completed_at": "2026-12-21T19:30:27+07:00",
+  "restaurants_sha256": "c813cbb8e3325f1dce0a8f365bad03071130354c42a310e3a40b45f7c853db15",
+  "previous_queries_sha256": "4509d681327e31fc952f81f9694484c299e184c9f703f3b6fbcffad87c032077",
+  "previous_judgments_sha256": "6d3958ffdbd2c7fcccd5d38cc4e173b4683d5be0ca78eb7da3c95c4a66bad47b",
+  "search_sha256": "0248b014750fc992d8a761c4a6d10ea8bc83cf57a05216e935e041701f4eb187",
+  "landmarks_sha256": "d8e2f79f2111f994daedc425004a94ee75a5c6e276f5a4b3f605222c646a800d",
+  "bkk1_boundary_sha256": "38ef3a33bbbd1613d1077ee5110d290cd29de329b6faedb85e9c17b0872f7054",
+  "candidate_queries": 160,
+  "scored_queries": 160,
+  "without_positive_judgments": [],
+  "searchable_places": 14203,
+  "judgments": 12392,
+  "top_k": 5,
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "reranked_queries": 153
+}

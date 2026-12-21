@@ -1,25 +1,25 @@
 query_id,query,lang,dish,expected_area,parsed_area,price_below_usd,parsed_budget_usd,requested_open_now,parsed_open_now,filters_parsed,expected_no_match,hybrid_count,reranked,unverified,no_match_check,candidate_count
-H01,where can I eat kuy tieu in Daun Penh,en,kuy teav,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
-H02,មានហាងគុយទាវនៅសែនសុខអត់,kh,kuy teav,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
-H03,morning kuy teav in Boeng Keng Kang,en,kuy teav,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
-H04,រកបាយសាច់ជ្រូកនៅដូនពេញ,kh,bai sach chrouk,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,9
-H05,bay sach chrouk in Boeng Keng Kang,en,bai sach chrouk,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,3,True,,,8
+H01,where can I eat kuy tieu in Daun Penh,en,kuy teav,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,13
+H02,មានហាងគុយទាវនៅសែនសុខអត់,kh,kuy teav,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,14
+H03,morning kuy teav in Boeng Keng Kang,en,kuy teav,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,13
+H04,រកបាយសាច់ជ្រូកនៅដូនពេញ,kh,bai sach chrouk,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+H05,bay sach chrouk in Boeng Keng Kang,en,bai sach chrouk,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,3,True,,,7
 H06,where to eat fish amok in Sen Sok,en,fish amok,Sen Sok,Sen Sok,,,False,False,True,False,2,True,,,6
 H07,រកអាម៉ុកត្រីនៅបឹងកេងកង,kh,fish amok,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,3,True,,,7
 H08,អាម៉ុកត្រី under $10 in Daun Penh,mixed,fish amok,Daun Penh,Daun Penh,10,10.0,False,False,True,False,3,True,,,8
-H09,គុយទាវ under $5 in Daun Penh,mixed,kuy teav,Daun Penh,Daun Penh,5,5.0,False,False,True,False,5,True,,,10
+H09,គុយទាវ under $5 in Daun Penh,mixed,kuy teav,Daun Penh,Daun Penh,5,5.0,False,False,True,False,5,True,,,11
 H10,find bai sach chrouk under $5 in Boeng Keng Kang,en,bai sach chrouk,Boeng Keng Kang,Boeng Keng Kang,5,5.0,False,False,True,False,3,True,,,8
 H11,fish amok under $9 open now in Sen Sok,en,fish amok,Sen Sok,Sen Sok,9,9.0,True,True,True,False,1,False,,,6
-H12,មានហាងឡុកឡាក់បើកឥឡូវនេះនៅសែនសុខអត់,kh,lok lak,Sen Sok,Sen Sok,,,True,True,True,False,5,True,,,9
-H13,រកបាយឆាតម្លៃក្រោម 16000 រៀលនៅដូនពេញ,kh,fried rice,Daun Penh,Daun Penh,3.9,3.9,False,False,True,False,5,True,,,10
-H14,beef lok lak open now in BKK1,en,lok lak,Boeng Keng Kang,Boeng Keng Kang,,,True,True,True,False,5,True,,,10
-H15,spicy noodle soup in Sen Sok,en,spicy noodle soup,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
-H16,រកស៊ុបសាច់គោនៅដូនពេញ,kh,beef soup,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
-H17,mushroom soup in Boeng Keng Kang,en,mushroom soup,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+H12,មានហាងឡុកឡាក់បើកឥឡូវនេះនៅសែនសុខអត់,kh,lok lak,Sen Sok,Sen Sok,,,True,True,True,False,5,True,,,11
+H13,រកបាយឆាតម្លៃក្រោម 16000 រៀលនៅដូនពេញ,kh,fried rice,Daun Penh,Daun Penh,3.9,3.9,False,False,True,False,5,True,,,12
+H14,beef lok lak open now in BKK1,en,lok lak,Boeng Keng Kang 1,Boeng Keng Kang 1,,,True,True,True,False,5,True,,,10
+H15,spicy noodle soup in Sen Sok,en,spicy noodle soup,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,11
+H16,រកស៊ុបសាច់គោនៅដូនពេញ,kh,beef soup,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,12
+H17,mushroom soup in Boeng Keng Kang,en,mushroom soup,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,12
 H18,fish amok under $0.20 in Sen Sok,en,fish amok,Sen Sok,Sen Sok,0.20,0.2,False,False,True,True,0,False,,True,5
 H19,bai sach chrouk under $0.10 in Daun Penh,en,bai sach chrouk,Daun Penh,Daun Penh,0.10,0.1,False,False,True,True,0,False,,True,5
-H20,quasar moonstone curry in BKK1,en,fictional curry,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,True,0,False,,True,5
+H20,quasar moonstone curry in BKK1,en,fictional curry,Boeng Keng Kang 1,Boeng Keng Kang 1,,,False,False,True,True,0,False,,True,5
 H21,ស៊ុបផ្កាយណិបទូន in Daun Penh,mixed,fictional soup,Daun Penh,Daun Penh,,,False,False,True,True,0,False,,True,5
 H22,orbital comet stew in Sen Sok,en,fictional stew,Sen Sok,Sen Sok,,,False,False,True,True,0,False,,True,5
 H23,នំបញ្ចុក under $4 in Daun Penh,mixed,num banh chok,Daun Penh,Daun Penh,4,4.0,False,False,True,False,1,False,,,6
-H24,បុកល្ហុង open now in Sen Sok,mixed,bok lhong,Sen Sok,Sen Sok,,,True,True,True,False,5,True,,,10
+H24,បុកល្ហុង open now in Sen Sok,mixed,bok lhong,Sen Sok,Sen Sok,,,True,True,True,False,5,True,,,11

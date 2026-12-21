@@ -42,19 +42,21 @@ Available as a website, a Telegram Mini App and a Telegram bot, plus a "How it w
 A dish's name alone ("kuy teav", "គុយទាវ") or "what is amok?" says what the dish is; places come once the user asks
 where to eat it ("where can I eat kuy teav?", "kuy teav near me").
 
-**Retrieval results** on 20 December 2026 use 14,203 searchable places and 160 rule-labelled queries. The top five from every tested method went into the refreshed pool.
+BKK1 searches use the sangkat boundary to check each branch's coordinates. When coordinates are missing, an address must explicitly name BKK1. [Boundary data](data/boundaries/bkk1.geojson)
+
+**Retrieval results** on 21 December 2026 use 14,203 searchable places and 160 rule-labelled queries. The top five from every tested method went into the refreshed pool.
 
 | Method | P@5 | nDCG@5 | 95% nDCG interval |
 |---|---:|---:|---:|
-| TF-IDF | 0.78 | 0.797 | 0.744-0.850 |
-| TF-IDF + Cosine | 0.699 | 0.711 | 0.648-0.771 |
-| BM25 + fuzzy | 0.807 | 0.828 | 0.775-0.873 |
-| Embeddings | 0.485 | 0.493 | 0.427-0.558 |
-| Hybrid (no filters) | 0.784 | 0.804 | 0.753-0.853 |
-| Hybrid | 0.896 | 0.914 | 0.879-0.946 |
-| Hybrid + reranker | 0.915 | 0.940 | 0.907-0.967 |
+| TF-IDF | 0.772 | 0.789 | 0.734-0.842 |
+| TF-IDF + Cosine | 0.686 | 0.700 | 0.636-0.760 |
+| BM25 + fuzzy | 0.794 | 0.814 | 0.760-0.862 |
+| Embeddings | 0.478 | 0.486 | 0.421-0.551 |
+| Hybrid (no filters) | 0.782 | 0.803 | 0.753-0.852 |
+| Hybrid | 0.899 | 0.916 | 0.881-0.948 |
+| Hybrid + reranker | 0.915 | 0.940 | 0.906-0.967 |
 
-The 18 December rule-labelled run reported 0.924 nDCG@5 for hybrid with reranking. The current run uses an updated corpus and a refreshed judgment pool. The separately saved 79-query AI-labelled comparison is also from 18 December.
+The 20 December run scored 0.914 nDCG@5 for hybrid and 0.940 with reranking. The 21 December run applies the BKK1 boundary and refreshes the judgment pool on the same corpus. The separate 79-query AI-labelled comparison is from 18 December.
 
 All 42 pilot and 24 separate validation queries parsed their requested filters. The strict search returned zero results on all four expected-empty pilot queries and all five expected-empty validation queries. Independent relevance scores are pending both reviewers' judgments. [Validation files](latest/ir/holdout)
 
@@ -76,7 +78,7 @@ Users can also pick it in the model menu (web) or with `/model` (Telegram). Deci
 or new search) always uses the default model when it is available; the chosen model writes the answer.
 
 **Better ranking (optional):** a cross-encoder re-orders the 10 best places for each question
-(nDCG@5 0.914 → 0.94 in the current rule-labelled evaluation). It is off by default; set
+(nDCG@5 0.916 → 0.940 in the current rule-labelled evaluation). It is off by default; set
 `RERANK_MODEL=BAAI/bge-reranker-v2-m3` in `.env` (2.2 GB download once, about 0.2 s more per search, not used for "near me").
 
 **Search again when nothing is found (always on):** if the conditions leave no place ("amok open now" at 3 am, "sushi
@@ -103,7 +105,19 @@ venv/bin/python scripts/eval/eval_ir_pilot.py --queries data/eval/ir_holdout_que
 venv/bin/python scripts/eval/eval_generation.py --queries latest/ir/generation/queries.csv --followups 6 --check-at 2026-12-20T19:00:00+07:00 --out results/generation_check
 ```
 
-Use [`latest/ir/holdout/annotators`](latest/ir/holdout/annotators) for the two independent review sheets. The scoring tool keeps incomplete and disputed queries visible.
+Use the two independent review sheets to compare BM25, hybrid search, and hybrid search with reranking. The scoring tool keeps incomplete and disputed queries visible. [Reviewer instructions](latest/ir/holdout/annotators)
+
+### Web graph analysis
+
+The link-analysis notebook builds a graph from 112 hyperlinks across 30 English Wikipedia food articles. It computes PageRank and query-specific HITS, then compares both link scores with BM25 on 14 curated queries. BM25 scored **0.743 nDCG@5**, followed by **0.729** for BM25 with PageRank and **0.717** for BM25 with HITS authority. [Directed graph](latest/ir/link_analysis/directed_graph.png) · [Notebook](notebook/link_analysis.ipynb) · [Results and examples](latest/ir/link_analysis/)
+
+Reproduce the experiment offline from the frozen article revisions and query judgments in `data/eval/link_analysis/`.
+
+```bash
+venv/bin/python scripts/eval/link_analysis.py --out results/link_analysis_check
+```
+
+The optional collection script uses the MediaWiki Action API and requires Beautiful Soup (`beautifulsoup4`). It writes a new input snapshot for inspection. [Collection script](scripts/collect/wikipedia_food_links.py)
 
 ## Part 2: Machine Learning
 
@@ -248,7 +262,10 @@ python backend/web.py                                     # http://127.0.0.1:808
 | Website only (bot runs elsewhere) | `RUN_BOT=0 python backend/web.py` | http://127.0.0.1:8080 |
 | Telegram bot only | `python backend/bot.py` | your bot in Telegram |
 | Frontend with live reload | `cd frontend && npm run dev` (with `web.py` running) | http://localhost:5173 |
-| Docker (builds the frontend too) | `docker build -t food-bot . && docker run --env-file .env -p 8080:8080 food-bot` | http://localhost:8080 |
+| Docker (builds the frontend too) | `docker build -t food-bot . && docker run --env-file .env -p 8080:8080 -v food-bot-chroma:/app/chroma_db food-bot` | http://localhost:8080 |
+
+On the first Docker startup, the backend builds the Chroma vector index from `data/restaurants.csv`.
+The named volume lets later containers reuse and refresh that index.
 
 Pages: `/` the chat app, `/demo` how answers are made (the 3 steps, retrieved rows, prompt, BM25 vs embeddings, data),
 `/docs` API documentation. Only one process may poll a bot token at a time, so do not run `backend/bot.py` and

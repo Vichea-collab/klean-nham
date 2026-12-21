@@ -150,17 +150,16 @@ function Reply({ data, at, emotion, onAsk, shown, onShown }: {
   return (
     <BotRow emotion={emotion}>
       {data.search_query && <p className="note searched">{t("searchedFor", { q: data.search_query })}</p>}
-      {data.answer ? (
+      {results.length === 0 && (data.answer ? (
         <div className="bubble answer">
           {byAi && <AiBadge />}
           <Markdown text={data.answer} />
         </div>
       ) : data.no_match ? (
         <div className="bubble">{data.no_match}</div>
-      ) : results.length > 0 ? (
-        <div className="bubble">{t("cardsLead")}</div>
-      ) : null}
+      ) : null)}
       {note && <p className={`note${o?.kind === "not_found" ? " warn" : ""}`}>{note}</p>}
+      {data.retry_note && <p className="note">{data.retry_note}</p>}
       {data.unverified_note && <p className="note">{data.unverified_note}</p>}
       {results.length > 0 && <PlaceList places={results} numbers={data.numbers} shown={shown} onShown={onShown} />}
       <AskNext items={data.suggestions} onAsk={onAsk} />

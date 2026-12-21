@@ -32,7 +32,7 @@ def fingerprint(path):
 
 def write_csv(path, rows):
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -47,7 +47,7 @@ def judgeable_row(case, place):
         "query_id": case["id"], "query": case["query"], "dish": case["dish"],
         "expected_area": case["area"], "price_below_usd": case["max_price"],
         "open_at": CHECK_TIME.isoformat() if case["open_now"] else "",
-        "place_id": place.id, "place_name": place.name, "area": place.area,
+        "place_id": place.id, "place_name": place.name, "area": search.BKK1 if place.in_bkk1 else place.area,
         "matched_menu_items": "; ".join(str(it.get("name_en") or it.get("name_kh") or it.get("name") or "")
                                        for it in matched),
         "stored_matching_dish_price": price if math.isfinite(price) else "",
@@ -67,12 +67,12 @@ def main():
         parser.error("--out must be a new directory")
 
     dataset = search.DATA_DIR / "restaurants.csv"
-    input_hashes = {"restaurants_sha256": fingerprint(dataset), "queries_sha256": fingerprint(args.queries)}
+    inputs = {"restaurants_sha256": dataset, "queries_sha256": args.queries,
+              "search_sha256": Path(search.__file__), "bkk1_boundary_sha256": search.BKK1_BOUNDARY}
+    input_hashes = {key: fingerprint(path) for key, path in inputs.items()}
     with args.queries.open(encoding="utf-8", newline="") as stream:
         cases = list(csv.DictReader(stream))
     search.init()
-    search.RERANK_MODEL = args.rerank
-    hybrid_name = "Hybrid + reranker" if args.rerank else "Hybrid"
     evidence = search.df.loc[search.df[["lat", "lng"]].notna().all(axis=1)
                              & search.df["menu_source_url"].ne("") & search.df["hours_source_url"].ne("")]
     checks, pool, rankings, coverage = [], [], [], []
@@ -84,19 +84,25 @@ def main():
         parsed = (filters.get("area") == case["area"] and filters.get("max_price") == limit
                   and bool(filters.get("open_now")) == bool(case["open_now"]))
         baseline = search.bm25_search(text, K)
+        search.RERANK_MODEL = ""
         results = search.hybrid_search(query, K, now=CHECK_TIME)
-        selected = list(dict.fromkeys([*baseline["id"], *results["id"]]))
+        methods = [("BM25 + fuzzy", baseline), ("Hybrid", results)]
+        if args.rerank:
+            search.RERANK_MODEL = args.rerank
+            results = search.hybrid_search(query, K, now=CHECK_TIME)
+            methods.append(("Hybrid + reranker", results))
+        selected = list(dict.fromkeys(place_id for _, ranked in methods for place_id in ranked["id"]))
         rng.shuffle(selected)
         for place in search.get_rows(selected).itertuples(index=False):
             pool.append(judgeable_row(case, place))
-        for method, ranked in (("BM25 + fuzzy", baseline), (hybrid_name, results)):
+        for method, ranked in methods:
             for rank, place_id in enumerate(ranked["id"], start=1):
                 rankings.append({"query_id": case["id"], "method": method, "rank": rank, "place_id": place_id})
 
         no_match_expected = case["expect_empty"] == "1"
         if not (limit or case["open_now"] or no_match_expected):
             keys = search.dish_keys(case["dish"])
-            menus = evidence.loc[evidence["area"] == case["area"], "menu"]
+            menus = evidence.loc[search.area_matches(evidence, case["area"]), "menu"]
             candidates = sum(math.isfinite(search.dish_menu_price(menu, keys)) for menu in menus)
             coverage.append({"dish": case["dish"], "district": case["area"],
                              "priced_menu_candidates_with_coordinates_and_hours_sources": candidates})
@@ -111,15 +117,18 @@ def main():
             "candidate_count": len(selected),
         })
 
-    if input_hashes != {"restaurants_sha256": fingerprint(dataset), "queries_sha256": fingerprint(args.queries)}:
+    if any(fingerprint(path) != input_hashes[key] for key, path in inputs.items()):
         raise RuntimeError("Pilot inputs changed during evaluation. Run it again on a stable snapshot.")
+    if args.rerank and not any(row["reranked"] for row in checks):
+        raise RuntimeError("The cross-encoder did not rerank any results")
 
     args.out.mkdir(parents=True)
     write_csv(args.out / "checks.csv", checks)
     write_csv(args.out / "rankings.csv", rankings)
     write_csv(args.out / "candidate_judgments.csv", pool)
     write_csv(args.out / "coverage.csv", coverage)
-    run = {**input_hashes, "searchable_places": len(search.df), "queries": len(checks), "top_k": K,
+    run = {"completed_at": datetime.now(search.TZ).isoformat(timespec="seconds"), **input_hashes,
+           "searchable_places": len(search.df), "queries": len(checks), "top_k": K,
            "open_at": CHECK_TIME.isoformat(), "embedding_model": search.EMBED_MODEL, "reranker": args.rerank}
     (args.out / "run.json").write_text(json.dumps(run, indent=2) + "\n", encoding="utf-8")
     print(f"{len(checks)} queries, {len(pool)} query-place pairs to judge, {sum(r['filters_parsed'] for r in checks)} filter checks passed")

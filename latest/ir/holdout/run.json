@@ -1,6 +1,9 @@
 {
+  "completed_at": "2026-12-21T19:26:36+07:00",
   "restaurants_sha256": "c813cbb8e3325f1dce0a8f365bad03071130354c42a310e3a40b45f7c853db15",
-  "queries_sha256": "ea47d1a7b7b73a5aab9f1bb1c4372577c8280c6d5fda67259833cf7995780d8f",
+  "queries_sha256": "10a8942534e8cac067ed5f8bd98f4a26589dc11a4fdeb4991f9f469df2f71196",
+  "search_sha256": "0248b014750fc992d8a761c4a6d10ea8bc83cf57a05216e935e041701f4eb187",
+  "bkk1_boundary_sha256": "38ef3a33bbbd1613d1077ee5110d290cd29de329b6faedb85e9c17b0872f7054",
   "searchable_places": 14203,
   "queries": 24,
   "top_k": 5,

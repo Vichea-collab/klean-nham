@@ -74,7 +74,7 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
         {p.distance_km != null && (
           <div className="place-dist">
             <b>{distanceText(p.distance_km)}</b>
-            <small>{t("away")}</small>
+            <small>{t("straightLine")}</small>
           </div>
         )}
       </div>
@@ -94,9 +94,9 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
         </div>
       )}
       <div className="actions">
-        <ExternalLink href={p.maps_url} className="act primary">
+        <ExternalLink href={p.directions_url ?? p.maps_url} className="act primary">
           <Icon name="pin" />
-          {t("directions")}
+          {t(p.directions_url ? "directions" : "map")}
         </ExternalLink>
         {p.phone && (
           <a href={telLink(p.phone)} className="act">

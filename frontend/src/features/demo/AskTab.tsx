@@ -12,7 +12,7 @@ import { RowsTable } from "./RowsTable";
 const EXAMPLES = ["kuy teav", "coffee open now", "pizza in Toul Kork", "bubble tea near Aeon Mall", "ម្ហូបខ្មែរ", "late night food"];
 /** Where distances are measured from (the demo has no location of its own, so "near me" has none). */
 function originNote(o: DemoAskResponse["origin"]): string | undefined {
-  if (o?.kind === "place") return `Distances are from ${o.name}.`;
+  if (o?.kind === "place") return `Straight-line distances from ${o.name}.`;
   if (o?.kind === "not_found") return `Couldn't find “${o.name}” on the map, so there are no distances.`;
   if (o?.kind === "no_location") return "This page has no location. Write the place instead, e.g. “coffee near CADT”.";
   return undefined;

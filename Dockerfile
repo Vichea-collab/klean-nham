@@ -1,5 +1,5 @@
 # Website / Telegram Mini App + demo + Telegram bot in one image.   Build: docker build -t food-bot .
-# Run (secrets come from the host, never from the image):  docker run --env-file .env -p 8080:8080 food-bot
+# Run: docker run --env-file .env -p 8080:8080 -v food-bot-chroma:/app/chroma_db food-bot
 # Bot only (no website):  docker run --env-file .env food-bot python backend/bot.py
 
 # ---- 1. build the React frontend (only its output, frontend/dist, goes into the final image) ----
@@ -22,10 +22,10 @@ RUN pip install --no-cache-dir torch==$(grep '^torch==' requirements.txt | cut -
         --index-url https://download.pytorch.org/whl/cpu \
  && pip install --no-cache-dir -r requirements.txt
 
-# Cache the embedding model in an image layer so containers start fast and work offline.
-# Change EMBED_MODEL here AND at runtime if you switch models (e.g. BAAI/bge-m3).
+# Cache the embedding model so the first startup can build the index offline.
 ARG EMBED_MODEL=paraphrase-multilingual-MiniLM-L12-v2
-RUN python -c "from sentence_transformers import SentenceTransformer; SentenceTransformer('${EMBED_MODEL}')"
+ENV EMBED_MODEL=${EMBED_MODEL}
+RUN python -c 'import os; from sentence_transformers import SentenceTransformer; SentenceTransformer(os.environ["EMBED_MODEL"])'
 
 COPY backend/ backend/
 COPY --from=frontend /frontend/dist frontend/dist/
@@ -33,8 +33,8 @@ COPY data/ data/
 # The dish photo model (food_classification.ipynb) and the 101 dish names. Without the .pt file the app
 # uses CLIP zero-shot, which is downloaded on first use: run the app once with internet, or train the model.
 COPY models/ models/
-# Prebuilt vector index from the notebook (init() only refreshes it)
-COPY chroma_db/ chroma_db/
+# The backend builds the vector index from data/restaurants.csv on first startup.
+VOLUME ["/app/chroma_db"]
 
 EXPOSE 8080
 CMD ["python", "backend/web.py"]

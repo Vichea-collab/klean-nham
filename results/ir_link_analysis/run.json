@@ -1,0 +1,15 @@
+{
+  "completed_at": "2026-12-21T13:08:12+00:00",
+  "corpus_sha256": "4ee84be99dc8e8a66ff2fd9e2452f054ea2d34057de873f3b73ddfddefbc6776",
+  "queries_sha256": "d8dc72dbe3ed3a6a65ff73269d30ad44c0cb34f63eae7ef1e9694f4910b3b06e",
+  "evaluator_sha256": "a864c3e0ded2befb8ae7abede8c228c0c0c71df216276db70cd8b25c66971b32",
+  "crawl_collected_at": "2026-12-21T12:56:20+00:00",
+  "pages": 30,
+  "edges": 112,
+  "queries": 14,
+  "depth": 5,
+  "pagerank_damping": 0.85,
+  "hits_root_size": 5,
+  "link_weight": 0.2,
+  "judgment_method": "Curated topic judgments (2 direct, 1 supporting, 0 unlisted); not independently reviewed"
+}

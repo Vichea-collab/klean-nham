@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 import numpy as np
@@ -21,9 +22,10 @@ def main():
     if args.out.exists():
         parser.error('--out must be a new directory')
     data = search.DATA_DIR / 'restaurants.csv'
-    hashes = {'restaurants_sha256': fingerprint(data), 'previous_queries_sha256': fingerprint(EVAL / 'queries.csv'),
-              'previous_judgments_sha256': fingerprint(EVAL / 'judgments.csv'),
-              'search_sha256': fingerprint(Path(search.__file__)), 'landmarks_sha256': fingerprint(args.landmarks)}
+    inputs = {'restaurants_sha256': data, 'previous_queries_sha256': EVAL / 'queries.csv',
+              'previous_judgments_sha256': EVAL / 'judgments.csv', 'search_sha256': Path(search.__file__),
+              'landmarks_sha256': args.landmarks, 'bkk1_boundary_sha256': search.BKK1_BOUNDARY}
+    hashes = {key: fingerprint(path) for key, path in inputs.items()}
     cohort = pd.read_csv(EVAL / 'queries.csv', dtype=str)
     previous = pd.read_csv(EVAL / 'judgments.csv').groupby('query')
     specs = {spec[0]: spec for spec in QUESTIONS}
@@ -37,6 +39,8 @@ def main():
         query, kind, words, *named_landmark = specs[case.query]
         spot = landmarks[named_landmark[0]] if named_landmark else None
         _, filters = search.parse_query_filters(query)
+        area = filters.get('area')
+        area_matches = search.area_matches(index, area) if area else None
         search.RERANK_MODEL = ''
         runs = {
             'TF-IDF': search.tfidf_search(query, K), 'TF-IDF + Cosine': search.tfidf_cosine_search(query, K),
@@ -61,12 +65,13 @@ def main():
                 category = weak_text(place)
                 hit = next((word for word in words if word.lower() in category), '')
                 evidence = 'category/tags only' if hit else 'none'
-            correct_area = not filters.get('area') or place.area == filters['area']
+            correct_area = area_matches is None or bool(area_matches.at[pid])
             correct_city = not filters.get('city') or place.city == filters['city']
             within_range = spot is None or (pd.notna(place.lat) and pd.notna(place.lng)
                                             and search.haversine_km(*spot, place.lat, place.lng) <= NEAR_KM)
             rule = int(bool(hit) and correct_area and correct_city and within_range)
-            changed_by_hand = pid in old.index and old.at[pid, 'label'] != old.at[pid, 'rule_label']
+            changed_by_hand = (pid in old.index and old.at[pid, 'label'] != old.at[pid, 'rule_label']
+                               and (area != search.BKK1 or correct_area))
             label = int(old.at[pid, 'label']) if changed_by_hand else rule
             if label:
                 relevant.add(pid)
@@ -88,8 +93,8 @@ def main():
         if i % 20 == 0:
             print(f'{i}/{len(cohort)} queries', flush=True)
 
-    if fingerprint(data) != hashes['restaurants_sha256'] or fingerprint(Path(search.__file__)) != hashes['search_sha256']:
-        raise RuntimeError('Corpus or search code changed during the evaluation')
+    if any(fingerprint(path) != hashes[key] for key, path in inputs.items()):
+        raise RuntimeError('Retrieval inputs changed during the evaluation')
     if not reranked_queries:
         raise RuntimeError('The cross-encoder did not rerank any results')
 
@@ -113,7 +118,8 @@ def main():
     for name, rows in [('queries', queries), ('judgments', judgments), ('rankings', ranks)]:
         pd.DataFrame(rows).to_csv(args.out / f'{name}.csv', index=False)
     (args.out / 'landmarks.json').write_text(json.dumps(landmarks, indent=2) + '\n')
-    run = {**hashes, 'candidate_queries': len(cohort), 'scored_queries': frame['query'].nunique(),
+    run = {'completed_at': datetime.now(search.TZ).isoformat(timespec='seconds'), **hashes,
+           'candidate_queries': len(cohort), 'scored_queries': frame['query'].nunique(),
            'without_positive_judgments': [row['query'] for row in queries if not row['relevant_ids']],
            'searchable_places': len(index), 'judgments': len(judgments), 'top_k': K,
            'embedding_model': search.EMBED_MODEL, 'reranker': args.rerank, 'reranked_queries': reranked_queries}

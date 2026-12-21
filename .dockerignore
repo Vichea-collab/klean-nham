@@ -5,6 +5,7 @@ __pycache__/
 .ipynb_checkpoints/
 *.ipynb
 results/
+chroma_db/
 docs/
 export/
 frontend/node_modules/

@@ -1,0 +1,43 @@
+query,method,nDCG@5,lexical_candidates,hits_base_size
+Cambodian cooking and cuisine,BM25,0.4064175819022867,19,29
+Cambodian cooking and cuisine,BM25 + PageRank,0.45676225929604214,19,29
+Cambodian cooking and cuisine,BM25 + HITS authority,0.45676225929604214,19,29
+Khmer steamed fish curry,BM25,1.0,22,14
+Khmer steamed fish curry,BM25 + PageRank,1.0,22,14
+Khmer steamed fish curry,BM25 + HITS authority,1.0,22,14
+kuy teav Cambodian noodle soup,BM25,0.8262346571285599,17,15
+kuy teav Cambodian noodle soup,BM25 + PageRank,0.8262346571285599,17,15
+kuy teav Cambodian noodle soup,BM25 + HITS authority,0.8262346571285599,17,15
+Khmer fermented fish paste prahok,BM25,0.9639404333166532,21,17
+Khmer fermented fish paste prahok,BM25 + PageRank,0.9639404333166532,21,17
+Khmer fermented fish paste prahok,BM25 + HITS authority,0.9639404333166532,21,17
+aromatic paste for Cambodian curries,BM25,0.2809436351950179,16,20
+aromatic paste for Cambodian curries,BM25 + PageRank,0.0,16,20
+aromatic paste for Cambodian curries,BM25 + HITS authority,0.0,16,20
+Cambodian breakfast grilled pork rice,BM25,1.0,23,13
+Cambodian breakfast grilled pork rice,BM25 + PageRank,1.0,23,13
+Cambodian breakfast grilled pork rice,BM25 + HITS authority,1.0,23,13
+Khmer sour soup,BM25,1.0,22,15
+Khmer sour soup,BM25 + PageRank,1.0,22,15
+Khmer sour soup,BM25 + HITS authority,1.0,22,15
+Khmer fermented rice noodles num banh chok,BM25,0.9327783893101107,27,18
+Khmer fermented rice noodles num banh chok,BM25 + PageRank,0.8262346571285599,27,18
+Khmer fermented rice noodles num banh chok,BM25 + HITS authority,0.8262346571285599,27,18
+Cambodian sticky rice cakes wrapped in banana leaves,BM25,0.8742620182214496,23,11
+Cambodian sticky rice cakes wrapped in banana leaves,BM25 + PageRank,0.8742620182214496,23,11
+Cambodian sticky rice cakes wrapped in banana leaves,BM25 + HITS authority,0.8742620182214496,23,11
+pepper from Kampot Cambodia,BM25,1.0,11,23
+pepper from Kampot Cambodia,BM25 + PageRank,1.0,11,23
+pepper from Kampot Cambodia,BM25 + HITS authority,1.0,11,23
+noodle soups in Southeast Asia,BM25,0.6097426926720908,17,23
+noodle soups in Southeast Asia,BM25 + PageRank,0.4963537441499544,17,23
+noodle soups in Southeast Asia,BM25 + HITS authority,0.5027762502491551,17,23
+Thai hot sour soup,BM25,1.0,11,16
+Thai hot sour soup,BM25 + PageRank,1.0,11,16
+Thai hot sour soup,BM25 + HITS authority,1.0,11,16
+Cambodian mixed vegetable stew,BM25,0.11861329943102608,14,24
+Cambodian mixed vegetable stew,BM25 + PageRank,0.11861329943102608,14,24
+Cambodian mixed vegetable stew,BM25 + HITS authority,0.11861329943102608,14,24
+fermented seafood condiments,BM25,0.3899130577276477,7,21
+fermented seafood condiments,BM25 + PageRank,0.636828478670413,7,21
+fermented seafood condiments,BM25 + HITS authority,0.46674505588720844,7,21

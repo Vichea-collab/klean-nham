@@ -128,13 +128,14 @@ def fmt_km(km) -> str:
 
 def place_card(i, r, lang="en", hour_now=None, with_menu=False, keys=()) -> str:
     """One place, three short lines at most:
-    <b>1. Name</b> · 0.6 km
+    <b>1. Name</b> · 600 m (straight line)
     Coffee · Chroy Changvar · Facebook
     07:00–17:00 · open now · $2.00 · ★ 4.5      (only the facts we know)"""
     esc = lambda x: html.escape(str(x), quote=False)
     title = f"<b>{i}. {esc(r.name)}</b>"
     if pd.notna(getattr(r, "distance_km", np.nan)):
-        title += f" · {fmt_km(r.distance_km)}"
+        label = "តាមបន្ទាត់ត្រង់" if lang == "kh" else "straight line"
+        title += f" · {fmt_km(r.distance_km)} ({label})"
     dish = ((r.dish_kh if lang == "kh" and r.dish_kh else r.dish_en) or "").replace(";", ",").replace("_", " ").strip()
     sub = []
     if dish and dish.lower() not in str(r.name).lower():          # "Starbucks Coffee": no extra "coffee"

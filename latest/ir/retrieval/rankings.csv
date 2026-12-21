@@ -12,8 +12,8 @@ TF-IDF + Cosine,kuy teav,5,overture-6bec51be-e65
 BM25 + fuzzy,kuy teav,1,fp-ex9n
 BM25 + fuzzy,kuy teav,2,fp-eqlf
 BM25 + fuzzy,kuy teav,3,overture-8d82ddd8-fd9
-BM25 + fuzzy,kuy teav,4,overture-ee9351c8-d78
-BM25 + fuzzy,kuy teav,5,overture-8b91580a-7a2
+BM25 + fuzzy,kuy teav,4,overture-c61e34f8-cc2
+BM25 + fuzzy,kuy teav,5,overture-ee9351c8-d78
 Embeddings,kuy teav,1,osm-n5684892901
 Embeddings,kuy teav,2,osm-n5615195872
 Embeddings,kuy teav,3,osm-n5676879680
@@ -121,8 +121,8 @@ BM25 + fuzzy,bai sach chrouk,4,overture-3444dca9-2f1
 BM25 + fuzzy,bai sach chrouk,5,overture-784d798a-0a7
 Embeddings,bai sach chrouk,1,osm-n5155109501
 Embeddings,bai sach chrouk,2,osm-n4881053081
-Embeddings,bai sach chrouk,3,osm-n5271783722
-Embeddings,bai sach chrouk,4,osm-n4852405031
+Embeddings,bai sach chrouk,3,osm-n4852405031
+Embeddings,bai sach chrouk,4,osm-n5271783722
 Embeddings,bai sach chrouk,5,osm-n13083954138
 Hybrid (no filters),bai sach chrouk,1,overture-ba1132bb-c75
 Hybrid (no filters),bai sach chrouk,2,overture-b84e2214-80c
@@ -182,8 +182,8 @@ TF-IDF,pizza,5,fp-hcji
 TF-IDF + Cosine,pizza,1,fp-jvs1
 TF-IDF + Cosine,pizza,2,fp-u472
 TF-IDF + Cosine,pizza,3,fp-dk07
-TF-IDF + Cosine,pizza,4,fp-fxab
-TF-IDF + Cosine,pizza,5,fp-ogiv
+TF-IDF + Cosine,pizza,4,fp-z1ov
+TF-IDF + Cosine,pizza,5,fp-fxab
 BM25 + fuzzy,pizza,1,fp-oy3z
 BM25 + fuzzy,pizza,2,fp-st5y
 BM25 + fuzzy,pizza,3,fp-thpc
@@ -214,8 +214,8 @@ TF-IDF,sushi,2,fp-gdcb
 TF-IDF,sushi,3,fp-h9k3
 TF-IDF,sushi,4,fp-n2wd
 TF-IDF,sushi,5,fp-c0r5
-TF-IDF + Cosine,sushi,1,fp-n2wd
-TF-IDF + Cosine,sushi,2,fp-pa3q
+TF-IDF + Cosine,sushi,1,fp-pa3q
+TF-IDF + Cosine,sushi,2,fp-n2wd
 TF-IDF + Cosine,sushi,3,fp-gytu
 TF-IDF + Cosine,sushi,4,overture-da32c144-e34
 TF-IDF + Cosine,sushi,5,overture-fb34fd81-61f
@@ -230,20 +230,20 @@ Embeddings,sushi,3,canby-0105
 Embeddings,sushi,4,overture-95f51769-fde
 Embeddings,sushi,5,osm-n6084130364
 Hybrid (no filters),sushi,1,fp-gytu
-Hybrid (no filters),sushi,2,overture-778ec761-0eb
-Hybrid (no filters),sushi,3,overture-1581c7cc-c35
+Hybrid (no filters),sushi,2,overture-1581c7cc-c35
+Hybrid (no filters),sushi,3,overture-778ec761-0eb
 Hybrid (no filters),sushi,4,fp-arzg
 Hybrid (no filters),sushi,5,overture-fb34fd81-61f
 Hybrid,sushi,1,fp-gytu
-Hybrid,sushi,2,overture-778ec761-0eb
-Hybrid,sushi,3,overture-1581c7cc-c35
+Hybrid,sushi,2,overture-1581c7cc-c35
+Hybrid,sushi,3,overture-778ec761-0eb
 Hybrid,sushi,4,fp-arzg
 Hybrid,sushi,5,overture-fb34fd81-61f
 Hybrid + reranker,sushi,1,overture-1581c7cc-c35
-Hybrid + reranker,sushi,2,overture-fb34fd81-61f
-Hybrid + reranker,sushi,3,overture-4d2e2437-8c6
-Hybrid + reranker,sushi,4,fp-bnty
-Hybrid + reranker,sushi,5,fp-h9k3
+Hybrid + reranker,sushi,2,osm-n6337622112
+Hybrid + reranker,sushi,3,overture-fb34fd81-61f
+Hybrid + reranker,sushi,4,overture-4d2e2437-8c6
+Hybrid + reranker,sushi,5,fp-bnty
 TF-IDF,burger,1,fp-qu65
 TF-IDF,burger,2,fp-zv56
 TF-IDF,burger,3,fp-gkru
@@ -259,11 +259,11 @@ BM25 + fuzzy,burger,2,fp-k1lm
 BM25 + fuzzy,burger,3,fp-qu65
 BM25 + fuzzy,burger,4,fp-j3rp
 BM25 + fuzzy,burger,5,fp-mqor
-Embeddings,burger,1,fp-h3ey
-Embeddings,burger,2,fp-lrwd
+Embeddings,burger,1,fp-lrwd
+Embeddings,burger,2,fp-h3ey
 Embeddings,burger,3,osm-n5155092337
 Embeddings,burger,4,fp-ed95
-Embeddings,burger,5,osm-n4686164289
+Embeddings,burger,5,fp-ftsz
 Hybrid (no filters),burger,1,fp-zjx7
 Hybrid (no filters),burger,2,fp-h3ey
 Hybrid (no filters),burger,3,fp-lrwd
@@ -276,9 +276,9 @@ Hybrid,burger,4,overture-7db2eefa-600
 Hybrid,burger,5,osm-n4686164289
 Hybrid + reranker,burger,1,osm-n4686164289
 Hybrid + reranker,burger,2,fp-zjx7
-Hybrid + reranker,burger,3,osm-n4248090417
-Hybrid + reranker,burger,4,overture-ed15fff2-496
-Hybrid + reranker,burger,5,overture-7db2eefa-600
+Hybrid + reranker,burger,3,overture-ed15fff2-496
+Hybrid + reranker,burger,4,overture-7db2eefa-600
+Hybrid + reranker,burger,5,osm-n9756103717
 TF-IDF,fried rice,1,fp-lbid
 TF-IDF,fried rice,2,fp-u0q5
 TF-IDF,fried rice,3,fp-e50t
@@ -336,14 +336,14 @@ Embeddings,bubble tea,4,overture-23bc1854-0c4
 Embeddings,bubble tea,5,overture-f9e305c9-8e7
 Hybrid (no filters),bubble tea,1,fp-war0
 Hybrid (no filters),bubble tea,2,overture-2ca62233-668
-Hybrid (no filters),bubble tea,3,overture-c5f916a3-4e6
+Hybrid (no filters),bubble tea,3,fp-uhwx
 Hybrid (no filters),bubble tea,4,fp-he7b
-Hybrid (no filters),bubble tea,5,overture-577c174a-4e6
+Hybrid (no filters),bubble tea,5,overture-c5f916a3-4e6
 Hybrid,bubble tea,1,fp-war0
 Hybrid,bubble tea,2,overture-2ca62233-668
-Hybrid,bubble tea,3,overture-c5f916a3-4e6
+Hybrid,bubble tea,3,fp-uhwx
 Hybrid,bubble tea,4,fp-he7b
-Hybrid,bubble tea,5,overture-577c174a-4e6
+Hybrid,bubble tea,5,overture-c5f916a3-4e6
 Hybrid + reranker,bubble tea,1,overture-e0bbad3b-ee4
 Hybrid + reranker,bubble tea,2,overture-ba573570-398
 Hybrid + reranker,bubble tea,3,overture-bdb57b00-a60
@@ -367,15 +367,15 @@ BM25 + fuzzy,khmer bbq,5,overture-707debcb-f52
 Embeddings,khmer bbq,1,osm-n6325126596
 Embeddings,khmer bbq,2,osm-n4358179801
 Embeddings,khmer bbq,3,osm-n5253912552
-Embeddings,khmer bbq,4,osm-n6335609492
-Embeddings,khmer bbq,5,osm-n4323134689
-Hybrid (no filters),khmer bbq,1,overture-f06688e0-6a3
-Hybrid (no filters),khmer bbq,2,osm-n6337621952
+Embeddings,khmer bbq,4,osm-n5155109503
+Embeddings,khmer bbq,5,osm-n6335609492
+Hybrid (no filters),khmer bbq,1,osm-n6337621952
+Hybrid (no filters),khmer bbq,2,overture-f06688e0-6a3
 Hybrid (no filters),khmer bbq,3,fp-r6fp
 Hybrid (no filters),khmer bbq,4,overture-034d669d-7c4
 Hybrid (no filters),khmer bbq,5,overture-f875ba65-631
-Hybrid,khmer bbq,1,overture-f06688e0-6a3
-Hybrid,khmer bbq,2,osm-n6337621952
+Hybrid,khmer bbq,1,osm-n6337621952
+Hybrid,khmer bbq,2,overture-f06688e0-6a3
 Hybrid,khmer bbq,3,fp-r6fp
 Hybrid,khmer bbq,4,overture-034d669d-7c4
 Hybrid,khmer bbq,5,overture-f875ba65-631
@@ -399,9 +399,9 @@ BM25 + fuzzy,coffee,2,fp-ezq0
 BM25 + fuzzy,coffee,3,fp-xe5z
 BM25 + fuzzy,coffee,4,fp-jb3f
 BM25 + fuzzy,coffee,5,fp-gpxp
-Embeddings,coffee,1,overture-9733ca22-444
-Embeddings,coffee,2,overture-ee3bc71c-1a7
-Embeddings,coffee,3,overture-90d6d2ad-fda
+Embeddings,coffee,1,overture-ee3bc71c-1a7
+Embeddings,coffee,2,overture-90d6d2ad-fda
+Embeddings,coffee,3,overture-9733ca22-444
 Embeddings,coffee,4,overture-22d4a0ae-368
 Embeddings,coffee,5,overture-521e4a7d-3e9
 Hybrid (no filters),coffee,1,foodchow-0004
@@ -531,9 +531,9 @@ TF-IDF,នំបញ្ចុក,4,osm-n5172810247
 TF-IDF,នំបញ្ចុក,5,overture-1e577177-975
 TF-IDF + Cosine,នំបញ្ចុក,1,overture-847476db-96b
 TF-IDF + Cosine,នំបញ្ចុក,2,overture-1e577177-975
-TF-IDF + Cosine,នំបញ្ចុក,3,overture-b00e8854-ab7
-TF-IDF + Cosine,នំបញ្ចុក,4,overture-23411cf4-fe3
-TF-IDF + Cosine,នំបញ្ចុក,5,overture-342c7c7e-436
+TF-IDF + Cosine,នំបញ្ចុក,3,overture-23411cf4-fe3
+TF-IDF + Cosine,នំបញ្ចុក,4,overture-b00e8854-ab7
+TF-IDF + Cosine,នំបញ្ចុក,5,overture-38036d91-511
 BM25 + fuzzy,នំបញ្ចុក,1,overture-847476db-96b
 BM25 + fuzzy,នំបញ្ចុក,2,overture-1e577177-975
 BM25 + fuzzy,នំបញ្ចុក,3,overture-4d06d565-4b5
@@ -601,9 +601,9 @@ TF-IDF,ភីហ្សា,4,osm-n5743727939
 TF-IDF,ភីហ្សា,5,fp-ugdm
 TF-IDF + Cosine,ភីហ្សា,1,overture-e844ba84-076
 TF-IDF + Cosine,ភីហ្សា,2,overture-1cc60709-a69
-TF-IDF + Cosine,ភីហ្សា,3,overture-42ab89b1-45f
-TF-IDF + Cosine,ភីហ្សា,4,overture-7123a860-74f
-TF-IDF + Cosine,ភីហ្សា,5,overture-61256006-fa5
+TF-IDF + Cosine,ភីហ្សា,3,overture-1994a6b3-00b
+TF-IDF + Cosine,ភីហ្សា,4,overture-42ab89b1-45f
+TF-IDF + Cosine,ភីហ្សា,5,overture-7123a860-74f
 BM25 + fuzzy,ភីហ្សា,1,fp-ugdm
 BM25 + fuzzy,ភីហ្សា,2,fp-go3i
 BM25 + fuzzy,ភីហ្សា,3,overture-e844ba84-076
@@ -626,9 +626,9 @@ Hybrid,ភីហ្សា,4,fp-lmu5
 Hybrid,ភីហ្សា,5,fp-tk7o
 Hybrid + reranker,ភីហ្សា,1,osm-n2664693148
 Hybrid + reranker,ភីហ្សា,2,osm-n4108937189
-Hybrid + reranker,ភីហ្សា,3,overture-9d23228f-421
-Hybrid + reranker,ភីហ្សា,4,fp-lmu5
-Hybrid + reranker,ភីហ្សា,5,fp-go3i
+Hybrid + reranker,ភីហ្សា,3,osm-n11245872438
+Hybrid + reranker,ភីហ្សា,4,overture-9d23228f-421
+Hybrid + reranker,ភីហ្សា,5,fp-lmu5
 TF-IDF,តែគុជ,1,overture-d04b1b00-418
 TF-IDF,តែគុជ,2,overture-b1b1dcca-566
 TF-IDF,តែគុជ,3,overture-8e064b44-f80
@@ -645,23 +645,23 @@ BM25 + fuzzy,តែគុជ,3,fp-do82
 BM25 + fuzzy,តែគុជ,4,fp-dpzt
 BM25 + fuzzy,តែគុជ,5,fp-f3im
 Embeddings,តែគុជ,1,osm-n5684892901
-Embeddings,តែគុជ,2,osm-n5271783722
-Embeddings,តែគុជ,3,osm-n5858634185
-Embeddings,តែគុជ,4,osm-n5155109501
-Embeddings,តែគុជ,5,osm-n4881053081
-Hybrid (no filters),តែគុជ,1,fp-war0
-Hybrid (no filters),តែគុជ,2,overture-c5f916a3-4e6
-Hybrid (no filters),តែគុជ,3,overture-2ca62233-668
-Hybrid (no filters),តែគុជ,4,fp-uhwx
-Hybrid (no filters),តែគុជ,5,fp-he7b
-Hybrid,តែគុជ,1,fp-war0
-Hybrid,តែគុជ,2,overture-c5f916a3-4e6
-Hybrid,តែគុជ,3,overture-2ca62233-668
-Hybrid,តែគុជ,4,fp-uhwx
-Hybrid,តែគុជ,5,fp-he7b
-Hybrid + reranker,តែគុជ,1,fp-uhwx
-Hybrid + reranker,តែគុជ,2,overture-f934242b-ea6
-Hybrid + reranker,តែគុជ,3,overture-69919566-e73
+Embeddings,តែគុជ,2,osm-n5858634185
+Embeddings,តែគុជ,3,osm-n5155109501
+Embeddings,តែគុជ,4,osm-n4881053081
+Embeddings,តែគុជ,5,osm-n5221752969
+Hybrid (no filters),តែគុជ,1,fp-uhwx
+Hybrid (no filters),តែគុជ,2,fp-war0
+Hybrid (no filters),តែគុជ,3,fp-he7b
+Hybrid (no filters),តែគុជ,4,overture-c5f916a3-4e6
+Hybrid (no filters),តែគុជ,5,overture-2ca62233-668
+Hybrid,តែគុជ,1,fp-uhwx
+Hybrid,តែគុជ,2,fp-war0
+Hybrid,តែគុជ,3,fp-he7b
+Hybrid,តែគុជ,4,overture-c5f916a3-4e6
+Hybrid,តែគុជ,5,overture-2ca62233-668
+Hybrid + reranker,តែគុជ,1,overture-8c0895f7-c97
+Hybrid + reranker,តែគុជ,2,fp-uhwx
+Hybrid + reranker,តែគុជ,3,overture-f934242b-ea6
 Hybrid + reranker,តែគុជ,4,overture-e0bbad3b-ee4
 Hybrid + reranker,តែគុជ,5,overture-2ca62233-668
 TF-IDF,បាយឆា,1,fp-rqrn
@@ -683,7 +683,7 @@ Embeddings,បាយឆា,1,overture-1ca57cd9-e36
 Embeddings,បាយឆា,2,overture-20546e70-834
 Embeddings,បាយឆា,3,osm-n5146593121
 Embeddings,បាយឆា,4,osm-n4629779383
-Embeddings,បាយឆា,5,overture-3b241467-538
+Embeddings,បាយឆា,5,overture-f023094d-666
 Hybrid (no filters),បាយឆា,1,overture-432eb664-03a
 Hybrid (no filters),បាយឆា,2,overture-41a186de-f66
 Hybrid (no filters),បាយឆា,3,overture-4126ca1e-2dc
@@ -705,19 +705,19 @@ BM25 + fuzzy,kuytiew,3,fp-o9az
 BM25 + fuzzy,kuytiew,4,fp-x277
 BM25 + fuzzy,kuytiew,5,fp-g8hj
 Embeddings,kuytiew,1,osm-n10086923117
-Embeddings,kuytiew,2,osm-n5271783722
-Embeddings,kuytiew,3,osm-n5676879680
+Embeddings,kuytiew,2,osm-n5676879680
+Embeddings,kuytiew,3,osm-n5271783722
 Embeddings,kuytiew,4,osm-n4852405031
 Embeddings,kuytiew,5,osm-n5210891057
 Hybrid (no filters),kuytiew,1,osm-n5271783722
 Hybrid (no filters),kuytiew,2,osm-n4852405031
-Hybrid (no filters),kuytiew,3,fp-agde
-Hybrid (no filters),kuytiew,4,fp-eqlf
+Hybrid (no filters),kuytiew,3,fp-eqlf
+Hybrid (no filters),kuytiew,4,fp-agde
 Hybrid (no filters),kuytiew,5,osm-n6325126596
 Hybrid,kuytiew,1,osm-n5271783722
 Hybrid,kuytiew,2,osm-n4852405031
-Hybrid,kuytiew,3,fp-agde
-Hybrid,kuytiew,4,fp-eqlf
+Hybrid,kuytiew,3,fp-eqlf
+Hybrid,kuytiew,4,fp-agde
 Hybrid,kuytiew,5,osm-n6325126596
 Hybrid + reranker,kuytiew,1,osm-n5271783722
 Hybrid + reranker,kuytiew,2,osm-n6325126596
@@ -742,8 +742,8 @@ BM25 + fuzzy,carry noodle,5,fp-cct6
 Embeddings,carry noodle,1,osm-n4178059189
 Embeddings,carry noodle,2,osm-n13895173201
 Embeddings,carry noodle,3,osm-n6153256885
-Embeddings,carry noodle,4,fp-rw2o
-Embeddings,carry noodle,5,osm-n4703640789
+Embeddings,carry noodle,4,osm-n4703640789
+Embeddings,carry noodle,5,fp-rw2o
 Hybrid (no filters),carry noodle,1,fp-hors
 Hybrid (no filters),carry noodle,2,osm-n4846915921
 Hybrid (no filters),carry noodle,3,fp-dgjr
@@ -822,20 +822,20 @@ Embeddings,sushii,3,overture-95f51769-fde
 Embeddings,sushii,4,canby-0105
 Embeddings,sushii,5,overture-778ec761-0eb
 Hybrid (no filters),sushii,1,fp-gytu
-Hybrid (no filters),sushii,2,overture-778ec761-0eb
-Hybrid (no filters),sushii,3,overture-1581c7cc-c35
+Hybrid (no filters),sushii,2,overture-1581c7cc-c35
+Hybrid (no filters),sushii,3,overture-778ec761-0eb
 Hybrid (no filters),sushii,4,fp-arzg
 Hybrid (no filters),sushii,5,overture-fb34fd81-61f
 Hybrid,sushii,1,fp-gytu
-Hybrid,sushii,2,overture-778ec761-0eb
-Hybrid,sushii,3,overture-1581c7cc-c35
+Hybrid,sushii,2,overture-1581c7cc-c35
+Hybrid,sushii,3,overture-778ec761-0eb
 Hybrid,sushii,4,fp-arzg
 Hybrid,sushii,5,overture-fb34fd81-61f
 Hybrid + reranker,sushii,1,overture-1581c7cc-c35
 Hybrid + reranker,sushii,2,overture-fb34fd81-61f
-Hybrid + reranker,sushii,3,fp-h9k3
-Hybrid + reranker,sushii,4,overture-fe268183-bbb
-Hybrid + reranker,sushii,5,overture-4d2e2437-8c6
+Hybrid + reranker,sushii,3,osm-n6337622112
+Hybrid + reranker,sushii,4,fp-h9k3
+Hybrid + reranker,sushii,5,overture-fe268183-bbb
 TF-IDF,num banh chuk,1,fp-w0lj
 TF-IDF,num banh chuk,2,fp-syic
 TF-IDF,num banh chuk,3,fp-g0nt
@@ -914,8 +914,8 @@ TF-IDF,vegetarian food,5,overture-c18f1cb1-80e
 TF-IDF + Cosine,vegetarian food,1,overture-17da4080-967
 TF-IDF + Cosine,vegetarian food,2,overture-125cd02a-158
 TF-IDF + Cosine,vegetarian food,3,osm-n10173034518
-TF-IDF + Cosine,vegetarian food,4,osm-n7193026285
-TF-IDF + Cosine,vegetarian food,5,overture-127e3b9e-c49
+TF-IDF + Cosine,vegetarian food,4,overture-127e3b9e-c49
+TF-IDF + Cosine,vegetarian food,5,osm-n5314235621
 BM25 + fuzzy,vegetarian food,1,overture-17da4080-967
 BM25 + fuzzy,vegetarian food,2,osm-n5239207923
 BM25 + fuzzy,vegetarian food,3,overture-e139d2f5-1a2
@@ -937,10 +937,10 @@ Hybrid,vegetarian food,3,overture-d87942aa-e96
 Hybrid,vegetarian food,4,overture-08bedca8-789
 Hybrid,vegetarian food,5,overture-a57a301c-d2a
 Hybrid + reranker,vegetarian food,1,overture-21573739-3af
-Hybrid + reranker,vegetarian food,2,overture-d8301b9c-0be
-Hybrid + reranker,vegetarian food,3,overture-e139d2f5-1a2
-Hybrid + reranker,vegetarian food,4,osm-n5239207923
-Hybrid + reranker,vegetarian food,5,overture-125cd02a-158
+Hybrid + reranker,vegetarian food,2,overture-e139d2f5-1a2
+Hybrid + reranker,vegetarian food,3,osm-n5239207923
+Hybrid + reranker,vegetarian food,4,overture-125cd02a-158
+Hybrid + reranker,vegetarian food,5,overture-d87942aa-e96
 TF-IDF,spicy noodle soup,1,fp-lbid
 TF-IDF,spicy noodle soup,2,fp-u0q5
 TF-IDF,spicy noodle soup,3,fp-rd1y
@@ -989,8 +989,8 @@ TF-IDF + Cosine,breakfast,5,osm-n4184767589
 BM25 + fuzzy,breakfast,1,fp-odpt
 BM25 + fuzzy,breakfast,2,osm-w1353104960
 BM25 + fuzzy,breakfast,3,overture-9692a951-b3f
-BM25 + fuzzy,breakfast,4,overture-de4faf27-676
-BM25 + fuzzy,breakfast,5,osm-n7041723486
+BM25 + fuzzy,breakfast,4,osm-n7041723486
+BM25 + fuzzy,breakfast,5,overture-de4faf27-676
 Embeddings,breakfast,1,overture-bc11b687-bc0
 Embeddings,breakfast,2,overture-de4faf27-676
 Embeddings,breakfast,3,overture-4adffa12-d1e
@@ -1029,7 +1029,7 @@ BM25 + fuzzy,seafood,5,fp-hcji
 Embeddings,seafood,1,overture-18e16076-9d6
 Embeddings,seafood,2,overture-676d56dc-d37
 Embeddings,seafood,3,overture-a0b92e8f-695
-Embeddings,seafood,4,overture-95500b91-1c7
+Embeddings,seafood,4,fp-hj3f
 Embeddings,seafood,5,overture-35fe818b-0d7
 Hybrid (no filters),seafood,1,fp-t4o4
 Hybrid (no filters),seafood,2,fp-d0ss
@@ -1065,7 +1065,7 @@ Embeddings,hot pot,1,osm-n4820433424
 Embeddings,hot pot,2,osm-n6337621789
 Embeddings,hot pot,3,osm-n5622505579
 Embeddings,hot pot,4,fp-dvdt
-Embeddings,hot pot,5,overture-1efe4eb6-461
+Embeddings,hot pot,5,osm-n4400727293
 Hybrid (no filters),hot pot,1,fp-dvdt
 Hybrid (no filters),hot pot,2,fp-g108
 Hybrid (no filters),hot pot,3,fp-hijn
@@ -1115,21 +1115,21 @@ Hybrid + reranker,coffee in Toul Kork,2,overture-0ed77d87-c29
 Hybrid + reranker,coffee in Toul Kork,3,overture-dfb25a35-102
 Hybrid + reranker,coffee in Toul Kork,4,overture-63b2eacb-a3f
 Hybrid + reranker,coffee in Toul Kork,5,overture-b4049edb-97b
-TF-IDF,pizza in BKK1,1,fp-st5y
-TF-IDF,pizza in BKK1,2,fp-oy3z
-TF-IDF,pizza in BKK1,3,fp-m04y
-TF-IDF,pizza in BKK1,4,fp-thpc
-TF-IDF,pizza in BKK1,5,fp-ydur
-TF-IDF + Cosine,pizza in BKK1,1,fp-z1ov
-TF-IDF + Cosine,pizza in BKK1,2,osm-n11245872438
-TF-IDF + Cosine,pizza in BKK1,3,fp-jvs1
-TF-IDF + Cosine,pizza in BKK1,4,fp-u472
-TF-IDF + Cosine,pizza in BKK1,5,fp-dk07
+TF-IDF,pizza in BKK1,1,osm-n11245872438
+TF-IDF,pizza in BKK1,2,fp-st5y
+TF-IDF,pizza in BKK1,3,fp-oy3z
+TF-IDF,pizza in BKK1,4,fp-gnwc
+TF-IDF,pizza in BKK1,5,fp-thpc
+TF-IDF + Cosine,pizza in BKK1,1,osm-n11245872438
+TF-IDF + Cosine,pizza in BKK1,2,overture-74fc51bc-fdc
+TF-IDF + Cosine,pizza in BKK1,3,overture-f66163c3-01b
+TF-IDF + Cosine,pizza in BKK1,4,overture-399868c0-dfc
+TF-IDF + Cosine,pizza in BKK1,5,overture-448d33b4-534
 BM25 + fuzzy,pizza in BKK1,1,osm-n11245872438
-BM25 + fuzzy,pizza in BKK1,2,fp-z1ov
-BM25 + fuzzy,pizza in BKK1,3,fp-y8t8
-BM25 + fuzzy,pizza in BKK1,4,overture-103e074d-a84
-BM25 + fuzzy,pizza in BKK1,5,canby-0098
+BM25 + fuzzy,pizza in BKK1,2,yp-0008
+BM25 + fuzzy,pizza in BKK1,3,canby-0098
+BM25 + fuzzy,pizza in BKK1,4,fp-gnwc
+BM25 + fuzzy,pizza in BKK1,5,fp-cy24
 Embeddings,pizza in BKK1,1,overture-8ae2f5ce-2d5
 Embeddings,pizza in BKK1,2,overture-5ff6cd13-229
 Embeddings,pizza in BKK1,3,overture-577f888f-459
@@ -1138,14 +1138,14 @@ Embeddings,pizza in BKK1,5,overture-74ba7b47-c28
 Hybrid (no filters),pizza in BKK1,1,osm-n11245872438
 Hybrid,pizza in BKK1,1,fp-go3i
 Hybrid,pizza in BKK1,2,osm-n11245872438
-Hybrid,pizza in BKK1,3,fp-z1ov
-Hybrid,pizza in BKK1,4,osm-n2664693148
-Hybrid,pizza in BKK1,5,overture-103e074d-a84
-Hybrid + reranker,pizza in BKK1,1,osm-n11109302810
-Hybrid + reranker,pizza in BKK1,2,osm-n6319115793
+Hybrid,pizza in BKK1,3,overture-103e074d-a84
+Hybrid,pizza in BKK1,4,osm-n11109302810
+Hybrid,pizza in BKK1,5,overture-50f2ef6f-a26
+Hybrid + reranker,pizza in BKK1,1,osm-n2381472245
+Hybrid + reranker,pizza in BKK1,2,osm-n11109302810
 Hybrid + reranker,pizza in BKK1,3,osm-n11245872438
-Hybrid + reranker,pizza in BKK1,4,osm-n2664693148
-Hybrid + reranker,pizza in BKK1,5,osm-n6048459185
+Hybrid + reranker,pizza in BKK1,4,overture-103e074d-a84
+Hybrid + reranker,pizza in BKK1,5,osm-n9410554982
 TF-IDF,bbq in Sen Sok,1,overture-0cd83540-9ab
 TF-IDF,bbq in Sen Sok,2,overture-2840a62a-a22
 TF-IDF,bbq in Sen Sok,3,fp-mlgl
@@ -1197,15 +1197,15 @@ BM25 + fuzzy,sushi in Chamkar Mon,3,osm-n4596400090
 BM25 + fuzzy,sushi in Chamkar Mon,4,overture-37bd7b83-cea
 BM25 + fuzzy,sushi in Chamkar Mon,5,overture-37b95f26-b69
 Embeddings,sushi in Chamkar Mon,1,osm-n10722547494
-Embeddings,sushi in Chamkar Mon,2,osm-w847782174
-Embeddings,sushi in Chamkar Mon,3,overture-932fd3ee-9f7
-Embeddings,sushi in Chamkar Mon,4,canby-0106
-Embeddings,sushi in Chamkar Mon,5,overture-2e3c9b5a-04c
+Embeddings,sushi in Chamkar Mon,2,overture-932fd3ee-9f7
+Embeddings,sushi in Chamkar Mon,3,canby-0106
+Embeddings,sushi in Chamkar Mon,4,overture-2e3c9b5a-04c
+Embeddings,sushi in Chamkar Mon,5,osm-n5615195880
 Hybrid (no filters),sushi in Chamkar Mon,1,fp-gytu
 Hybrid (no filters),sushi in Chamkar Mon,2,fp-h9k3
 Hybrid (no filters),sushi in Chamkar Mon,3,overture-932fd3ee-9f7
-Hybrid (no filters),sushi in Chamkar Mon,4,overture-2e3c9b5a-04c
-Hybrid (no filters),sushi in Chamkar Mon,5,overture-1581c7cc-c35
+Hybrid (no filters),sushi in Chamkar Mon,4,overture-1581c7cc-c35
+Hybrid (no filters),sushi in Chamkar Mon,5,overture-2e3c9b5a-04c
 Hybrid,sushi in Chamkar Mon,1,overture-932fd3ee-9f7
 Hybrid,sushi in Chamkar Mon,2,overture-2e3c9b5a-04c
 Hybrid,sushi in Chamkar Mon,3,overture-9883cce6-4c6
@@ -1272,8 +1272,8 @@ Embeddings,bubble tea in Daun Penh,3,overture-d313b90b-dd7
 Embeddings,bubble tea in Daun Penh,4,overture-63583220-24b
 Embeddings,bubble tea in Daun Penh,5,overture-7e77db9c-5ae
 Hybrid (no filters),bubble tea in Daun Penh,1,fp-war0
-Hybrid (no filters),bubble tea in Daun Penh,2,fp-he7b
-Hybrid (no filters),bubble tea in Daun Penh,3,fp-uhwx
+Hybrid (no filters),bubble tea in Daun Penh,2,fp-uhwx
+Hybrid (no filters),bubble tea in Daun Penh,3,fp-he7b
 Hybrid (no filters),bubble tea in Daun Penh,4,overture-e0bbad3b-ee4
 Hybrid (no filters),bubble tea in Daun Penh,5,fp-jzfv
 Hybrid,bubble tea in Daun Penh,1,overture-abe614e8-e52
@@ -1298,14 +1298,14 @@ TF-IDF + Cosine,coffee near CADT,4,overture-06d49085-8a2
 TF-IDF + Cosine,coffee near CADT,5,fp-pumz
 BM25 + fuzzy,coffee near CADT,1,fp-cia8
 BM25 + fuzzy,coffee near CADT,2,fp-p4pw
-BM25 + fuzzy,coffee near CADT,3,fp-pumz
-BM25 + fuzzy,coffee near CADT,4,yp-0013
-BM25 + fuzzy,coffee near CADT,5,overture-c265ff7b-cea
+BM25 + fuzzy,coffee near CADT,3,overture-c265ff7b-cea
+BM25 + fuzzy,coffee near CADT,4,fp-pumz
+BM25 + fuzzy,coffee near CADT,5,yp-0013
 Embeddings,coffee near CADT,1,overture-22d4a0ae-368
 Embeddings,coffee near CADT,2,overture-90d6d2ad-fda
 Embeddings,coffee near CADT,3,overture-e8ee797a-ff5
 Embeddings,coffee near CADT,4,overture-ee3bc71c-1a7
-Embeddings,coffee near CADT,5,overture-9733ca22-444
+Embeddings,coffee near CADT,5,osm-n13607375002
 Hybrid (no filters),coffee near CADT,1,canby-0054
 Hybrid (no filters),coffee near CADT,2,overture-06d49085-8a2
 Hybrid (no filters),coffee near CADT,3,foodchow-0004
@@ -1330,17 +1330,17 @@ TF-IDF + Cosine,kuy teav near Independence Monument,1,fp-cia8
 TF-IDF + Cosine,kuy teav near Independence Monument,2,fp-k4ut
 TF-IDF + Cosine,kuy teav near Independence Monument,3,fp-h283
 TF-IDF + Cosine,kuy teav near Independence Monument,4,fp-p4pw
-TF-IDF + Cosine,kuy teav near Independence Monument,5,fp-dl9p
+TF-IDF + Cosine,kuy teav near Independence Monument,5,overture-c265ff7b-cea
 BM25 + fuzzy,kuy teav near Independence Monument,1,fp-k4ut
 BM25 + fuzzy,kuy teav near Independence Monument,2,fp-cia8
 BM25 + fuzzy,kuy teav near Independence Monument,3,fp-s8n8
 BM25 + fuzzy,kuy teav near Independence Monument,4,fp-dl9p
 BM25 + fuzzy,kuy teav near Independence Monument,5,fp-h283
-Embeddings,kuy teav near Independence Monument,1,fp-swj2
-Embeddings,kuy teav near Independence Monument,2,osm-w672488741
-Embeddings,kuy teav near Independence Monument,3,osm-n5271783722
-Embeddings,kuy teav near Independence Monument,4,osm-n5463252724
-Embeddings,kuy teav near Independence Monument,5,osm-n4852405031
+Embeddings,kuy teav near Independence Monument,1,osm-w672488741
+Embeddings,kuy teav near Independence Monument,2,fp-swj2
+Embeddings,kuy teav near Independence Monument,3,osm-n5463252724
+Embeddings,kuy teav near Independence Monument,4,osm-n4852405031
+Embeddings,kuy teav near Independence Monument,5,osm-n1643183356
 Hybrid (no filters),kuy teav near Independence Monument,1,osm-n5271783722
 Hybrid (no filters),kuy teav near Independence Monument,2,osm-n4852405031
 Hybrid (no filters),kuy teav near Independence Monument,3,fp-ieta
@@ -1364,8 +1364,8 @@ TF-IDF,pizza near Aeon Mall 1,5,fp-st5y
 TF-IDF + Cosine,pizza near Aeon Mall 1,1,fp-cia8
 TF-IDF + Cosine,pizza near Aeon Mall 1,2,fp-p4pw
 TF-IDF + Cosine,pizza near Aeon Mall 1,3,fp-vqi6
-TF-IDF + Cosine,pizza near Aeon Mall 1,4,overture-06d49085-8a2
-TF-IDF + Cosine,pizza near Aeon Mall 1,5,overture-c265ff7b-cea
+TF-IDF + Cosine,pizza near Aeon Mall 1,4,overture-c265ff7b-cea
+TF-IDF + Cosine,pizza near Aeon Mall 1,5,overture-06d49085-8a2
 BM25 + fuzzy,pizza near Aeon Mall 1,1,overture-771a50f9-025
 BM25 + fuzzy,pizza near Aeon Mall 1,2,fp-bjbc
 BM25 + fuzzy,pizza near Aeon Mall 1,3,fp-oy3z
@@ -1375,7 +1375,7 @@ Embeddings,pizza near Aeon Mall 1,1,overture-771a50f9-025
 Embeddings,pizza near Aeon Mall 1,2,overture-ffd653eb-af4
 Embeddings,pizza near Aeon Mall 1,3,fp-lmu5
 Embeddings,pizza near Aeon Mall 1,4,overture-5ff6cd13-229
-Embeddings,pizza near Aeon Mall 1,5,osm-n2664693148
+Embeddings,pizza near Aeon Mall 1,5,overture-b40c9f6a-570
 Hybrid (no filters),pizza near Aeon Mall 1,1,overture-771a50f9-025
 Hybrid (no filters),pizza near Aeon Mall 1,2,fp-lmu5
 Hybrid (no filters),pizza near Aeon Mall 1,3,fp-xxsz
@@ -1405,7 +1405,7 @@ BM25 + fuzzy,bbq near Russian Market,1,canby-0054
 BM25 + fuzzy,bbq near Russian Market,2,fp-cia8
 BM25 + fuzzy,bbq near Russian Market,3,fp-p4pw
 BM25 + fuzzy,bbq near Russian Market,4,canby-0092
-BM25 + fuzzy,bbq near Russian Market,5,canby-0087
+BM25 + fuzzy,bbq near Russian Market,5,overture-c265ff7b-cea
 Embeddings,bbq near Russian Market,1,osm-n6337601401
 Embeddings,bbq near Russian Market,2,canby-0118
 Embeddings,bbq near Russian Market,3,overture-767812ff-5f5
@@ -1448,17 +1448,17 @@ Embeddings,starbucks,4,overture-5638f248-871
 Embeddings,starbucks,5,overture-d42ed097-445
 Hybrid (no filters),starbucks,1,overture-c2151c02-c77
 Hybrid (no filters),starbucks,2,fp-tom1
-Hybrid (no filters),starbucks,3,fp-h5xd
-Hybrid (no filters),starbucks,4,overture-d42ed097-445
-Hybrid (no filters),starbucks,5,overture-6dc5d082-4c5
+Hybrid (no filters),starbucks,3,overture-8c875986-b28
+Hybrid (no filters),starbucks,4,fp-h5xd
+Hybrid (no filters),starbucks,5,overture-d42ed097-445
 Hybrid,starbucks,1,overture-c2151c02-c77
 Hybrid,starbucks,2,fp-tom1
-Hybrid,starbucks,3,fp-h5xd
-Hybrid,starbucks,4,overture-d42ed097-445
-Hybrid,starbucks,5,overture-6dc5d082-4c5
+Hybrid,starbucks,3,overture-8c875986-b28
+Hybrid,starbucks,4,fp-h5xd
+Hybrid,starbucks,5,overture-d42ed097-445
 Hybrid + reranker,starbucks,1,osm-n5924104892
 Hybrid + reranker,starbucks,2,osm-n4834451626
-Hybrid + reranker,starbucks,3,overture-5638f248-871
+Hybrid + reranker,starbucks,3,overture-8c875986-b28
 Hybrid + reranker,starbucks,4,overture-d42ed097-445
 Hybrid + reranker,starbucks,5,overture-c2151c02-c77
 TF-IDF,pizza company,1,canby-0098
@@ -1470,7 +1470,7 @@ TF-IDF + Cosine,pizza company,1,overture-e5bf40ab-df7
 TF-IDF + Cosine,pizza company,2,overture-9d23228f-421
 TF-IDF + Cosine,pizza company,3,osm-n5909426877
 TF-IDF + Cosine,pizza company,4,osm-n5036655823
-TF-IDF + Cosine,pizza company,5,overture-8c660f69-0c9
+TF-IDF + Cosine,pizza company,5,overture-677b81f9-6fa
 BM25 + fuzzy,pizza company,1,overture-9d23228f-421
 BM25 + fuzzy,pizza company,2,osm-n5036655823
 BM25 + fuzzy,pizza company,3,osm-n5909426877
@@ -1482,13 +1482,13 @@ Embeddings,pizza company,3,overture-771a50f9-025
 Embeddings,pizza company,4,overture-103e074d-a84
 Embeddings,pizza company,5,overture-9d23228f-421
 Hybrid (no filters),pizza company,1,overture-9d23228f-421
-Hybrid (no filters),pizza company,2,overture-b0fbe9d3-d4e
-Hybrid (no filters),pizza company,3,osm-n2982762055
+Hybrid (no filters),pizza company,2,osm-n2982762055
+Hybrid (no filters),pizza company,3,overture-b0fbe9d3-d4e
 Hybrid (no filters),pizza company,4,overture-06e425ab-47d
 Hybrid (no filters),pizza company,5,overture-103e074d-a84
 Hybrid,pizza company,1,overture-9d23228f-421
-Hybrid,pizza company,2,overture-b0fbe9d3-d4e
-Hybrid,pizza company,3,osm-n2982762055
+Hybrid,pizza company,2,osm-n2982762055
+Hybrid,pizza company,3,overture-b0fbe9d3-d4e
 Hybrid,pizza company,4,overture-06e425ab-47d
 Hybrid,pizza company,5,overture-103e074d-a84
 Hybrid + reranker,pizza company,1,overture-9d23228f-421
@@ -1515,15 +1515,15 @@ Embeddings,brown coffee,1,overture-f09f642a-e0a
 Embeddings,brown coffee,2,overture-4b4d97a4-bc9
 Embeddings,brown coffee,3,overture-738924fe-eb8
 Embeddings,brown coffee,4,overture-9733ca22-444
-Embeddings,brown coffee,5,osm-w228762897
+Embeddings,brown coffee,5,overture-34936d4c-969
 Hybrid (no filters),brown coffee,1,overture-4b4d97a4-bc9
-Hybrid (no filters),brown coffee,2,overture-5c84c63e-4f7
-Hybrid (no filters),brown coffee,3,overture-738924fe-eb8
+Hybrid (no filters),brown coffee,2,overture-738924fe-eb8
+Hybrid (no filters),brown coffee,3,overture-5c84c63e-4f7
 Hybrid (no filters),brown coffee,4,overture-abe484dd-e45
 Hybrid (no filters),brown coffee,5,osm-n4055822890
 Hybrid,brown coffee,1,overture-4b4d97a4-bc9
-Hybrid,brown coffee,2,overture-5c84c63e-4f7
-Hybrid,brown coffee,3,overture-738924fe-eb8
+Hybrid,brown coffee,2,overture-738924fe-eb8
+Hybrid,brown coffee,3,overture-5c84c63e-4f7
 Hybrid,brown coffee,4,overture-abe484dd-e45
 Hybrid,brown coffee,5,osm-n4055822890
 Hybrid + reranker,brown coffee,1,osm-n9900150719
@@ -1629,16 +1629,16 @@ TF-IDF,korean bbq,5,fp-yj4k
 TF-IDF + Cosine,korean bbq,1,fp-a76a
 TF-IDF + Cosine,korean bbq,2,overture-184cd805-5d9
 TF-IDF + Cosine,korean bbq,3,fp-wad5
-TF-IDF + Cosine,korean bbq,4,fp-nscb
-TF-IDF + Cosine,korean bbq,5,fp-zger
+TF-IDF + Cosine,korean bbq,4,overture-29bd2a20-26f
+TF-IDF + Cosine,korean bbq,5,fp-nscb
 BM25 + fuzzy,korean bbq,1,fp-thpc
 BM25 + fuzzy,korean bbq,2,fp-hcji
 BM25 + fuzzy,korean bbq,3,fp-nscb
 BM25 + fuzzy,korean bbq,4,canby-0110
-BM25 + fuzzy,korean bbq,5,fp-a76a
+BM25 + fuzzy,korean bbq,5,fp-wad5
 Embeddings,korean bbq,1,osm-n6337621896
-Embeddings,korean bbq,2,osm-n11304262061
-Embeddings,korean bbq,3,osm-n6335609492
+Embeddings,korean bbq,2,osm-n6335609492
+Embeddings,korean bbq,3,osm-n11304262061
 Embeddings,korean bbq,4,osm-n5188401825
 Embeddings,korean bbq,5,overture-53ddcf25-224
 Hybrid (no filters),korean bbq,1,canby-0110
@@ -1697,8 +1697,8 @@ TF-IDF,steak,3,fp-lyf7
 TF-IDF,steak,4,fp-perm
 TF-IDF,steak,5,fp-qoye
 TF-IDF + Cosine,steak,1,overture-dcc15e50-9b9
-TF-IDF + Cosine,steak,2,fp-qekm
-TF-IDF + Cosine,steak,3,overture-3d8bff1d-41a
+TF-IDF + Cosine,steak,2,overture-3d8bff1d-41a
+TF-IDF + Cosine,steak,3,fp-qekm
 TF-IDF + Cosine,steak,4,overture-91148a60-b74
 TF-IDF + Cosine,steak,5,osm-n11304253111
 BM25 + fuzzy,steak,1,fp-n0tg
@@ -1746,13 +1746,13 @@ Embeddings,pasta,2,osm-n4695128891
 Embeddings,pasta,3,canby-0091
 Embeddings,pasta,4,overture-fa59bd3e-ef6
 Embeddings,pasta,5,osm-n4466850490
-Hybrid (no filters),pasta,1,overture-fa59bd3e-ef6
-Hybrid (no filters),pasta,2,overture-d978444a-ee8
+Hybrid (no filters),pasta,1,overture-d978444a-ee8
+Hybrid (no filters),pasta,2,overture-fa59bd3e-ef6
 Hybrid (no filters),pasta,3,overture-db0d32f4-a4e
 Hybrid (no filters),pasta,4,overture-61fd3168-7b9
 Hybrid (no filters),pasta,5,overture-c8f083a1-4e9
-Hybrid,pasta,1,overture-fa59bd3e-ef6
-Hybrid,pasta,2,overture-d978444a-ee8
+Hybrid,pasta,1,overture-d978444a-ee8
+Hybrid,pasta,2,overture-fa59bd3e-ef6
 Hybrid,pasta,3,overture-db0d32f4-a4e
 Hybrid,pasta,4,overture-61fd3168-7b9
 Hybrid,pasta,5,overture-c8f083a1-4e9
@@ -1810,7 +1810,7 @@ BM25 + fuzzy,indian food,1,canby-0072
 BM25 + fuzzy,indian food,2,canby-0077
 BM25 + fuzzy,indian food,3,yp-0007
 BM25 + fuzzy,indian food,4,yp-0005
-BM25 + fuzzy,indian food,5,overture-7da99c94-3b5
+BM25 + fuzzy,indian food,5,canby-0068
 Embeddings,indian food,1,osm-n4066072840
 Embeddings,indian food,2,osm-n3803370775
 Embeddings,indian food,3,fp-vov3
@@ -1848,9 +1848,9 @@ BM25 + fuzzy,thai food,4,osm-n2699940102
 BM25 + fuzzy,thai food,5,osm-n11109089805
 Embeddings,thai food,1,overture-2105aade-714
 Embeddings,thai food,2,osm-n4229994951
-Embeddings,thai food,3,osm-n5301698600
-Embeddings,thai food,4,osm-n7152690785
-Embeddings,thai food,5,osm-n5009266322
+Embeddings,thai food,3,osm-n5009266322
+Embeddings,thai food,4,osm-n1765757937
+Embeddings,thai food,5,osm-n5301698600
 Hybrid (no filters),thai food,1,osm-n5301698600
 Hybrid (no filters),thai food,2,osm-n7152690785
 Hybrid (no filters),thai food,3,osm-n5155205917
@@ -1862,10 +1862,10 @@ Hybrid,thai food,3,osm-n5155205917
 Hybrid,thai food,4,osm-n1765757937
 Hybrid,thai food,5,osm-n5135147521
 Hybrid + reranker,thai food,1,overture-2105aade-714
-Hybrid + reranker,thai food,2,osm-n10718130810
-Hybrid + reranker,thai food,3,osm-n5301698600
-Hybrid + reranker,thai food,4,osm-n6714978623
-Hybrid + reranker,thai food,5,osm-n6933988185
+Hybrid + reranker,thai food,2,osm-n5301698600
+Hybrid + reranker,thai food,3,osm-n6714978623
+Hybrid + reranker,thai food,4,osm-n6933988185
+Hybrid + reranker,thai food,5,osm-n7152690785
 TF-IDF,tom yum,1,fp-rd1y
 TF-IDF,tom yum,2,fp-lbid
 TF-IDF,tom yum,3,fp-r6h4
@@ -1880,7 +1880,7 @@ BM25 + fuzzy,tom yum,1,fp-y73o
 BM25 + fuzzy,tom yum,2,overture-8c634c92-464
 BM25 + fuzzy,tom yum,3,fp-ltvx
 BM25 + fuzzy,tom yum,4,fp-q4lk
-BM25 + fuzzy,tom yum,5,fp-snzf
+BM25 + fuzzy,tom yum,5,overture-4bc68661-daa
 Embeddings,tom yum,1,osm-n4191855911
 Embeddings,tom yum,2,overture-af0bdd05-30e
 Embeddings,tom yum,3,overture-8c634c92-464
@@ -1897,10 +1897,10 @@ Hybrid,tom yum,3,overture-c754d74b-1ac
 Hybrid,tom yum,4,overture-4bc68661-daa
 Hybrid,tom yum,5,overture-56f533cf-f23
 Hybrid + reranker,tom yum,1,overture-8c634c92-464
-Hybrid + reranker,tom yum,2,overture-48868221-3a6
-Hybrid + reranker,tom yum,3,overture-4bc68661-daa
-Hybrid + reranker,tom yum,4,overture-b4037eb6-db7
-Hybrid + reranker,tom yum,5,overture-c754d74b-1ac
+Hybrid + reranker,tom yum,2,overture-4bc68661-daa
+Hybrid + reranker,tom yum,3,overture-b4037eb6-db7
+Hybrid + reranker,tom yum,4,overture-c754d74b-1ac
+Hybrid + reranker,tom yum,5,overture-dbb6a250-138
 TF-IDF,fried chicken,1,fp-lbid
 TF-IDF,fried chicken,2,fp-u0q5
 TF-IDF,fried chicken,3,fp-kiu5
@@ -1915,7 +1915,7 @@ BM25 + fuzzy,fried chicken,1,fp-h9sz
 BM25 + fuzzy,fried chicken,2,fp-u0q5
 BM25 + fuzzy,fried chicken,3,fp-d9ax
 BM25 + fuzzy,fried chicken,4,fp-krpb
-BM25 + fuzzy,fried chicken,5,fp-scuz
+BM25 + fuzzy,fried chicken,5,fp-a4ah
 Embeddings,fried chicken,1,overture-f21db139-22e
 Embeddings,fried chicken,2,overture-8f255e86-961
 Embeddings,fried chicken,3,overture-c976f35b-3d6
@@ -1942,35 +1942,35 @@ TF-IDF,ice cream,3,fp-q2q4
 TF-IDF,ice cream,4,fp-nyie
 TF-IDF,ice cream,5,fp-kwzb
 TF-IDF + Cosine,ice cream,1,osm-n5177940121
-TF-IDF + Cosine,ice cream,2,overture-eb6a86af-3f9
-TF-IDF + Cosine,ice cream,3,osm-n5452419785
+TF-IDF + Cosine,ice cream,2,osm-n5452419785
+TF-IDF + Cosine,ice cream,3,overture-eb6a86af-3f9
 TF-IDF + Cosine,ice cream,4,osm-n6340996317
 TF-IDF + Cosine,ice cream,5,fp-ag9x
 BM25 + fuzzy,ice cream,1,fp-ghpk
-BM25 + fuzzy,ice cream,2,fp-hki7
-BM25 + fuzzy,ice cream,3,fp-wdcr
+BM25 + fuzzy,ice cream,2,fp-wdcr
+BM25 + fuzzy,ice cream,3,fp-hki7
 BM25 + fuzzy,ice cream,4,fp-kwzb
 BM25 + fuzzy,ice cream,5,fp-nyie
 Embeddings,ice cream,1,canby-0040
 Embeddings,ice cream,2,overture-6eb40a90-ed5
-Embeddings,ice cream,3,osm-n5452419785
-Embeddings,ice cream,4,overture-8e05d7a3-60c
-Embeddings,ice cream,5,overture-815c0111-1c7
-Hybrid (no filters),ice cream,1,overture-8e05d7a3-60c
-Hybrid (no filters),ice cream,2,overture-9b492106-b91
-Hybrid (no filters),ice cream,3,overture-6276f1b2-d99
-Hybrid (no filters),ice cream,4,osm-n5452419785
+Embeddings,ice cream,3,overture-8e05d7a3-60c
+Embeddings,ice cream,4,overture-815c0111-1c7
+Embeddings,ice cream,5,overture-93c64637-8ae
+Hybrid (no filters),ice cream,1,osm-n5452419785
+Hybrid (no filters),ice cream,2,overture-8e05d7a3-60c
+Hybrid (no filters),ice cream,3,overture-9b492106-b91
+Hybrid (no filters),ice cream,4,overture-6276f1b2-d99
 Hybrid (no filters),ice cream,5,overture-fbcf3ff0-3c8
-Hybrid,ice cream,1,overture-8e05d7a3-60c
-Hybrid,ice cream,2,overture-9b492106-b91
-Hybrid,ice cream,3,overture-6276f1b2-d99
-Hybrid,ice cream,4,osm-n5452419785
+Hybrid,ice cream,1,osm-n5452419785
+Hybrid,ice cream,2,overture-8e05d7a3-60c
+Hybrid,ice cream,3,overture-9b492106-b91
+Hybrid,ice cream,4,overture-6276f1b2-d99
 Hybrid,ice cream,5,overture-fbcf3ff0-3c8
-Hybrid + reranker,ice cream,1,overture-9b492106-b91
-Hybrid + reranker,ice cream,2,overture-ff03165e-be9
-Hybrid + reranker,ice cream,3,osm-n5452419785
-Hybrid + reranker,ice cream,4,overture-93c64637-8ae
-Hybrid + reranker,ice cream,5,overture-8e05d7a3-60c
+Hybrid + reranker,ice cream,1,overture-12a5f53d-109
+Hybrid + reranker,ice cream,2,overture-9b492106-b91
+Hybrid + reranker,ice cream,3,overture-ff03165e-be9
+Hybrid + reranker,ice cream,4,osm-n5452419785
+Hybrid + reranker,ice cream,5,overture-93c64637-8ae
 TF-IDF,smoothie,1,fp-mlv2
 TF-IDF,smoothie,2,fp-hcwl
 TF-IDF,smoothie,3,fp-ltez
@@ -1991,13 +1991,13 @@ Embeddings,smoothie,2,overture-a273de3b-9a7
 Embeddings,smoothie,3,overture-8e9c6d40-543
 Embeddings,smoothie,4,overture-b1004256-dcf
 Embeddings,smoothie,5,overture-dfbd3f58-b0f
-Hybrid (no filters),smoothie,1,fp-jioq
-Hybrid (no filters),smoothie,2,fp-y0yq
+Hybrid (no filters),smoothie,1,fp-y0yq
+Hybrid (no filters),smoothie,2,fp-jioq
 Hybrid (no filters),smoothie,3,fp-e1eh
 Hybrid (no filters),smoothie,4,overture-a273de3b-9a7
 Hybrid (no filters),smoothie,5,overture-1830e376-492
-Hybrid,smoothie,1,fp-jioq
-Hybrid,smoothie,2,fp-y0yq
+Hybrid,smoothie,1,fp-y0yq
+Hybrid,smoothie,2,fp-jioq
 Hybrid,smoothie,3,fp-e1eh
 Hybrid,smoothie,4,overture-a273de3b-9a7
 Hybrid,smoothie,5,overture-1830e376-492
@@ -2048,9 +2048,9 @@ TF-IDF,matcha,4,osm-n5142290923
 TF-IDF,matcha,5,osm-n9900150719
 TF-IDF + Cosine,matcha,1,fp-eh7d
 TF-IDF + Cosine,matcha,2,fp-wqp6
-TF-IDF + Cosine,matcha,3,fp-vd4s
-TF-IDF + Cosine,matcha,4,fp-swj2
-TF-IDF + Cosine,matcha,5,fp-orvy
+TF-IDF + Cosine,matcha,3,fp-swj2
+TF-IDF + Cosine,matcha,4,fp-vd4s
+TF-IDF + Cosine,matcha,5,fp-uhwx
 BM25 + fuzzy,matcha,1,fp-rs1w
 BM25 + fuzzy,matcha,2,fp-swj2
 BM25 + fuzzy,matcha,3,fp-ugwv
@@ -2063,19 +2063,19 @@ Embeddings,matcha,4,fp-r6hg
 Embeddings,matcha,5,overture-c1943d06-496
 Hybrid (no filters),matcha,1,fp-uhwx
 Hybrid (no filters),matcha,2,fp-he7b
-Hybrid (no filters),matcha,3,fp-g9ox
-Hybrid (no filters),matcha,4,fp-war0
+Hybrid (no filters),matcha,3,fp-war0
+Hybrid (no filters),matcha,4,fp-g9ox
 Hybrid (no filters),matcha,5,overture-c5f916a3-4e6
 Hybrid,matcha,1,fp-uhwx
 Hybrid,matcha,2,fp-he7b
-Hybrid,matcha,3,fp-g9ox
-Hybrid,matcha,4,fp-war0
+Hybrid,matcha,3,fp-war0
+Hybrid,matcha,4,fp-g9ox
 Hybrid,matcha,5,overture-c5f916a3-4e6
 Hybrid + reranker,matcha,1,fp-ydgq
 Hybrid + reranker,matcha,2,fp-uhwx
 Hybrid + reranker,matcha,3,fp-g9ox
-Hybrid + reranker,matcha,4,fp-he7b
-Hybrid + reranker,matcha,5,overture-e0bbad3b-ee4
+Hybrid + reranker,matcha,4,overture-8c0895f7-c97
+Hybrid + reranker,matcha,5,fp-he7b
 TF-IDF,donut,1,overture-504e29c5-975
 TF-IDF,donut,2,fp-wb5j
 TF-IDF,donut,3,overture-ba6d9c57-2a6
@@ -2089,8 +2089,8 @@ TF-IDF + Cosine,donut,5,overture-ba6d9c57-2a6
 BM25 + fuzzy,donut,1,fp-wz6s
 BM25 + fuzzy,donut,2,overture-de8a2d29-5ea
 BM25 + fuzzy,donut,3,fp-wb5j
-BM25 + fuzzy,donut,4,overture-ba6d9c57-2a6
-BM25 + fuzzy,donut,5,overture-0e1aeeef-57b
+BM25 + fuzzy,donut,4,overture-504e29c5-975
+BM25 + fuzzy,donut,5,overture-ba6d9c57-2a6
 Embeddings,donut,1,osm-n5909426894
 Embeddings,donut,2,overture-ba6d9c57-2a6
 Embeddings,donut,3,overture-a7447fcd-d66
@@ -2117,9 +2117,9 @@ TF-IDF,sandwich,3,fp-qm4u
 TF-IDF,sandwich,4,fp-ydur
 TF-IDF,sandwich,5,fp-qr2x
 TF-IDF + Cosine,sandwich,1,fp-xtrg
-TF-IDF + Cosine,sandwich,2,fp-u8ml
-TF-IDF + Cosine,sandwich,3,fp-d1h6
-TF-IDF + Cosine,sandwich,4,overture-a998c39e-939
+TF-IDF + Cosine,sandwich,2,overture-a998c39e-939
+TF-IDF + Cosine,sandwich,3,fp-u8ml
+TF-IDF + Cosine,sandwich,4,fp-d1h6
 TF-IDF + Cosine,sandwich,5,fp-f3hx
 BM25 + fuzzy,sandwich,1,fp-u8ml
 BM25 + fuzzy,sandwich,2,fp-qm4u
@@ -2133,19 +2133,19 @@ Embeddings,sandwich,4,fp-lrwd
 Embeddings,sandwich,5,fp-ed95
 Hybrid (no filters),sandwich,1,overture-e08c29c4-85a
 Hybrid (no filters),sandwich,2,fp-xtrg
-Hybrid (no filters),sandwich,3,fp-fc0d
-Hybrid (no filters),sandwich,4,osm-n5354298521
+Hybrid (no filters),sandwich,3,osm-n5354298521
+Hybrid (no filters),sandwich,4,fp-fc0d
 Hybrid (no filters),sandwich,5,fp-d1h6
 Hybrid,sandwich,1,overture-e08c29c4-85a
 Hybrid,sandwich,2,fp-xtrg
-Hybrid,sandwich,3,fp-fc0d
-Hybrid,sandwich,4,osm-n5354298521
+Hybrid,sandwich,3,osm-n5354298521
+Hybrid,sandwich,4,fp-fc0d
 Hybrid,sandwich,5,fp-d1h6
 Hybrid + reranker,sandwich,1,osm-n5354298521
 Hybrid + reranker,sandwich,2,overture-a998c39e-939
 Hybrid + reranker,sandwich,3,overture-0a4f4006-f5e
 Hybrid + reranker,sandwich,4,overture-4b0d9839-ebc
-Hybrid + reranker,sandwich,5,overture-cd79ba29-089
+Hybrid + reranker,sandwich,5,overture-3179acf7-3d6
 TF-IDF,salad,1,fp-h171
 TF-IDF,salad,2,fp-lbid
 TF-IDF,salad,3,fp-qr37
@@ -2205,12 +2205,12 @@ Hybrid (no filters),crab,1,fp-t4o4
 Hybrid (no filters),crab,2,osm-n11304253315
 Hybrid (no filters),crab,3,fp-d0ss
 Hybrid (no filters),crab,4,overture-b553e9d8-ee8
-Hybrid (no filters),crab,5,fp-j0t2
+Hybrid (no filters),crab,5,overture-a0b92e8f-695
 Hybrid,crab,1,fp-t4o4
 Hybrid,crab,2,osm-n11304253315
 Hybrid,crab,3,fp-d0ss
 Hybrid,crab,4,overture-b553e9d8-ee8
-Hybrid,crab,5,fp-j0t2
+Hybrid,crab,5,overture-a0b92e8f-695
 Hybrid + reranker,crab,1,overture-a0b92e8f-695
 Hybrid + reranker,crab,2,overture-e3f02b19-600
 Hybrid + reranker,crab,3,osm-n11304253315
@@ -2280,7 +2280,7 @@ Hybrid,cake shop,1,overture-6276f1b2-d99
 Hybrid,cake shop,2,overture-bfdbe864-135
 Hybrid,cake shop,3,overture-fbcf3ff0-3c8
 Hybrid,cake shop,4,overture-93a48c6c-848
-Hybrid,cake shop,5,overture-75854c04-113
+Hybrid,cake shop,5,overture-697af537-c4d
 Hybrid + reranker,cake shop,1,overture-823c10c4-f45
 Hybrid + reranker,cake shop,2,overture-697af537-c4d
 Hybrid + reranker,cake shop,3,overture-fbcf3ff0-3c8
@@ -2327,8 +2327,8 @@ TF-IDF,wine bar,3,fp-m5y2
 TF-IDF,wine bar,4,overture-3b2ab241-557
 TF-IDF,wine bar,5,canby-0010
 TF-IDF + Cosine,wine bar,1,overture-00501845-fb8
-TF-IDF + Cosine,wine bar,2,overture-bd515598-63d
-TF-IDF + Cosine,wine bar,3,overture-abd422ca-80a
+TF-IDF + Cosine,wine bar,2,overture-abd422ca-80a
+TF-IDF + Cosine,wine bar,3,overture-bd515598-63d
 TF-IDF + Cosine,wine bar,4,overture-42f7b67b-5de
 TF-IDF + Cosine,wine bar,5,canby-0060
 BM25 + fuzzy,wine bar,1,canby-0079
@@ -2344,13 +2344,13 @@ Embeddings,wine bar,5,overture-67a61b99-eae
 Hybrid (no filters),wine bar,1,overture-00501845-fb8
 Hybrid (no filters),wine bar,2,overture-bd515598-63d
 Hybrid (no filters),wine bar,3,canby-0082
-Hybrid (no filters),wine bar,4,overture-3b2ab241-557
-Hybrid (no filters),wine bar,5,canby-0079
+Hybrid (no filters),wine bar,4,overture-abd422ca-80a
+Hybrid (no filters),wine bar,5,overture-3b2ab241-557
 Hybrid,wine bar,1,overture-00501845-fb8
 Hybrid,wine bar,2,overture-bd515598-63d
 Hybrid,wine bar,3,canby-0082
-Hybrid,wine bar,4,overture-3b2ab241-557
-Hybrid,wine bar,5,canby-0079
+Hybrid,wine bar,4,overture-abd422ca-80a
+Hybrid,wine bar,5,overture-3b2ab241-557
 Hybrid + reranker,wine bar,1,overture-00501845-fb8
 Hybrid + reranker,wine bar,2,overture-3b2ab241-557
 Hybrid + reranker,wine bar,3,osm-n5463238022
@@ -2378,19 +2378,19 @@ Embeddings,buffet,4,osm-n6319115789
 Embeddings,buffet,5,canby-0008
 Hybrid (no filters),buffet,1,overture-37e0d951-760
 Hybrid (no filters),buffet,2,overture-6a30b7ed-ab7
-Hybrid (no filters),buffet,3,overture-ce42c33f-ca3
-Hybrid (no filters),buffet,4,overture-ede7c9e0-4a6
+Hybrid (no filters),buffet,3,overture-ede7c9e0-4a6
+Hybrid (no filters),buffet,4,overture-ce42c33f-ca3
 Hybrid (no filters),buffet,5,overture-95fe179a-b30
 Hybrid,buffet,1,overture-37e0d951-760
 Hybrid,buffet,2,overture-6a30b7ed-ab7
-Hybrid,buffet,3,overture-ce42c33f-ca3
-Hybrid,buffet,4,overture-ede7c9e0-4a6
+Hybrid,buffet,3,overture-ede7c9e0-4a6
+Hybrid,buffet,4,overture-ce42c33f-ca3
 Hybrid,buffet,5,overture-95fe179a-b30
 Hybrid + reranker,buffet,1,overture-6a30b7ed-ab7
-Hybrid + reranker,buffet,2,osm-n5228379919
-Hybrid + reranker,buffet,3,overture-1198043a-a7b
-Hybrid + reranker,buffet,4,overture-d540fadd-df2
-Hybrid + reranker,buffet,5,overture-8843726e-087
+Hybrid + reranker,buffet,2,overture-1198043a-a7b
+Hybrid + reranker,buffet,3,overture-d540fadd-df2
+Hybrid + reranker,buffet,4,overture-8843726e-087
+Hybrid + reranker,buffet,5,overture-95fe179a-b30
 TF-IDF,porridge,1,fp-h3qj
 TF-IDF,porridge,2,fp-mjn3
 TF-IDF,porridge,3,fp-myw9
@@ -2415,17 +2415,17 @@ Hybrid (no filters),porridge,1,fp-tddq
 Hybrid (no filters),porridge,2,fp-myw9
 Hybrid (no filters),porridge,3,fp-rgf0
 Hybrid (no filters),porridge,4,osm-n5632748922
-Hybrid (no filters),porridge,5,overture-7fe9c3f1-3b1
+Hybrid (no filters),porridge,5,osm-n5584371226
 Hybrid,porridge,1,fp-tddq
 Hybrid,porridge,2,fp-myw9
 Hybrid,porridge,3,fp-rgf0
 Hybrid,porridge,4,osm-n5632748922
-Hybrid,porridge,5,overture-7fe9c3f1-3b1
-Hybrid + reranker,porridge,1,overture-4df1e46f-f2c
-Hybrid + reranker,porridge,2,fp-tddq
-Hybrid + reranker,porridge,3,overture-7fe9c3f1-3b1
-Hybrid + reranker,porridge,4,osm-n5632748922
-Hybrid + reranker,porridge,5,fp-wy99
+Hybrid,porridge,5,osm-n5584371226
+Hybrid + reranker,porridge,1,osm-n5584371226
+Hybrid + reranker,porridge,2,overture-4df1e46f-f2c
+Hybrid + reranker,porridge,3,fp-tddq
+Hybrid + reranker,porridge,4,overture-7fe9c3f1-3b1
+Hybrid + reranker,porridge,5,osm-n5632748922
 TF-IDF,khmer curry,1,fp-w844
 TF-IDF,khmer curry,2,fp-dgjr
 TF-IDF,khmer curry,3,fp-f1f2
@@ -2580,13 +2580,13 @@ Embeddings,boat noodle,5,osm-n11304253315
 Hybrid (no filters),boat noodle,1,osm-n4826352222
 Hybrid (no filters),boat noodle,2,overture-86a01616-9df
 Hybrid (no filters),boat noodle,3,overture-3de8ceff-634
-Hybrid (no filters),boat noodle,4,overture-85cf2f1c-d14
-Hybrid (no filters),boat noodle,5,osm-n3259319861
+Hybrid (no filters),boat noodle,4,osm-n3259319861
+Hybrid (no filters),boat noodle,5,overture-85cf2f1c-d14
 Hybrid,boat noodle,1,osm-n4826352222
 Hybrid,boat noodle,2,overture-86a01616-9df
 Hybrid,boat noodle,3,overture-3de8ceff-634
-Hybrid,boat noodle,4,overture-85cf2f1c-d14
-Hybrid,boat noodle,5,osm-n3259319861
+Hybrid,boat noodle,4,osm-n3259319861
+Hybrid,boat noodle,5,overture-85cf2f1c-d14
 Hybrid + reranker,boat noodle,1,overture-3de8ceff-634
 Hybrid + reranker,boat noodle,2,osm-n4826352222
 Hybrid + reranker,boat noodle,3,osm-n3259319861
@@ -2615,48 +2615,48 @@ Embeddings,num pang,5,fp-tzdz
 Hybrid (no filters),num pang,1,overture-e08c29c4-85a
 Hybrid (no filters),num pang,2,fp-fc0d
 Hybrid (no filters),num pang,3,fp-xtrg
-Hybrid (no filters),num pang,4,overture-22fc414c-dd3
-Hybrid (no filters),num pang,5,overture-a998c39e-939
+Hybrid (no filters),num pang,4,overture-a998c39e-939
+Hybrid (no filters),num pang,5,fp-d1h6
 Hybrid,num pang,1,overture-e08c29c4-85a
 Hybrid,num pang,2,fp-fc0d
 Hybrid,num pang,3,fp-xtrg
-Hybrid,num pang,4,overture-22fc414c-dd3
-Hybrid,num pang,5,overture-a998c39e-939
+Hybrid,num pang,4,overture-a998c39e-939
+Hybrid,num pang,5,fp-d1h6
 Hybrid + reranker,num pang,1,fp-d1h6
 Hybrid + reranker,num pang,2,fp-fc0d
 Hybrid + reranker,num pang,3,fp-xtrg
 Hybrid + reranker,num pang,4,overture-a998c39e-939
-Hybrid + reranker,num pang,5,overture-e284fb9e-6d5
+Hybrid + reranker,num pang,5,overture-3179acf7-3d6
 TF-IDF,japanese food,1,fp-md86
 TF-IDF,japanese food,2,fp-uj0x
 TF-IDF,japanese food,3,fp-c0r5
 TF-IDF,japanese food,4,osm-n6910661085
 TF-IDF,japanese food,5,canby-0101
-TF-IDF + Cosine,japanese food,1,overture-297e9319-4ba
-TF-IDF + Cosine,japanese food,2,overture-54a54e62-2d4
-TF-IDF + Cosine,japanese food,3,overture-17fcf9c2-f3e
-TF-IDF + Cosine,japanese food,4,overture-2804de86-89a
-TF-IDF + Cosine,japanese food,5,overture-d578cc1e-9da
+TF-IDF + Cosine,japanese food,1,overture-54a54e62-2d4
+TF-IDF + Cosine,japanese food,2,overture-17fcf9c2-f3e
+TF-IDF + Cosine,japanese food,3,overture-2804de86-89a
+TF-IDF + Cosine,japanese food,4,overture-d578cc1e-9da
+TF-IDF + Cosine,japanese food,5,overture-cf2b7020-857
 BM25 + fuzzy,japanese food,1,osm-n4596400090
 BM25 + fuzzy,japanese food,2,osm-n4783049023
 BM25 + fuzzy,japanese food,3,canby-0101
 BM25 + fuzzy,japanese food,4,osm-n9278183717
-BM25 + fuzzy,japanese food,5,osm-n11304282912
+BM25 + fuzzy,japanese food,5,overture-54a54e62-2d4
 Embeddings,japanese food,1,osm-n6910661085
 Embeddings,japanese food,2,overture-affc0228-b47
-Embeddings,japanese food,3,overture-a1a7bc2e-45e
-Embeddings,japanese food,4,overture-5174da01-51a
+Embeddings,japanese food,3,overture-5174da01-51a
+Embeddings,japanese food,4,overture-a1a7bc2e-45e
 Embeddings,japanese food,5,overture-5a97123f-ca8
 Hybrid (no filters),japanese food,1,fp-arzg
 Hybrid (no filters),japanese food,2,fp-gytu
 Hybrid (no filters),japanese food,3,overture-778ec761-0eb
-Hybrid (no filters),japanese food,4,fp-h9k3
-Hybrid (no filters),japanese food,5,overture-1581c7cc-c35
+Hybrid (no filters),japanese food,4,overture-1581c7cc-c35
+Hybrid (no filters),japanese food,5,fp-h9k3
 Hybrid,japanese food,1,fp-arzg
 Hybrid,japanese food,2,fp-gytu
 Hybrid,japanese food,3,overture-778ec761-0eb
-Hybrid,japanese food,4,fp-h9k3
-Hybrid,japanese food,5,overture-1581c7cc-c35
+Hybrid,japanese food,4,overture-1581c7cc-c35
+Hybrid,japanese food,5,fp-h9k3
 Hybrid + reranker,japanese food,1,fp-arzg
 Hybrid + reranker,japanese food,2,overture-4d2e2437-8c6
 Hybrid + reranker,japanese food,3,overture-fe268183-bbb
@@ -2670,32 +2670,32 @@ TF-IDF,korean food,5,fp-nscb
 TF-IDF + Cosine,korean food,1,fp-k4ut
 TF-IDF + Cosine,korean food,2,fp-la8g
 TF-IDF + Cosine,korean food,3,fp-a76a
-TF-IDF + Cosine,korean food,4,fp-nscb
-TF-IDF + Cosine,korean food,5,fp-wad5
+TF-IDF + Cosine,korean food,4,fp-wad5
+TF-IDF + Cosine,korean food,5,fp-nscb
 BM25 + fuzzy,korean food,1,canby-0110
 BM25 + fuzzy,korean food,2,fp-k4ut
 BM25 + fuzzy,korean food,3,fp-nscb
 BM25 + fuzzy,korean food,4,fp-a76a
 BM25 + fuzzy,korean food,5,osm-n6725879085
 Embeddings,korean food,1,osm-n6337621896
-Embeddings,korean food,2,osm-n5188401825
-Embeddings,korean food,3,overture-a1a7bc2e-45e
+Embeddings,korean food,2,overture-a1a7bc2e-45e
+Embeddings,korean food,3,osm-n5188401825
 Embeddings,korean food,4,fp-z08f
 Embeddings,korean food,5,overture-a9f7a5fb-6cc
 Hybrid (no filters),korean food,1,fp-z08f
 Hybrid (no filters),korean food,2,osm-n6337621896
-Hybrid (no filters),korean food,3,fp-a76a
-Hybrid (no filters),korean food,4,fp-q47c
+Hybrid (no filters),korean food,3,fp-q47c
+Hybrid (no filters),korean food,4,fp-a76a
 Hybrid (no filters),korean food,5,canby-0110
 Hybrid,korean food,1,fp-z08f
 Hybrid,korean food,2,osm-n6337621896
-Hybrid,korean food,3,fp-a76a
-Hybrid,korean food,4,fp-q47c
+Hybrid,korean food,3,fp-q47c
+Hybrid,korean food,4,fp-a76a
 Hybrid,korean food,5,canby-0110
 Hybrid + reranker,korean food,1,fp-z08f
 Hybrid + reranker,korean food,2,osm-n6337621896
-Hybrid + reranker,korean food,3,fp-nscb
-Hybrid + reranker,korean food,4,fp-q47c
+Hybrid + reranker,korean food,3,fp-q47c
+Hybrid + reranker,korean food,4,osm-n10102285117
 Hybrid + reranker,korean food,5,osm-n6534983436
 TF-IDF,chinese food,1,fp-tcrs
 TF-IDF,chinese food,2,fp-ba6k
@@ -2704,8 +2704,8 @@ TF-IDF,chinese food,4,canby-0029
 TF-IDF,chinese food,5,osm-n4375606831
 TF-IDF + Cosine,chinese food,1,overture-1fe9a05f-e92
 TF-IDF + Cosine,chinese food,2,overture-7a9045ce-ef2
-TF-IDF + Cosine,chinese food,3,fp-g15u
-TF-IDF + Cosine,chinese food,4,overture-60ea13d9-2f0
+TF-IDF + Cosine,chinese food,3,overture-60ea13d9-2f0
+TF-IDF + Cosine,chinese food,4,fp-g15u
 TF-IDF + Cosine,chinese food,5,fp-vtqb
 BM25 + fuzzy,chinese food,1,canby-0029
 BM25 + fuzzy,chinese food,2,canby-0027
@@ -2717,13 +2717,13 @@ Embeddings,chinese food,2,overture-a8bef704-bdb
 Embeddings,chinese food,3,overture-ed005e6e-536
 Embeddings,chinese food,4,overture-3d067de0-b3b
 Embeddings,chinese food,5,overture-c841fb74-1f1
-Hybrid (no filters),chinese food,1,osm-n14157151784
-Hybrid (no filters),chinese food,2,osm-n6342993107
+Hybrid (no filters),chinese food,1,osm-n6342993107
+Hybrid (no filters),chinese food,2,osm-n14157151784
 Hybrid (no filters),chinese food,3,osm-n4267529891
 Hybrid (no filters),chinese food,4,osm-n5152981521
 Hybrid (no filters),chinese food,5,canby-0029
-Hybrid,chinese food,1,osm-n14157151784
-Hybrid,chinese food,2,osm-n6342993107
+Hybrid,chinese food,1,osm-n6342993107
+Hybrid,chinese food,2,osm-n14157151784
 Hybrid,chinese food,3,osm-n4267529891
 Hybrid,chinese food,4,osm-n5152981521
 Hybrid,chinese food,5,canby-0029
@@ -2743,25 +2743,25 @@ TF-IDF + Cosine,vietnamese food,3,fp-hk2n
 TF-IDF + Cosine,vietnamese food,4,fp-bttq
 TF-IDF + Cosine,vietnamese food,5,fp-eoxb
 BM25 + fuzzy,vietnamese food,1,canby-0126
-BM25 + fuzzy,vietnamese food,2,osm-n9591499517
-BM25 + fuzzy,vietnamese food,3,osm-n4623240689
-BM25 + fuzzy,vietnamese food,4,osm-n4728816021
-BM25 + fuzzy,vietnamese food,5,osm-n12632576901
+BM25 + fuzzy,vietnamese food,2,osm-n4623240689
+BM25 + fuzzy,vietnamese food,3,osm-n9591499517
+BM25 + fuzzy,vietnamese food,4,osm-n12632576901
+BM25 + fuzzy,vietnamese food,5,osm-n4728816021
 Embeddings,vietnamese food,1,osm-n12632576901
 Embeddings,vietnamese food,2,fp-bprb
 Embeddings,vietnamese food,3,osm-n5149058724
 Embeddings,vietnamese food,4,overture-90d79aa6-a26
-Embeddings,vietnamese food,5,overture-e6fcf5bd-427
+Embeddings,vietnamese food,5,osm-n14000191801
 Hybrid (no filters),vietnamese food,1,osm-n12632576901
 Hybrid (no filters),vietnamese food,2,osm-n5149058724
-Hybrid (no filters),vietnamese food,3,osm-n1057065029
-Hybrid (no filters),vietnamese food,4,osm-n4623240689
-Hybrid (no filters),vietnamese food,5,osm-n8863785636
+Hybrid (no filters),vietnamese food,3,osm-n4623240689
+Hybrid (no filters),vietnamese food,4,osm-n1057065029
+Hybrid (no filters),vietnamese food,5,fp-bprb
 Hybrid,vietnamese food,1,osm-n12632576901
 Hybrid,vietnamese food,2,osm-n5149058724
-Hybrid,vietnamese food,3,osm-n1057065029
-Hybrid,vietnamese food,4,osm-n4623240689
-Hybrid,vietnamese food,5,osm-n8863785636
+Hybrid,vietnamese food,3,osm-n4623240689
+Hybrid,vietnamese food,4,osm-n1057065029
+Hybrid,vietnamese food,5,fp-bprb
 Hybrid + reranker,vietnamese food,1,osm-n14000191801
 Hybrid + reranker,vietnamese food,2,fp-bprb
 Hybrid + reranker,vietnamese food,3,osm-n7200765663
@@ -2815,8 +2815,8 @@ TF-IDF + Cosine,vegan restaurant,5,overture-125cd02a-158
 BM25 + fuzzy,vegan restaurant,1,fp-w844
 BM25 + fuzzy,vegan restaurant,2,overture-96ebba47-755
 BM25 + fuzzy,vegan restaurant,3,overture-127e3b9e-c49
-BM25 + fuzzy,vegan restaurant,4,canby-0124
-BM25 + fuzzy,vegan restaurant,5,osm-n5314235621
+BM25 + fuzzy,vegan restaurant,4,osm-n5314235621
+BM25 + fuzzy,vegan restaurant,5,canby-0124
 Embeddings,vegan restaurant,1,overture-127e3b9e-c49
 Embeddings,vegan restaurant,2,osm-n12638267301
 Embeddings,vegan restaurant,3,osm-n5314235621
@@ -2824,19 +2824,19 @@ Embeddings,vegan restaurant,4,overture-8b741a10-dda
 Embeddings,vegan restaurant,5,overture-d87942aa-e96
 Hybrid (no filters),vegan restaurant,1,overture-127e3b9e-c49
 Hybrid (no filters),vegan restaurant,2,osm-n5314235621
-Hybrid (no filters),vegan restaurant,3,osm-n5239207923
-Hybrid (no filters),vegan restaurant,4,osm-n10173034518
+Hybrid (no filters),vegan restaurant,3,osm-n10173034518
+Hybrid (no filters),vegan restaurant,4,osm-n5239207923
 Hybrid (no filters),vegan restaurant,5,overture-a57a301c-d2a
 Hybrid,vegan restaurant,1,osm-n5239207923
 Hybrid,vegan restaurant,2,overture-d87942aa-e96
-Hybrid,vegan restaurant,3,overture-125cd02a-158
-Hybrid,vegan restaurant,4,overture-127e3b9e-c49
+Hybrid,vegan restaurant,3,overture-127e3b9e-c49
+Hybrid,vegan restaurant,4,overture-125cd02a-158
 Hybrid,vegan restaurant,5,overture-96ebba47-755
 Hybrid + reranker,vegan restaurant,1,overture-d87942aa-e96
 Hybrid + reranker,vegan restaurant,2,overture-96ebba47-755
 Hybrid + reranker,vegan restaurant,3,osm-n5239207923
 Hybrid + reranker,vegan restaurant,4,overture-a57a301c-d2a
-Hybrid + reranker,vegan restaurant,5,overture-127e3b9e-c49
+Hybrid + reranker,vegan restaurant,5,osm-n5314235621
 TF-IDF,អាម៉ុក,1,canby-0014
 TF-IDF,អាម៉ុក,2,canby-0013
 TF-IDF,អាម៉ុក,3,canby-0016
@@ -2869,9 +2869,9 @@ Hybrid,អាម៉ុក,4,fp-mjn3
 Hybrid,អាម៉ុក,5,fp-eibx
 Hybrid + reranker,អាម៉ុក,1,fp-u1ry
 Hybrid + reranker,អាម៉ុក,2,overture-6279bc32-b0a
-Hybrid + reranker,អាម៉ុក,3,fp-kyq4
-Hybrid + reranker,អាម៉ុក,4,fp-lbid
-Hybrid + reranker,អាម៉ុក,5,fp-tl4f
+Hybrid + reranker,អាម៉ុក,3,osm-n5456245822
+Hybrid + reranker,អាម៉ុក,4,fp-kyq4
+Hybrid + reranker,អាម៉ុក,5,fp-lbid
 TF-IDF,ស៊ូស៊ី,1,overture-430bb726-b08
 TF-IDF,ស៊ូស៊ី,2,overture-e0f6255c-aa3
 TF-IDF,ស៊ូស៊ី,3,overture-84e8f022-511
@@ -2894,13 +2894,13 @@ Embeddings,ស៊ូស៊ី,4,osm-n4881053081
 Embeddings,ស៊ូស៊ី,5,osm-n4729149283
 Hybrid (no filters),ស៊ូស៊ី,1,fp-gytu
 Hybrid (no filters),ស៊ូស៊ី,2,fp-arzg
-Hybrid (no filters),ស៊ូស៊ី,3,overture-778ec761-0eb
-Hybrid (no filters),ស៊ូស៊ី,4,overture-1581c7cc-c35
+Hybrid (no filters),ស៊ូស៊ី,3,overture-1581c7cc-c35
+Hybrid (no filters),ស៊ូស៊ី,4,overture-778ec761-0eb
 Hybrid (no filters),ស៊ូស៊ី,5,overture-5a97123f-ca8
 Hybrid,ស៊ូស៊ី,1,fp-gytu
 Hybrid,ស៊ូស៊ី,2,fp-arzg
-Hybrid,ស៊ូស៊ី,3,overture-778ec761-0eb
-Hybrid,ស៊ូស៊ី,4,overture-1581c7cc-c35
+Hybrid,ស៊ូស៊ី,3,overture-1581c7cc-c35
+Hybrid,ស៊ូស៊ី,4,overture-778ec761-0eb
 Hybrid,ស៊ូស៊ី,5,overture-5a97123f-ca8
 Hybrid + reranker,ស៊ូស៊ី,1,overture-1581c7cc-c35
 Hybrid + reranker,ស៊ូស៊ី,2,overture-fb34fd81-61f
@@ -2913,9 +2913,9 @@ TF-IDF,ប៊ឺហ្គឺ,3,fp-ed95
 TF-IDF,ប៊ឺហ្គឺ,4,fp-ftsz
 TF-IDF,ប៊ឺហ្គឺ,5,fp-tz73
 TF-IDF + Cosine,ប៊ឺហ្គឺ,1,overture-7db2eefa-600
-TF-IDF + Cosine,ប៊ឺហ្គឺ,2,overture-df74f9d8-bfc
-TF-IDF + Cosine,ប៊ឺហ្គឺ,3,fp-oweg
-TF-IDF + Cosine,ប៊ឺហ្គឺ,4,overture-ed15fff2-496
+TF-IDF + Cosine,ប៊ឺហ្គឺ,2,overture-ed15fff2-496
+TF-IDF + Cosine,ប៊ឺហ្គឺ,3,overture-df74f9d8-bfc
+TF-IDF + Cosine,ប៊ឺហ្គឺ,4,fp-oweg
 TF-IDF + Cosine,ប៊ឺហ្គឺ,5,fp-k9wd
 BM25 + fuzzy,ប៊ឺហ្គឺ,1,fp-k9wd
 BM25 + fuzzy,ប៊ឺហ្គឺ,2,fp-oweg
@@ -2937,9 +2937,9 @@ Hybrid,ប៊ឺហ្គឺ,2,fp-h3ey
 Hybrid,ប៊ឺហ្គឺ,3,fp-lrwd
 Hybrid,ប៊ឺហ្គឺ,4,osm-n4686164289
 Hybrid,ប៊ឺហ្គឺ,5,overture-7db2eefa-600
-Hybrid + reranker,ប៊ឺហ្គឺ,1,osm-n4248090417
-Hybrid + reranker,ប៊ឺហ្គឺ,2,osm-n4686164289
-Hybrid + reranker,ប៊ឺហ្គឺ,3,overture-ed15fff2-496
+Hybrid + reranker,ប៊ឺហ្គឺ,1,osm-n4686164289
+Hybrid + reranker,ប៊ឺហ្គឺ,2,overture-ed15fff2-496
+Hybrid + reranker,ប៊ឺហ្គឺ,3,osm-n9756103717
 Hybrid + reranker,ប៊ឺហ្គឺ,4,overture-7db2eefa-600
 Hybrid + reranker,ប៊ឺហ្គឺ,5,fp-zjx7
 TF-IDF,មីឆា,1,overture-e11a4905-53c
@@ -2959,19 +2959,19 @@ BM25 + fuzzy,មីឆា,4,overture-2a614b08-f17
 BM25 + fuzzy,មីឆា,5,fp-mi9b
 Embeddings,មីឆា,1,osm-n5858634185
 Embeddings,មីឆា,2,osm-n5684892901
-Embeddings,មីឆា,3,osm-n4703640789
-Embeddings,មីឆា,4,osm-n4847562021
-Embeddings,មីឆា,5,osm-n5673088030
+Embeddings,មីឆា,3,osm-n4847562021
+Embeddings,មីឆា,4,osm-n5673088030
+Embeddings,មីឆា,5,osm-n4703640789
 Hybrid (no filters),មីឆា,1,fp-jh0s
 Hybrid (no filters),មីឆា,2,fp-mi9b
 Hybrid (no filters),មីឆា,3,fp-q6m6
 Hybrid (no filters),មីឆា,4,fp-b8bf
-Hybrid (no filters),មីឆា,5,fp-deli
+Hybrid (no filters),មីឆា,5,fp-x17f
 Hybrid,មីឆា,1,fp-jh0s
 Hybrid,មីឆា,2,fp-mi9b
 Hybrid,មីឆា,3,fp-q6m6
 Hybrid,មីឆា,4,fp-b8bf
-Hybrid,មីឆា,5,fp-deli
+Hybrid,មីឆា,5,fp-x17f
 Hybrid + reranker,មីឆា,1,fp-x17f
 Hybrid + reranker,មីឆា,2,fp-mi9b
 Hybrid + reranker,មីឆា,3,fp-b8bf
@@ -2983,8 +2983,8 @@ TF-IDF,បបរ,3,fp-cfue
 TF-IDF,បបរ,4,overture-128b4ae5-48b
 TF-IDF,បបរ,5,overture-3f3ab56d-cb9
 TF-IDF + Cosine,បបរ,1,fp-gkak
-TF-IDF + Cosine,បបរ,2,overture-3f3ab56d-cb9
-TF-IDF + Cosine,បបរ,3,overture-88915dba-fb8
+TF-IDF + Cosine,បបរ,2,overture-88915dba-fb8
+TF-IDF + Cosine,បបរ,3,overture-3f3ab56d-cb9
 TF-IDF + Cosine,បបរ,4,overture-d1f02d34-d66
 TF-IDF + Cosine,បបរ,5,overture-07c60556-974
 BM25 + fuzzy,បបរ,1,fp-gkak
@@ -3011,7 +3011,7 @@ Hybrid + reranker,បបរ,1,osm-n4861669721
 Hybrid + reranker,បបរ,2,fp-rqrn
 Hybrid + reranker,បបរ,3,overture-3f3ab56d-cb9
 Hybrid + reranker,បបរ,4,overture-07c60556-974
-Hybrid + reranker,បបរ,5,overture-4df1e46f-f2c
+Hybrid + reranker,បបរ,5,osm-n5584371226
 TF-IDF,សាច់អាំង,1,fp-ezuj
 TF-IDF,សាច់អាំង,2,fp-kyvr
 TF-IDF,សាច់អាំង,3,fp-uz00
@@ -3056,12 +3056,12 @@ TF-IDF + Cosine,ម្ហូបបួស,1,overture-17da4080-967
 TF-IDF + Cosine,ម្ហូបបួស,2,overture-125cd02a-158
 TF-IDF + Cosine,ម្ហូបបួស,3,overture-127e3b9e-c49
 TF-IDF + Cosine,ម្ហូបបួស,4,osm-n10173034518
-TF-IDF + Cosine,ម្ហូបបួស,5,osm-n7193026285
+TF-IDF + Cosine,ម្ហូបបួស,5,osm-n5314235621
 BM25 + fuzzy,ម្ហូបបួស,1,osm-n5239207923
 BM25 + fuzzy,ម្ហូបបួស,2,overture-17da4080-967
-BM25 + fuzzy,ម្ហូបបួស,3,overture-3c3585a4-03f
-BM25 + fuzzy,ម្ហូបបួស,4,overture-125cd02a-158
-BM25 + fuzzy,ម្ហូបបួស,5,overture-127e3b9e-c49
+BM25 + fuzzy,ម្ហូបបួស,3,overture-125cd02a-158
+BM25 + fuzzy,ម្ហូបបួស,4,overture-127e3b9e-c49
+BM25 + fuzzy,ម្ហូបបួស,5,overture-3c3585a4-03f
 Embeddings,ម្ហូបបួស,1,osm-n9417765923
 Embeddings,ម្ហូបបួស,2,osm-n5228102886
 Embeddings,ម្ហូបបួស,3,fp-blll
@@ -3070,13 +3070,13 @@ Embeddings,ម្ហូបបួស,5,fp-yx9i
 Hybrid (no filters),ម្ហូបបួស,1,osm-n5239207923
 Hybrid (no filters),ម្ហូបបួស,2,overture-125cd02a-158
 Hybrid (no filters),ម្ហូបបួស,3,overture-d87942aa-e96
-Hybrid (no filters),ម្ហូបបួស,4,osm-n10173034518
-Hybrid (no filters),ម្ហូបបួស,5,osm-n4727745890
+Hybrid (no filters),ម្ហូបបួស,4,osm-n4727745890
+Hybrid (no filters),ម្ហូបបួស,5,osm-n10173034518
 Hybrid,ម្ហូបបួស,1,osm-n5239207923
 Hybrid,ម្ហូបបួស,2,overture-125cd02a-158
 Hybrid,ម្ហូបបួស,3,overture-d87942aa-e96
-Hybrid,ម្ហូបបួស,4,osm-n10173034518
-Hybrid,ម្ហូបបួស,5,osm-n4727745890
+Hybrid,ម្ហូបបួស,4,osm-n4727745890
+Hybrid,ម្ហូបបួស,5,osm-n10173034518
 Hybrid + reranker,ម្ហូបបួស,1,osm-n5239207923
 Hybrid + reranker,ម្ហូបបួស,2,overture-a57a301c-d2a
 Hybrid + reranker,ម្ហូបបួស,3,overture-125cd02a-158
@@ -3091,7 +3091,7 @@ TF-IDF + Cosine,នំប៉័ង,1,fp-xtrg
 TF-IDF + Cosine,នំប៉័ង,2,fp-d1h6
 TF-IDF + Cosine,នំប៉័ង,3,fp-qpbj
 TF-IDF + Cosine,នំប៉័ង,4,fp-fc0d
-TF-IDF + Cosine,នំប៉័ង,5,overture-5854116d-4d2
+TF-IDF + Cosine,នំប៉័ង,5,overture-a998c39e-939
 BM25 + fuzzy,នំប៉័ង,1,fp-xtrg
 BM25 + fuzzy,នំប៉័ង,2,fp-d1h6
 BM25 + fuzzy,នំប៉័ង,3,fp-fc0d
@@ -3112,39 +3112,39 @@ Hybrid,នំប៉័ង,2,fp-fc0d
 Hybrid,នំប៉័ង,3,fp-xtrg
 Hybrid,នំប៉័ង,4,fp-d1h6
 Hybrid,នំប៉័ង,5,osm-n5354298521
-Hybrid + reranker,នំប៉័ង,1,fp-xtrg
-Hybrid + reranker,នំប៉័ង,2,osm-n5354298521
-Hybrid + reranker,នំប៉័ង,3,fp-fc0d
-Hybrid + reranker,នំប៉័ង,4,fp-d1h6
-Hybrid + reranker,នំប៉័ង,5,overture-a998c39e-939
+Hybrid + reranker,នំប៉័ង,1,overture-3179acf7-3d6
+Hybrid + reranker,នំប៉័ង,2,fp-xtrg
+Hybrid + reranker,នំប៉័ង,3,osm-n5354298521
+Hybrid + reranker,នំប៉័ង,4,fp-fc0d
+Hybrid + reranker,នំប៉័ង,5,fp-d1h6
 TF-IDF,ការ៉េម,1,osm-n4701597261
 TF-IDF,ការ៉េម,2,overture-07e46efc-41d
 TF-IDF,ការ៉េម,3,overture-e878bd21-d9a
 TF-IDF,ការ៉េម,4,overture-fa8a308e-e3b
 TF-IDF,ការ៉េម,5,overture-106dad43-879
 TF-IDF + Cosine,ការ៉េម,1,overture-eb6a86af-3f9
-TF-IDF + Cosine,ការ៉េម,2,osm-n5177940121
-TF-IDF + Cosine,ការ៉េម,3,osm-n5452419785
+TF-IDF + Cosine,ការ៉េម,2,osm-n5452419785
+TF-IDF + Cosine,ការ៉េម,3,osm-n5177940121
 TF-IDF + Cosine,ការ៉េម,4,overture-e25df3fa-97e
 TF-IDF + Cosine,ការ៉េម,5,osm-n3145034337
-BM25 + fuzzy,ការ៉េម,1,osm-n4701597261
-BM25 + fuzzy,ការ៉េម,2,osm-n6340996317
-BM25 + fuzzy,ការ៉េម,3,overture-12e57a38-bc4
-BM25 + fuzzy,ការ៉េម,4,osm-n5452419785
+BM25 + fuzzy,ការ៉េម,1,osm-n5452419785
+BM25 + fuzzy,ការ៉េម,2,osm-n4701597261
+BM25 + fuzzy,ការ៉េម,3,osm-n6340996317
+BM25 + fuzzy,ការ៉េម,4,overture-12e57a38-bc4
 BM25 + fuzzy,ការ៉េម,5,osm-n11391560395
 Embeddings,ការ៉េម,1,osm-n5155109501
 Embeddings,ការ៉េម,2,osm-n4881053081
 Embeddings,ការ៉េម,3,osm-n5690554783
 Embeddings,ការ៉េម,4,osm-n5684892901
 Embeddings,ការ៉េម,5,osm-n5221752969
-Hybrid (no filters),ការ៉េម,1,overture-9b492106-b91
-Hybrid (no filters),ការ៉េម,2,overture-8e05d7a3-60c
-Hybrid (no filters),ការ៉េម,3,osm-n5452419785
+Hybrid (no filters),ការ៉េម,1,osm-n5452419785
+Hybrid (no filters),ការ៉េម,2,overture-9b492106-b91
+Hybrid (no filters),ការ៉េម,3,overture-8e05d7a3-60c
 Hybrid (no filters),ការ៉េម,4,overture-ff03165e-be9
 Hybrid (no filters),ការ៉េម,5,overture-93c64637-8ae
-Hybrid,ការ៉េម,1,overture-9b492106-b91
-Hybrid,ការ៉េម,2,overture-8e05d7a3-60c
-Hybrid,ការ៉េម,3,osm-n5452419785
+Hybrid,ការ៉េម,1,osm-n5452419785
+Hybrid,ការ៉េម,2,overture-9b492106-b91
+Hybrid,ការ៉េម,3,overture-8e05d7a3-60c
 Hybrid,ការ៉េម,4,overture-ff03165e-be9
 Hybrid,ការ៉េម,5,overture-93c64637-8ae
 Hybrid + reranker,ការ៉េម,1,osm-n5452419785
@@ -3219,8 +3219,8 @@ Hybrid,ទឹកក្រូច,4,osm-n6016863793
 Hybrid,ទឹកក្រូច,5,osm-n8855789647
 Hybrid + reranker,ទឹកក្រូច,1,overture-8618ce8e-dc5
 Hybrid + reranker,ទឹកក្រូច,2,fp-hcwl
-Hybrid + reranker,ទឹកក្រូច,3,overture-e6efd454-243
-Hybrid + reranker,ទឹកក្រូច,4,fp-se82
+Hybrid + reranker,ទឹកក្រូច,3,fp-se82
+Hybrid + reranker,ទឹកក្រូច,4,overture-c5ccbb9b-c73
 Hybrid + reranker,ទឹកក្រូច,5,overture-f1e1a616-201
 TF-IDF,ត្រីអាំង,1,fp-tl4f
 TF-IDF,ត្រីអាំង,2,fp-smzp
@@ -3230,8 +3230,8 @@ TF-IDF,ត្រីអាំង,5,fp-ezuj
 TF-IDF + Cosine,ត្រីអាំង,1,overture-d88aca7d-43a
 TF-IDF + Cosine,ត្រីអាំង,2,fp-dty1
 TF-IDF + Cosine,ត្រីអាំង,3,osm-n6394100640
-TF-IDF + Cosine,ត្រីអាំង,4,fp-edyn
-TF-IDF + Cosine,ត្រីអាំង,5,fp-f0yb
+TF-IDF + Cosine,ត្រីអាំង,4,fp-f0yb
+TF-IDF + Cosine,ត្រីអាំង,5,fp-edyn
 BM25 + fuzzy,ត្រីអាំង,1,fp-edyn
 BM25 + fuzzy,ត្រីអាំង,2,fp-f0yb
 BM25 + fuzzy,ត្រីអាំង,3,fp-dty1
@@ -3314,8 +3314,8 @@ Embeddings,មាន់បំពង,4,osm-n4843704343
 Embeddings,មាន់បំពង,5,fp-s7vh
 Hybrid (no filters),មាន់បំពង,1,osm-n5597871519
 Hybrid (no filters),មាន់បំពង,2,osm-n11304234339
-Hybrid (no filters),មាន់បំពង,3,osm-n4319926699
-Hybrid (no filters),មាន់បំពង,4,overture-59809cc2-60d
+Hybrid (no filters),មាន់បំពង,3,overture-59809cc2-60d
+Hybrid (no filters),មាន់បំពង,4,osm-n4319926699
 Hybrid (no filters),មាន់បំពង,5,overture-92ad6b74-7e9
 Hybrid,មាន់បំពង,1,fp-mi8n
 Hybrid,មាន់បំពង,2,fp-q3os
@@ -3326,36 +3326,36 @@ Hybrid + reranker,មាន់បំពង,1,osm-n5597871519
 Hybrid + reranker,មាន់បំពង,2,osm-n4319926699
 Hybrid + reranker,មាន់បំពង,3,osm-n11304234339
 Hybrid + reranker,មាន់បំពង,4,fp-f42g
-Hybrid + reranker,មាន់បំពង,5,fp-si2v
+Hybrid + reranker,មាន់បំពង,5,fp-mi8n
 TF-IDF,ម្ហូបជប៉ុន,1,osm-n6910661085
 TF-IDF,ម្ហូបជប៉ុន,2,overture-f4e46d86-77e
 TF-IDF,ម្ហូបជប៉ុន,3,overture-95275991-346
 TF-IDF,ម្ហូបជប៉ុន,4,overture-4426b6c3-06f
 TF-IDF,ម្ហូបជប៉ុន,5,overture-50f2b9ce-fa1
 TF-IDF + Cosine,ម្ហូបជប៉ុន,1,overture-67c7644a-2d1
-TF-IDF + Cosine,ម្ហូបជប៉ុន,2,overture-297e9319-4ba
-TF-IDF + Cosine,ម្ហូបជប៉ុន,3,overture-9d3ca5a4-815
-TF-IDF + Cosine,ម្ហូបជប៉ុន,4,overture-118b608a-4fb
-TF-IDF + Cosine,ម្ហូបជប៉ុន,5,overture-17fcf9c2-f3e
+TF-IDF + Cosine,ម្ហូបជប៉ុន,2,overture-17fcf9c2-f3e
+TF-IDF + Cosine,ម្ហូបជប៉ុន,3,overture-2804de86-89a
+TF-IDF + Cosine,ម្ហូបជប៉ុន,4,overture-d578cc1e-9da
+TF-IDF + Cosine,ម្ហូបជប៉ុន,5,overture-95f51769-fde
 BM25 + fuzzy,ម្ហូបជប៉ុន,1,osm-n11304282912
-BM25 + fuzzy,ម្ហូបជប៉ុន,2,osm-w1266033244
-BM25 + fuzzy,ម្ហូបជប៉ុន,3,osm-n5036890423
-BM25 + fuzzy,ម្ហូបជប៉ុន,4,osm-n13301642301
-BM25 + fuzzy,ម្ហូបជប៉ុន,5,osm-n4783049023
+BM25 + fuzzy,ម្ហូបជប៉ុន,2,osm-n5036890423
+BM25 + fuzzy,ម្ហូបជប៉ុន,3,osm-n13301642301
+BM25 + fuzzy,ម្ហូបជប៉ុន,4,osm-n4783049023
+BM25 + fuzzy,ម្ហូបជប៉ុន,5,osm-w1266033244
 Embeddings,ម្ហូបជប៉ុន,1,osm-n13895173201
 Embeddings,ម្ហូបជប៉ុន,2,osm-n5163234089
 Embeddings,ម្ហូបជប៉ុន,3,overture-5a97123f-ca8
 Embeddings,ម្ហូបជប៉ុន,4,fp-ltvx
-Embeddings,ម្ហូបជប៉ុន,5,osm-n4783049023
+Embeddings,ម្ហូបជប៉ុន,5,osm-n8148004049
 Hybrid (no filters),ម្ហូបជប៉ុន,1,fp-gytu
 Hybrid (no filters),ម្ហូបជប៉ុន,2,fp-arzg
-Hybrid (no filters),ម្ហូបជប៉ុន,3,overture-778ec761-0eb
-Hybrid (no filters),ម្ហូបជប៉ុន,4,overture-1581c7cc-c35
+Hybrid (no filters),ម្ហូបជប៉ុន,3,overture-1581c7cc-c35
+Hybrid (no filters),ម្ហូបជប៉ុន,4,overture-778ec761-0eb
 Hybrid (no filters),ម្ហូបជប៉ុន,5,fp-h9k3
 Hybrid,ម្ហូបជប៉ុន,1,fp-gytu
 Hybrid,ម្ហូបជប៉ុន,2,fp-arzg
-Hybrid,ម្ហូបជប៉ុន,3,overture-778ec761-0eb
-Hybrid,ម្ហូបជប៉ុន,4,overture-1581c7cc-c35
+Hybrid,ម្ហូបជប៉ុន,3,overture-1581c7cc-c35
+Hybrid,ម្ហូបជប៉ុន,4,overture-778ec761-0eb
 Hybrid,ម្ហូបជប៉ុន,5,fp-h9k3
 Hybrid + reranker,ម្ហូបជប៉ុន,1,overture-4d2e2437-8c6
 Hybrid + reranker,ម្ហូបជប៉ុន,2,overture-5a97123f-ca8
@@ -3385,13 +3385,13 @@ Embeddings,ម្ហូបកូរ៉េ,5,osm-n4881053081
 Hybrid (no filters),ម្ហូបកូរ៉េ,1,fp-z08f
 Hybrid (no filters),ម្ហូបកូរ៉េ,2,osm-n6337621896
 Hybrid (no filters),ម្ហូបកូរ៉េ,3,overture-9877e4b9-3b4
-Hybrid (no filters),ម្ហូបកូរ៉េ,4,osm-n11304262061
-Hybrid (no filters),ម្ហូបកូរ៉េ,5,osm-n10102285117
+Hybrid (no filters),ម្ហូបកូរ៉េ,4,osm-n10102285117
+Hybrid (no filters),ម្ហូបកូរ៉េ,5,fp-q47c
 Hybrid,ម្ហូបកូរ៉េ,1,fp-z08f
 Hybrid,ម្ហូបកូរ៉េ,2,osm-n6337621896
 Hybrid,ម្ហូបកូរ៉េ,3,overture-9877e4b9-3b4
-Hybrid,ម្ហូបកូរ៉េ,4,osm-n11304262061
-Hybrid,ម្ហូបកូរ៉េ,5,osm-n10102285117
+Hybrid,ម្ហូបកូរ៉េ,4,osm-n10102285117
+Hybrid,ម្ហូបកូរ៉េ,5,fp-q47c
 Hybrid + reranker,ម្ហូបកូរ៉េ,1,fp-z08f
 Hybrid + reranker,ម្ហូបកូរ៉េ,2,osm-n6337621896
 Hybrid + reranker,ម្ហូបកូរ៉េ,3,fp-q47c
@@ -3404,9 +3404,9 @@ TF-IDF,ម្ហូបចិន,4,osm-n5847834475
 TF-IDF,ម្ហូបចិន,5,overture-42b1e9d2-b64
 TF-IDF + Cosine,ម្ហូបចិន,1,overture-7a9045ce-ef2
 TF-IDF + Cosine,ម្ហូបចិន,2,overture-1fe9a05f-e92
-TF-IDF + Cosine,ម្ហូបចិន,3,osm-n5909426897
-TF-IDF + Cosine,ម្ហូបចិន,4,overture-18aa3173-2d1
-TF-IDF + Cosine,ម្ហូបចិន,5,overture-60ea13d9-2f0
+TF-IDF + Cosine,ម្ហូបចិន,3,overture-60ea13d9-2f0
+TF-IDF + Cosine,ម្ហូបចិន,4,osm-n5909426897
+TF-IDF + Cosine,ម្ហូបចិន,5,overture-18aa3173-2d1
 BM25 + fuzzy,ម្ហូបចិន,1,osm-w1307951874
 BM25 + fuzzy,ម្ហូបចិន,2,osm-n5909426897
 BM25 + fuzzy,ម្ហូបចិន,3,osm-n14157151784
@@ -3418,13 +3418,13 @@ Embeddings,ម្ហូបចិន,3,overture-72dc2742-fa4
 Embeddings,ម្ហូបចិន,4,osm-n5155109505
 Embeddings,ម្ហូបចិន,5,fp-agde
 Hybrid (no filters),ម្ហូបចិន,1,osm-n14157151784
-Hybrid (no filters),ម្ហូបចិន,2,osm-n4267529891
-Hybrid (no filters),ម្ហូបចិន,3,osm-n6342993107
+Hybrid (no filters),ម្ហូបចិន,2,osm-n6342993107
+Hybrid (no filters),ម្ហូបចិន,3,osm-n4267529891
 Hybrid (no filters),ម្ហូបចិន,4,osm-n5583543873
 Hybrid (no filters),ម្ហូបចិន,5,osm-n4120199267
 Hybrid,ម្ហូបចិន,1,osm-n14157151784
-Hybrid,ម្ហូបចិន,2,osm-n4267529891
-Hybrid,ម្ហូបចិន,3,osm-n6342993107
+Hybrid,ម្ហូបចិន,2,osm-n6342993107
+Hybrid,ម្ហូបចិន,3,osm-n4267529891
 Hybrid,ម្ហូបចិន,4,osm-n5583543873
 Hybrid,ម្ហូបចិន,5,osm-n4120199267
 Hybrid + reranker,ម្ហូបចិន,1,osm-n4120199267
@@ -3444,9 +3444,9 @@ TF-IDF + Cosine,ម្ហូបថៃ,4,overture-0d5f8ccf-86d
 TF-IDF + Cosine,ម្ហូបថៃ,5,overture-d90266a3-81f
 BM25 + fuzzy,ម្ហូបថៃ,1,osm-n6714978623
 BM25 + fuzzy,ម្ហូបថៃ,2,osm-n2699940102
-BM25 + fuzzy,ម្ហូបថៃ,3,osm-n5016748925
-BM25 + fuzzy,ម្ហូបថៃ,4,osm-n10718130810
-BM25 + fuzzy,ម្ហូបថៃ,5,osm-n6933988185
+BM25 + fuzzy,ម្ហូបថៃ,3,osm-n11109089805
+BM25 + fuzzy,ម្ហូបថៃ,4,overture-4bc68661-daa
+BM25 + fuzzy,ម្ហូបថៃ,5,osm-n5135147521
 Embeddings,ម្ហូបថៃ,1,osm-n4253751389
 Embeddings,ម្ហូបថៃ,2,osm-n5228102886
 Embeddings,ម្ហូបថៃ,3,osm-n5615195872
@@ -3481,7 +3481,7 @@ BM25 + fuzzy,ភេសជ្ជៈ,1,overture-a02b5aeb-310
 BM25 + fuzzy,ភេសជ្ជៈ,2,overture-ae3324ca-12a
 BM25 + fuzzy,ភេសជ្ជៈ,3,overture-3d79cdc1-ebe
 BM25 + fuzzy,ភេសជ្ជៈ,4,fp-vh9o
-BM25 + fuzzy,ភេសជ្ជៈ,5,fp-bqlc
+BM25 + fuzzy,ភេសជ្ជៈ,5,overture-cb74b926-f46
 Embeddings,ភេសជ្ជៈ,1,osm-n5615195882
 Embeddings,ភេសជ្ជៈ,2,osm-n5221752969
 Embeddings,ភេសជ្ជៈ,3,osm-n5684892901
@@ -3511,12 +3511,12 @@ TF-IDF + Cosine,នំខេក,1,overture-16a0ab88-b54
 TF-IDF + Cosine,នំខេក,2,overture-26acd9da-84a
 TF-IDF + Cosine,នំខេក,3,overture-1e53fde3-5bf
 TF-IDF + Cosine,នំខេក,4,overture-461c7ef5-bcf
-TF-IDF + Cosine,នំខេក,5,overture-d96fbcec-677
+TF-IDF + Cosine,នំខេក,5,overture-4bfddd91-dfa
 BM25 + fuzzy,នំខេក,1,overture-d2096842-c94
-BM25 + fuzzy,នំខេក,2,overture-461c7ef5-bcf
-BM25 + fuzzy,នំខេក,3,overture-35212086-c45
-BM25 + fuzzy,នំខេក,4,overture-1c3c33cb-e7e
-BM25 + fuzzy,នំខេក,5,overture-4e0f2708-ed2
+BM25 + fuzzy,នំខេក,2,overture-4e0f2708-ed2
+BM25 + fuzzy,នំខេក,3,overture-4bfddd91-dfa
+BM25 + fuzzy,នំខេក,4,overture-217f3db2-d20
+BM25 + fuzzy,នំខេក,5,overture-a158c7a7-f96
 Embeddings,នំខេក,1,osm-n4936378020
 Embeddings,នំខេក,2,osm-n5221752969
 Embeddings,នំខេក,3,osm-n5632748922
@@ -3570,8 +3570,8 @@ BM25 + fuzzy,burgr,5,fp-mqor
 Embeddings,burgr,1,overture-04cb8671-d34
 Embeddings,burgr,2,osm-n4881053081
 Embeddings,burgr,3,osm-n13083954177
-Embeddings,burgr,4,fp-tz73
-Embeddings,burgr,5,osm-n10086923117
+Embeddings,burgr,4,fp-h3ey
+Embeddings,burgr,5,fp-tz73
 Hybrid (no filters),burgr,1,fp-zjx7
 Hybrid (no filters),burgr,2,fp-h3ey
 Hybrid (no filters),burgr,3,fp-lrwd
@@ -3584,26 +3584,26 @@ Hybrid,burgr,4,overture-7db2eefa-600
 Hybrid,burgr,5,osm-n4686164289
 Hybrid + reranker,burgr,1,osm-n4686164289
 Hybrid + reranker,burgr,2,overture-ed15fff2-496
-Hybrid + reranker,burgr,3,osm-n4248090417
-Hybrid + reranker,burgr,4,osm-n11133823268
+Hybrid + reranker,burgr,3,osm-n11133823268
+Hybrid + reranker,burgr,4,osm-n9756103717
 Hybrid + reranker,burgr,5,overture-7db2eefa-600
 BM25 + fuzzy,kofee,1,overture-b9437e4b-254
 BM25 + fuzzy,kofee,2,osm-n5330994121
 Embeddings,kofee,1,overture-ee3bc71c-1a7
-Embeddings,kofee,2,overture-9733ca22-444
-Embeddings,kofee,3,overture-48f27e0f-5e5
-Embeddings,kofee,4,osm-n11273530615
+Embeddings,kofee,2,overture-48f27e0f-5e5
+Embeddings,kofee,3,osm-n11273530615
+Embeddings,kofee,4,overture-9733ca22-444
 Embeddings,kofee,5,canby-0083
 Hybrid (no filters),kofee,1,overture-b9437e4b-254
 Hybrid (no filters),kofee,2,osm-n5330994121
 Hybrid (no filters),kofee,3,overture-ee3bc71c-1a7
-Hybrid (no filters),kofee,4,overture-9733ca22-444
-Hybrid (no filters),kofee,5,overture-90d6d2ad-fda
+Hybrid (no filters),kofee,4,overture-90d6d2ad-fda
+Hybrid (no filters),kofee,5,fp-z14r
 Hybrid,kofee,1,overture-b9437e4b-254
 Hybrid,kofee,2,osm-n5330994121
 Hybrid,kofee,3,overture-ee3bc71c-1a7
-Hybrid,kofee,4,overture-9733ca22-444
-Hybrid,kofee,5,overture-90d6d2ad-fda
+Hybrid,kofee,4,overture-90d6d2ad-fda
+Hybrid,kofee,5,fp-z14r
 Hybrid + reranker,kofee,1,osm-n5330994121
 Hybrid + reranker,kofee,2,overture-b9437e4b-254
 Hybrid + reranker,kofee,3,osm-n13607375002
@@ -3641,9 +3641,9 @@ BM25 + fuzzy,amokk,4,fp-oxt8
 BM25 + fuzzy,amokk,5,fp-nlfi
 Embeddings,amokk,1,overture-6cd3ceaa-b75
 Embeddings,amokk,2,canby-0013
-Embeddings,amokk,3,osm-n4703640789
-Embeddings,amokk,4,overture-659e9cec-73b
-Embeddings,amokk,5,osm-n5395012112
+Embeddings,amokk,3,overture-659e9cec-73b
+Embeddings,amokk,4,osm-n5395012112
+Embeddings,amokk,5,overture-d96b0aad-c6a
 Hybrid (no filters),amokk,1,fp-u1ry
 Hybrid (no filters),amokk,2,overture-6279bc32-b0a
 Hybrid (no filters),amokk,3,fp-tl4f
@@ -3673,7 +3673,7 @@ BM25 + fuzzy,bubble tae,1,overture-6e5d2f2d-7b4
 BM25 + fuzzy,bubble tae,2,fp-d7lo
 BM25 + fuzzy,bubble tae,3,fp-s2gd
 BM25 + fuzzy,bubble tae,4,fp-gqcq
-BM25 + fuzzy,bubble tae,5,fp-dpzt
+BM25 + fuzzy,bubble tae,5,fp-rr32
 Embeddings,bubble tae,1,fp-nx36
 Embeddings,bubble tae,2,overture-f058a3ec-063
 Embeddings,bubble tae,3,fp-wq2e
@@ -3683,12 +3683,12 @@ Hybrid (no filters),bubble tae,1,fp-nx36
 Hybrid (no filters),bubble tae,2,overture-f058a3ec-063
 Hybrid (no filters),bubble tae,3,fp-he7b
 Hybrid (no filters),bubble tae,4,fp-g5pd
-Hybrid (no filters),bubble tae,5,fp-uhwx
+Hybrid (no filters),bubble tae,5,fp-war0
 Hybrid,bubble tae,1,fp-nx36
 Hybrid,bubble tae,2,overture-f058a3ec-063
 Hybrid,bubble tae,3,fp-he7b
 Hybrid,bubble tae,4,fp-g5pd
-Hybrid,bubble tae,5,fp-uhwx
+Hybrid,bubble tae,5,fp-war0
 Hybrid + reranker,bubble tae,1,fp-ytt5
 Hybrid + reranker,bubble tae,2,fp-g5pd
 Hybrid + reranker,bubble tae,3,fp-he7b
@@ -3705,20 +3705,20 @@ Embeddings,sushy,3,osm-n5684892901
 Embeddings,sushy,4,osm-n6084130364
 Embeddings,sushy,5,osm-n4847562021
 Hybrid (no filters),sushy,1,fp-gytu
-Hybrid (no filters),sushy,2,overture-778ec761-0eb
-Hybrid (no filters),sushy,3,overture-1581c7cc-c35
+Hybrid (no filters),sushy,2,overture-1581c7cc-c35
+Hybrid (no filters),sushy,3,overture-778ec761-0eb
 Hybrid (no filters),sushy,4,fp-arzg
 Hybrid (no filters),sushy,5,overture-fb34fd81-61f
 Hybrid,sushy,1,fp-gytu
-Hybrid,sushy,2,overture-778ec761-0eb
-Hybrid,sushy,3,overture-1581c7cc-c35
+Hybrid,sushy,2,overture-1581c7cc-c35
+Hybrid,sushy,3,overture-778ec761-0eb
 Hybrid,sushy,4,fp-arzg
 Hybrid,sushy,5,overture-fb34fd81-61f
 Hybrid + reranker,sushy,1,overture-fb34fd81-61f
 Hybrid + reranker,sushy,2,overture-1581c7cc-c35
-Hybrid + reranker,sushy,3,fp-bnty
-Hybrid + reranker,sushy,4,fp-h9k3
-Hybrid + reranker,sushy,5,overture-fe268183-bbb
+Hybrid + reranker,sushy,3,osm-n6337622112
+Hybrid + reranker,sushy,4,fp-bnty
+Hybrid + reranker,sushy,5,fp-h9k3
 TF-IDF,nom bang chok,1,fp-q7vt
 TF-IDF,nom bang chok,2,fp-hors
 TF-IDF,nom bang chok,3,fp-evd1
@@ -3771,8 +3771,8 @@ BM25 + fuzzy,bai sach chruk,4,overture-ba1132bb-c75
 BM25 + fuzzy,bai sach chruk,5,overture-3444dca9-2f1
 Embeddings,bai sach chruk,1,osm-n5155109501
 Embeddings,bai sach chruk,2,osm-n4881053081
-Embeddings,bai sach chruk,3,osm-n5271783722
-Embeddings,bai sach chruk,4,osm-n4852405031
+Embeddings,bai sach chruk,3,osm-n4852405031
+Embeddings,bai sach chruk,4,osm-n5271783722
 Embeddings,bai sach chruk,5,osm-n5516539890
 Hybrid (no filters),bai sach chruk,1,overture-ba1132bb-c75
 Hybrid (no filters),bai sach chruk,2,overture-b84e2214-80c
@@ -3800,9 +3800,9 @@ TF-IDF + Cosine,kuy tiev,3,overture-c61e34f8-cc2
 TF-IDF + Cosine,kuy tiev,4,overture-ee9351c8-d78
 TF-IDF + Cosine,kuy tiev,5,overture-6bec51be-e65
 BM25 + fuzzy,kuy tiev,1,fp-fyiw
-BM25 + fuzzy,kuy tiev,2,fp-r2w2
-BM25 + fuzzy,kuy tiev,3,fp-vwqf
-BM25 + fuzzy,kuy tiev,4,fp-c8xc
+BM25 + fuzzy,kuy tiev,2,fp-vwqf
+BM25 + fuzzy,kuy tiev,3,fp-c8xc
+BM25 + fuzzy,kuy tiev,4,fp-r2w2
 BM25 + fuzzy,kuy tiev,5,fp-sbkt
 Embeddings,kuy tiev,1,osm-n5676879680
 Embeddings,kuy tiev,2,osm-n5615195872
@@ -3879,13 +3879,13 @@ Embeddings,street food,2,osm-n5861166287
 Embeddings,street food,3,overture-35775445-a2b
 Embeddings,street food,4,osm-w1308267039
 Embeddings,street food,5,overture-be394262-87c
-Hybrid (no filters),street food,1,overture-35775445-a2b
-Hybrid (no filters),street food,2,fp-qis3
+Hybrid (no filters),street food,1,fp-qis3
+Hybrid (no filters),street food,2,overture-35775445-a2b
 Hybrid (no filters),street food,3,overture-b8167488-cc0
 Hybrid (no filters),street food,4,fp-rrs5
 Hybrid (no filters),street food,5,overture-be394262-87c
-Hybrid,street food,1,overture-35775445-a2b
-Hybrid,street food,2,fp-qis3
+Hybrid,street food,1,fp-qis3
+Hybrid,street food,2,overture-35775445-a2b
 Hybrid,street food,3,overture-b8167488-cc0
 Hybrid,street food,4,fp-rrs5
 Hybrid,street food,5,overture-be394262-87c
@@ -3915,15 +3915,15 @@ Embeddings,rooftop,3,overture-da8394c0-c81
 Embeddings,rooftop,4,overture-1ff3f055-e31
 Embeddings,rooftop,5,overture-05c5be03-71c
 Hybrid (no filters),rooftop,1,overture-05c5be03-71c
-Hybrid (no filters),rooftop,2,overture-52a09b52-2a6
-Hybrid (no filters),rooftop,3,overture-1ff3f055-e31
-Hybrid (no filters),rooftop,4,overture-13c60423-8fc
-Hybrid (no filters),rooftop,5,overture-c05a3861-caa
+Hybrid (no filters),rooftop,2,overture-2a2d5306-455
+Hybrid (no filters),rooftop,3,overture-52a09b52-2a6
+Hybrid (no filters),rooftop,4,overture-1ff3f055-e31
+Hybrid (no filters),rooftop,5,overture-13c60423-8fc
 Hybrid,rooftop,1,overture-05c5be03-71c
-Hybrid,rooftop,2,overture-52a09b52-2a6
-Hybrid,rooftop,3,overture-1ff3f055-e31
-Hybrid,rooftop,4,overture-13c60423-8fc
-Hybrid,rooftop,5,overture-c05a3861-caa
+Hybrid,rooftop,2,overture-2a2d5306-455
+Hybrid,rooftop,3,overture-52a09b52-2a6
+Hybrid,rooftop,4,overture-1ff3f055-e31
+Hybrid,rooftop,5,overture-13c60423-8fc
 Hybrid + reranker,rooftop,1,overture-c74f011b-b21
 Hybrid + reranker,rooftop,2,overture-2a2d5306-455
 Hybrid + reranker,rooftop,3,overture-f5010f88-9ea
@@ -4041,8 +4041,8 @@ TF-IDF,sweet drink,4,fp-x7zz
 TF-IDF,sweet drink,5,fp-o2gd
 TF-IDF + Cosine,sweet drink,1,overture-e6555b77-1a4
 TF-IDF + Cosine,sweet drink,2,fp-ghq8
-TF-IDF + Cosine,sweet drink,3,fp-us8u
-TF-IDF + Cosine,sweet drink,4,overture-0e7ab607-0e0
+TF-IDF + Cosine,sweet drink,3,overture-0e7ab607-0e0
+TF-IDF + Cosine,sweet drink,4,fp-us8u
 TF-IDF + Cosine,sweet drink,5,overture-eaa2578c-7c5
 BM25 + fuzzy,sweet drink,1,fp-aj2d
 BM25 + fuzzy,sweet drink,2,fp-ylyt
@@ -4058,14 +4058,14 @@ Hybrid (no filters),sweet drink,1,overture-6276f1b2-d99
 Hybrid (no filters),sweet drink,2,overture-7082ea03-2e3
 Hybrid (no filters),sweet drink,3,overture-9b492106-b91
 Hybrid (no filters),sweet drink,4,overture-bfdbe864-135
-Hybrid (no filters),sweet drink,5,overture-fbcf3ff0-3c8
+Hybrid (no filters),sweet drink,5,osm-n5452419785
 Hybrid,sweet drink,1,overture-6276f1b2-d99
 Hybrid,sweet drink,2,overture-7082ea03-2e3
 Hybrid,sweet drink,3,overture-9b492106-b91
 Hybrid,sweet drink,4,overture-bfdbe864-135
-Hybrid,sweet drink,5,overture-fbcf3ff0-3c8
-Hybrid + reranker,sweet drink,1,overture-5f4c2540-808
-Hybrid + reranker,sweet drink,2,overture-7082ea03-2e3
+Hybrid,sweet drink,5,osm-n5452419785
+Hybrid + reranker,sweet drink,1,overture-7082ea03-2e3
+Hybrid + reranker,sweet drink,2,osm-n5452419785
 Hybrid + reranker,sweet drink,3,overture-9b492106-b91
 Hybrid + reranker,sweet drink,4,overture-8e05d7a3-60c
 Hybrid + reranker,sweet drink,5,overture-c9b1e225-5fe
@@ -4160,10 +4160,10 @@ Embeddings,late night snack,3,canby-0111
 Embeddings,late night snack,4,overture-35775445-a2b
 Embeddings,late night snack,5,overture-8d6a30db-46b
 Hybrid (no filters),late night snack,1,fp-kuer
-Hybrid (no filters),late night snack,2,fp-ns3f
-Hybrid (no filters),late night snack,3,canby-0088
-Hybrid (no filters),late night snack,4,fp-oap7
-Hybrid (no filters),late night snack,5,overture-d3c3ac67-f42
+Hybrid (no filters),late night snack,2,canby-0088
+Hybrid (no filters),late night snack,3,fp-oap7
+Hybrid (no filters),late night snack,4,overture-d3c3ac67-f42
+Hybrid (no filters),late night snack,5,overture-26b12c1c-93a
 Hybrid,late night snack,1,fp-a18t
 Hybrid,late night snack,2,fp-x7x7
 Hybrid,late night snack,3,fp-na6s
@@ -4241,41 +4241,41 @@ Hybrid + reranker,pizza in Toul Kork,2,osm-n2982762055
 Hybrid + reranker,pizza in Toul Kork,3,osm-n4108937189
 Hybrid + reranker,pizza in Toul Kork,4,overture-e844ba84-076
 Hybrid + reranker,pizza in Toul Kork,5,overture-e75cd037-3ab
-TF-IDF,coffee in BKK1,1,fp-p1pt
-TF-IDF,coffee in BKK1,2,overture-8924863c-e2e
-TF-IDF,coffee in BKK1,3,fp-tm31
-TF-IDF,coffee in BKK1,4,overture-f09f642a-e0a
-TF-IDF,coffee in BKK1,5,overture-738924fe-eb8
-TF-IDF + Cosine,coffee in BKK1,1,overture-8924863c-e2e
-TF-IDF + Cosine,coffee in BKK1,2,overture-860fe97a-72e
-TF-IDF + Cosine,coffee in BKK1,3,overture-130d1d40-321
-TF-IDF + Cosine,coffee in BKK1,4,overture-9733ca22-444
-TF-IDF + Cosine,coffee in BKK1,5,overture-67456fb7-75b
-BM25 + fuzzy,coffee in BKK1,1,overture-8924863c-e2e
-BM25 + fuzzy,coffee in BKK1,2,overture-fefa087a-8de
-BM25 + fuzzy,coffee in BKK1,3,osm-n6066403485
-BM25 + fuzzy,coffee in BKK1,4,osm-n10722547490
-BM25 + fuzzy,coffee in BKK1,5,yp-0008
+TF-IDF,coffee in BKK1,1,fp-gnwc
+TF-IDF,coffee in BKK1,2,fp-p1pt
+TF-IDF,coffee in BKK1,3,overture-8924863c-e2e
+TF-IDF,coffee in BKK1,4,overture-fefa087a-8de
+TF-IDF,coffee in BKK1,5,overture-8046cf22-198
+TF-IDF + Cosine,coffee in BKK1,1,overture-74fc51bc-fdc
+TF-IDF + Cosine,coffee in BKK1,2,overture-f66163c3-01b
+TF-IDF + Cosine,coffee in BKK1,3,overture-399868c0-dfc
+TF-IDF + Cosine,coffee in BKK1,4,overture-448d33b4-534
+TF-IDF + Cosine,coffee in BKK1,5,overture-8924863c-e2e
+BM25 + fuzzy,coffee in BKK1,1,yp-0008
+BM25 + fuzzy,coffee in BKK1,2,fp-gnwc
+BM25 + fuzzy,coffee in BKK1,3,overture-74fc51bc-fdc
+BM25 + fuzzy,coffee in BKK1,4,overture-399868c0-dfc
+BM25 + fuzzy,coffee in BKK1,5,overture-f66163c3-01b
 Embeddings,coffee in BKK1,1,overture-8924863c-e2e
-Embeddings,coffee in BKK1,2,osm-w228762897
-Embeddings,coffee in BKK1,3,overture-b9f0fb1b-3d1
-Embeddings,coffee in BKK1,4,overture-00741017-425
-Embeddings,coffee in BKK1,5,overture-8b4a0dc2-639
-Hybrid (no filters),coffee in BKK1,1,foodchow-0004
-Hybrid (no filters),coffee in BKK1,2,osm-n7007786649
-Hybrid (no filters),coffee in BKK1,3,osm-w228762897
-Hybrid (no filters),coffee in BKK1,4,osm-n9754395018
-Hybrid (no filters),coffee in BKK1,5,osm-n3143192651
-Hybrid,coffee in BKK1,1,osm-n6145422543
-Hybrid,coffee in BKK1,2,osm-n7007786649
-Hybrid,coffee in BKK1,3,osm-n3143192651
-Hybrid,coffee in BKK1,4,osm-n3735544235
-Hybrid,coffee in BKK1,5,canby-0047
-Hybrid + reranker,coffee in BKK1,1,osm-n7007786649
-Hybrid + reranker,coffee in BKK1,2,osm-n3735544235
-Hybrid + reranker,coffee in BKK1,3,osm-n6145422543
-Hybrid + reranker,coffee in BKK1,4,canby-0047
-Hybrid + reranker,coffee in BKK1,5,osm-n3143192651
+Embeddings,coffee in BKK1,2,overture-b9f0fb1b-3d1
+Embeddings,coffee in BKK1,3,overture-00741017-425
+Embeddings,coffee in BKK1,4,overture-8b4a0dc2-639
+Embeddings,coffee in BKK1,5,osm-w228762897
+Hybrid (no filters),coffee in BKK1,1,overture-8924863c-e2e
+Hybrid (no filters),coffee in BKK1,2,foodchow-0004
+Hybrid (no filters),coffee in BKK1,3,fp-z14r
+Hybrid (no filters),coffee in BKK1,4,osm-n10055267517
+Hybrid (no filters),coffee in BKK1,5,osm-n13451864488
+Hybrid,coffee in BKK1,1,overture-a768eb77-d4d
+Hybrid,coffee in BKK1,2,osm-n3143192651
+Hybrid,coffee in BKK1,3,overture-3760f21b-b48
+Hybrid,coffee in BKK1,4,overture-b9fc5147-95f
+Hybrid,coffee in BKK1,5,osm-n1608208718
+Hybrid + reranker,coffee in BKK1,1,osm-n9754395018
+Hybrid + reranker,coffee in BKK1,2,osm-n5692981722
+Hybrid + reranker,coffee in BKK1,3,overture-b9fc5147-95f
+Hybrid + reranker,coffee in BKK1,4,overture-3760f21b-b48
+Hybrid + reranker,coffee in BKK1,5,osm-n6455235451
 TF-IDF,bbq in Chamkar Mon,1,osm-n5516539890
 TF-IDF,bbq in Chamkar Mon,2,osm-n5108632522
 TF-IDF,bbq in Chamkar Mon,3,osm-n5231024221
@@ -4326,11 +4326,11 @@ BM25 + fuzzy,sushi in Toul Kork,2,osm-n4003725013
 BM25 + fuzzy,sushi in Toul Kork,3,overture-1d95763e-ba5
 BM25 + fuzzy,sushi in Toul Kork,4,overture-6c786b35-12f
 BM25 + fuzzy,sushi in Toul Kork,5,overture-a2aee522-091
-Embeddings,sushi in Toul Kork,1,canby-0106
-Embeddings,sushi in Toul Kork,2,osm-n10722547494
+Embeddings,sushi in Toul Kork,1,osm-n10722547494
+Embeddings,sushi in Toul Kork,2,canby-0106
 Embeddings,sushi in Toul Kork,3,canby-0105
 Embeddings,sushi in Toul Kork,4,overture-95f51769-fde
-Embeddings,sushi in Toul Kork,5,osm-w847782174
+Embeddings,sushi in Toul Kork,5,overture-a49513f0-e3e
 Hybrid (no filters),sushi in Toul Kork,1,overture-3a03de04-b83
 Hybrid,sushi in Toul Kork,1,fp-h9k3
 Hybrid,sushi in Toul Kork,2,overture-3c1e3107-0f9
@@ -4351,15 +4351,15 @@ TF-IDF + Cosine,burger in Daun Penh,1,overture-df74f9d8-bfc
 TF-IDF + Cosine,burger in Daun Penh,2,overture-c5ffb101-d3c
 TF-IDF + Cosine,burger in Daun Penh,3,fp-gkru
 TF-IDF + Cosine,burger in Daun Penh,4,osm-n4261092293
-TF-IDF + Cosine,burger in Daun Penh,5,fp-tbgp
+TF-IDF + Cosine,burger in Daun Penh,5,fp-j3rp
 BM25 + fuzzy,burger in Daun Penh,1,osm-n4261092293
 BM25 + fuzzy,burger in Daun Penh,2,fp-pv26
 BM25 + fuzzy,burger in Daun Penh,3,fp-tbgp
 BM25 + fuzzy,burger in Daun Penh,4,fp-kgew
 BM25 + fuzzy,burger in Daun Penh,5,overture-df74f9d8-bfc
 Embeddings,burger in Daun Penh,1,fp-lrwd
-Embeddings,burger in Daun Penh,2,osm-n4686164289
-Embeddings,burger in Daun Penh,3,fp-h3ey
+Embeddings,burger in Daun Penh,2,fp-h3ey
+Embeddings,burger in Daun Penh,3,osm-n4686164289
 Embeddings,burger in Daun Penh,4,fp-ed95
 Embeddings,burger in Daun Penh,5,fp-ftsz
 Hybrid (no filters),burger in Daun Penh,1,fp-zjx7
@@ -4393,10 +4393,10 @@ BM25 + fuzzy,noodles in Mean Chey,3,fp-tzdz
 BM25 + fuzzy,noodles in Mean Chey,4,fp-dp5e
 BM25 + fuzzy,noodles in Mean Chey,5,fp-f5a1
 Embeddings,noodles in Mean Chey,1,fp-r4h7
-Embeddings,noodles in Mean Chey,2,osm-n13895173201
-Embeddings,noodles in Mean Chey,3,fp-bs9r
-Embeddings,noodles in Mean Chey,4,overture-5786f382-a52
-Embeddings,noodles in Mean Chey,5,osm-n4703640789
+Embeddings,noodles in Mean Chey,2,fp-bs9r
+Embeddings,noodles in Mean Chey,3,osm-n13895173201
+Embeddings,noodles in Mean Chey,4,osm-n4703640789
+Embeddings,noodles in Mean Chey,5,osm-n8433513479
 Hybrid (no filters),noodles in Mean Chey,1,fp-agde
 Hybrid (no filters),noodles in Mean Chey,2,fp-dpg4
 Hybrid (no filters),noodles in Mean Chey,3,fp-rij9
@@ -4457,8 +4457,8 @@ TF-IDF + Cosine,fried rice in Russey Keo,2,fp-o1mf
 TF-IDF + Cosine,fried rice in Russey Keo,3,fp-iplc
 TF-IDF + Cosine,fried rice in Russey Keo,4,fp-pu26
 TF-IDF + Cosine,fried rice in Russey Keo,5,fp-nb9l
-BM25 + fuzzy,fried rice in Russey Keo,1,fp-o1mf
-BM25 + fuzzy,fried rice in Russey Keo,2,fp-rzm8
+BM25 + fuzzy,fried rice in Russey Keo,1,fp-rzm8
+BM25 + fuzzy,fried rice in Russey Keo,2,fp-o1mf
 BM25 + fuzzy,fried rice in Russey Keo,3,fp-iplc
 BM25 + fuzzy,fried rice in Russey Keo,4,fp-o0gz
 BM25 + fuzzy,fried rice in Russey Keo,5,fp-mkjt
@@ -4500,8 +4500,8 @@ BM25 + fuzzy,coffee in Chroy Changvar,5,osm-n7853713363
 Embeddings,coffee in Chroy Changvar,1,canby-0047
 Embeddings,coffee in Chroy Changvar,2,osm-n4948357697
 Embeddings,coffee in Chroy Changvar,3,osm-n2302075190
-Embeddings,coffee in Chroy Changvar,4,overture-9733ca22-444
-Embeddings,coffee in Chroy Changvar,5,overture-2f7899f0-cf9
+Embeddings,coffee in Chroy Changvar,4,overture-2f7899f0-cf9
+Embeddings,coffee in Chroy Changvar,5,osm-n1608208718
 Hybrid (no filters),coffee in Chroy Changvar,1,overture-df2aeb6a-d6f
 Hybrid,coffee in Chroy Changvar,1,overture-7167aac9-8de
 Hybrid,coffee in Chroy Changvar,2,overture-3007614e-cdd
@@ -4548,23 +4548,23 @@ Hybrid + reranker,pizza in Sen Sok,2,overture-8c660f69-0c9
 Hybrid + reranker,pizza in Sen Sok,3,overture-771a50f9-025
 Hybrid + reranker,pizza in Sen Sok,4,overture-9fe8d674-93c
 Hybrid + reranker,pizza in Sen Sok,5,fp-gwmv
-TF-IDF,ramen in BKK1,1,canby-0108
-TF-IDF,ramen in BKK1,2,overture-8f7b7e84-8b2
-TF-IDF,ramen in BKK1,3,overture-36b0172b-d0e
-TF-IDF,ramen in BKK1,4,overture-af9f771d-489
-TF-IDF,ramen in BKK1,5,fp-a9dr
-TF-IDF + Cosine,ramen in BKK1,1,fp-xo4n
-TF-IDF + Cosine,ramen in BKK1,2,fp-bf3u
-TF-IDF + Cosine,ramen in BKK1,3,fp-ov2m
-TF-IDF + Cosine,ramen in BKK1,4,canby-0108
-TF-IDF + Cosine,ramen in BKK1,5,overture-d7fd85f4-4a0
-BM25 + fuzzy,ramen in BKK1,1,fp-ov2m
-BM25 + fuzzy,ramen in BKK1,2,canby-0108
-BM25 + fuzzy,ramen in BKK1,3,overture-af9f771d-489
-BM25 + fuzzy,ramen in BKK1,4,fp-xo4n
-BM25 + fuzzy,ramen in BKK1,5,canby-0101
-Embeddings,ramen in BKK1,1,osm-n8148004049
-Embeddings,ramen in BKK1,2,canby-0108
+TF-IDF,ramen in BKK1,1,fp-gnwc
+TF-IDF,ramen in BKK1,2,canby-0108
+TF-IDF,ramen in BKK1,3,fp-nwl2
+TF-IDF,ramen in BKK1,4,canby-0068
+TF-IDF,ramen in BKK1,5,canby-0122
+TF-IDF + Cosine,ramen in BKK1,1,overture-74fc51bc-fdc
+TF-IDF + Cosine,ramen in BKK1,2,overture-f66163c3-01b
+TF-IDF + Cosine,ramen in BKK1,3,overture-399868c0-dfc
+TF-IDF + Cosine,ramen in BKK1,4,overture-448d33b4-534
+TF-IDF + Cosine,ramen in BKK1,5,fp-gnwc
+BM25 + fuzzy,ramen in BKK1,1,canby-0108
+BM25 + fuzzy,ramen in BKK1,2,yp-0008
+BM25 + fuzzy,ramen in BKK1,3,fp-gnwc
+BM25 + fuzzy,ramen in BKK1,4,overture-74fc51bc-fdc
+BM25 + fuzzy,ramen in BKK1,5,overture-399868c0-dfc
+Embeddings,ramen in BKK1,1,canby-0108
+Embeddings,ramen in BKK1,2,osm-n8148004049
 Embeddings,ramen in BKK1,3,overture-dd73a374-ec8
 Embeddings,ramen in BKK1,4,osm-n4703640789
 Embeddings,ramen in BKK1,5,osm-n10086923117
@@ -4577,12 +4577,12 @@ Hybrid,ramen in BKK1,1,osm-n5271783722
 Hybrid,ramen in BKK1,2,osm-n13895173201
 Hybrid,ramen in BKK1,3,osm-n8148004049
 Hybrid,ramen in BKK1,4,osm-n4703640789
-Hybrid,ramen in BKK1,5,overture-8323b12c-39c
-Hybrid + reranker,ramen in BKK1,1,overture-8323b12c-39c
+Hybrid,ramen in BKK1,5,overture-d7fd85f4-4a0
+Hybrid + reranker,ramen in BKK1,1,overture-af9f771d-489
 Hybrid + reranker,ramen in BKK1,2,osm-n8148004049
-Hybrid + reranker,ramen in BKK1,3,overture-36b0172b-d0e
-Hybrid + reranker,ramen in BKK1,4,overture-8f7b7e84-8b2
-Hybrid + reranker,ramen in BKK1,5,overture-d7fd85f4-4a0
+Hybrid + reranker,ramen in BKK1,3,overture-d7fd85f4-4a0
+Hybrid + reranker,ramen in BKK1,4,overture-67bf1ea7-3ac
+Hybrid + reranker,ramen in BKK1,5,osm-n6070457911
 TF-IDF,lok lak in Daun Penh,1,overture-1c39bbab-e7f
 TF-IDF,lok lak in Daun Penh,2,overture-ed198c81-0af
 TF-IDF,lok lak in Daun Penh,3,fp-ezl9
@@ -4710,19 +4710,19 @@ Embeddings,ភីហ្សា នៅបឹងកេងកង,4,osm-n5155109501
 Embeddings,ភីហ្សា នៅបឹងកេងកង,5,osm-n4109054492
 Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,1,osm-n2664693148
 Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,2,fp-z1ov
-Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,3,osm-n11245872438
-Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,4,osm-n6319115793
-Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,5,osm-n11109302810
+Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,3,osm-n6319115793
+Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,4,osm-n11245872438
+Hybrid (no filters),ភីហ្សា នៅបឹងកេងកង,5,osm-n9410554982
 Hybrid,ភីហ្សា នៅបឹងកេងកង,1,fp-go3i
 Hybrid,ភីហ្សា នៅបឹងកេងកង,2,osm-n2664693148
 Hybrid,ភីហ្សា នៅបឹងកេងកង,3,osm-n11245872438
-Hybrid,ភីហ្សា នៅបឹងកេងកង,4,fp-z1ov
-Hybrid,ភីហ្សា នៅបឹងកេងកង,5,osm-n6319115793
+Hybrid,ភីហ្សា នៅបឹងកេងកង,4,osm-n6319115793
+Hybrid,ភីហ្សា នៅបឹងកេងកង,5,overture-103e074d-a84
 Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,1,osm-n2664693148
-Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,2,osm-n11109302810
-Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,3,osm-n11245872438
-Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,4,osm-n6319115793
-Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,5,osm-n6048459185
+Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,2,osm-n11245872438
+Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,3,osm-n6319115793
+Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,4,osm-n6048459185
+Hybrid + reranker,ភីហ្សា នៅបឹងកេងកង,5,osm-n5671917516
 TF-IDF,គុយទាវ នៅមានជ័យ,1,fp-nnaa
 TF-IDF,គុយទាវ នៅមានជ័យ,2,fp-kezy
 TF-IDF,គុយទាវ នៅមានជ័យ,3,fp-x2wv
@@ -4742,7 +4742,7 @@ Embeddings,គុយទាវ នៅមានជ័យ,1,osm-n4881053081
 Embeddings,គុយទាវ នៅមានជ័យ,2,osm-n4315541991
 Embeddings,គុយទាវ នៅមានជ័យ,3,osm-n4687217913
 Embeddings,គុយទាវ នៅមានជ័យ,4,osm-n5221752969
-Embeddings,គុយទាវ នៅមានជ័យ,5,overture-f51fbba2-d6c
+Embeddings,គុយទាវ នៅមានជ័យ,5,osm-n4861669721
 Hybrid (no filters),គុយទាវ នៅមានជ័យ,1,fp-agde
 Hybrid (no filters),គុយទាវ នៅមានជ័យ,2,osm-n5271783722
 Hybrid (no filters),គុយទាវ នៅមានជ័យ,3,fp-gi41
@@ -4765,8 +4765,8 @@ TF-IDF,coffee near Royal Palace,4,canby-0078
 TF-IDF,coffee near Royal Palace,5,fp-dpzt
 TF-IDF + Cosine,coffee near Royal Palace,1,fp-cia8
 TF-IDF + Cosine,coffee near Royal Palace,2,fp-p4pw
-TF-IDF + Cosine,coffee near Royal Palace,3,fp-dpzt
-TF-IDF + Cosine,coffee near Royal Palace,4,overture-c265ff7b-cea
+TF-IDF + Cosine,coffee near Royal Palace,3,overture-c265ff7b-cea
+TF-IDF + Cosine,coffee near Royal Palace,4,fp-dpzt
 TF-IDF + Cosine,coffee near Royal Palace,5,overture-99a35607-1a2
 BM25 + fuzzy,coffee near Royal Palace,1,fp-dpzt
 BM25 + fuzzy,coffee near Royal Palace,2,fp-hf7i
@@ -4775,8 +4775,8 @@ BM25 + fuzzy,coffee near Royal Palace,4,fp-cia8
 BM25 + fuzzy,coffee near Royal Palace,5,fp-p4pw
 Embeddings,coffee near Royal Palace,1,overture-5f21a03a-cb7
 Embeddings,coffee near Royal Palace,2,overture-3007614e-cdd
-Embeddings,coffee near Royal Palace,3,osm-n6319125400
-Embeddings,coffee near Royal Palace,4,overture-5707ac54-0f3
+Embeddings,coffee near Royal Palace,3,overture-5707ac54-0f3
+Embeddings,coffee near Royal Palace,4,osm-n6319125400
 Embeddings,coffee near Royal Palace,5,overture-b3e3e56b-78e
 Hybrid (no filters),coffee near Royal Palace,1,overture-5f21a03a-cb7
 Hybrid (no filters),coffee near Royal Palace,2,overture-b3e3e56b-78e
@@ -4841,8 +4841,8 @@ TF-IDF + Cosine,bbq near Olympic Stadium,5,overture-06d49085-8a2
 BM25 + fuzzy,bbq near Olympic Stadium,1,overture-cc8e59f1-5b6
 BM25 + fuzzy,bbq near Olympic Stadium,2,fp-cia8
 BM25 + fuzzy,bbq near Olympic Stadium,3,fp-p4pw
-BM25 + fuzzy,bbq near Olympic Stadium,4,yp-0013
-BM25 + fuzzy,bbq near Olympic Stadium,5,overture-c265ff7b-cea
+BM25 + fuzzy,bbq near Olympic Stadium,4,overture-c265ff7b-cea
+BM25 + fuzzy,bbq near Olympic Stadium,5,yp-0013
 Embeddings,bbq near Olympic Stadium,1,overture-2f184d8e-0ae
 Embeddings,bbq near Olympic Stadium,2,overture-530aba2a-669
 Embeddings,bbq near Olympic Stadium,3,overture-cc8e59f1-5b6
@@ -4850,9 +4850,9 @@ Embeddings,bbq near Olympic Stadium,4,overture-33c09105-fbb
 Embeddings,bbq near Olympic Stadium,5,overture-d0736cd9-dcd
 Hybrid (no filters),bbq near Olympic Stadium,1,fp-wqj1
 Hybrid (no filters),bbq near Olympic Stadium,2,overture-be1d24d3-cdb
-Hybrid (no filters),bbq near Olympic Stadium,3,fp-r17n
-Hybrid (no filters),bbq near Olympic Stadium,4,overture-b4bef85a-a1e
-Hybrid (no filters),bbq near Olympic Stadium,5,osm-n6337601205
+Hybrid (no filters),bbq near Olympic Stadium,3,osm-n6337601205
+Hybrid (no filters),bbq near Olympic Stadium,4,fp-r17n
+Hybrid (no filters),bbq near Olympic Stadium,5,overture-b4bef85a-a1e
 Hybrid,bbq near Olympic Stadium,1,overture-2e21de36-f57
 Hybrid,bbq near Olympic Stadium,2,fp-e50z
 Hybrid,bbq near Olympic Stadium,3,overture-74bd6eac-04c
@@ -4907,7 +4907,7 @@ TF-IDF + Cosine,coffee near Aeon Mall 2,1,fp-cia8
 TF-IDF + Cosine,coffee near Aeon Mall 2,2,overture-06d49085-8a2
 TF-IDF + Cosine,coffee near Aeon Mall 2,3,fp-p4pw
 TF-IDF + Cosine,coffee near Aeon Mall 2,4,fp-vqi6
-TF-IDF + Cosine,coffee near Aeon Mall 2,5,overture-8ad503f5-393
+TF-IDF + Cosine,coffee near Aeon Mall 2,5,overture-c265ff7b-cea
 BM25 + fuzzy,coffee near Aeon Mall 2,1,overture-06d49085-8a2
 BM25 + fuzzy,coffee near Aeon Mall 2,2,fp-la8g
 BM25 + fuzzy,coffee near Aeon Mall 2,3,fp-ghq8
@@ -4952,7 +4952,7 @@ Embeddings,burger near Sorya Mall,1,osm-w445946414
 Embeddings,burger near Sorya Mall,2,overture-7db2eefa-600
 Embeddings,burger near Sorya Mall,3,osm-n4456280291
 Embeddings,burger near Sorya Mall,4,overture-2840a62a-a22
-Embeddings,burger near Sorya Mall,5,osm-n9756103717
+Embeddings,burger near Sorya Mall,5,osm-n6274404485
 Hybrid (no filters),burger near Sorya Mall,1,overture-7db2eefa-600
 Hybrid (no filters),burger near Sorya Mall,2,fp-zjx7
 Hybrid (no filters),burger near Sorya Mall,3,osm-n9756103717
@@ -4987,15 +4987,15 @@ Embeddings,kfc,1,osm-n10086923117
 Embeddings,kfc,2,osm-n5676879680
 Embeddings,kfc,3,osm-n6335609492
 Embeddings,kfc,4,overture-b571d749-cee
-Embeddings,kfc,5,osm-n5271783722
-Hybrid (no filters),kfc,1,overture-81b0407e-050
-Hybrid (no filters),kfc,2,overture-595cc85c-7ab
-Hybrid (no filters),kfc,3,overture-12d2c2d1-b86
+Embeddings,kfc,5,osm-n4109054492
+Hybrid (no filters),kfc,1,overture-595cc85c-7ab
+Hybrid (no filters),kfc,2,overture-12d2c2d1-b86
+Hybrid (no filters),kfc,3,overture-81b0407e-050
 Hybrid (no filters),kfc,4,overture-6d659bd0-3ce
 Hybrid (no filters),kfc,5,overture-ae3abb03-9a3
-Hybrid,kfc,1,overture-81b0407e-050
-Hybrid,kfc,2,overture-595cc85c-7ab
-Hybrid,kfc,3,overture-12d2c2d1-b86
+Hybrid,kfc,1,overture-595cc85c-7ab
+Hybrid,kfc,2,overture-12d2c2d1-b86
+Hybrid,kfc,3,overture-81b0407e-050
 Hybrid,kfc,4,overture-6d659bd0-3ce
 Hybrid,kfc,5,overture-ae3abb03-9a3
 Hybrid + reranker,kfc,1,overture-12d2c2d1-b86
@@ -5053,21 +5053,21 @@ BM25 + fuzzy,mixue,2,overture-c2b023c0-b24
 BM25 + fuzzy,mixue,3,fp-wq2e
 BM25 + fuzzy,mixue,4,fp-vc23
 BM25 + fuzzy,mixue,5,fp-teul
-Embeddings,mixue,1,overture-996fd6de-1a2
-Embeddings,mixue,2,fp-he7b
-Embeddings,mixue,3,fp-wq2e
-Embeddings,mixue,4,overture-c2b023c0-b24
-Embeddings,mixue,5,fp-nx36
-Hybrid (no filters),mixue,1,overture-996fd6de-1a2
+Embeddings,mixue,1,fp-he7b
+Embeddings,mixue,2,fp-wq2e
+Embeddings,mixue,3,fp-nx36
+Embeddings,mixue,4,fp-vc23
+Embeddings,mixue,5,overture-72dc2742-fa4
+Hybrid (no filters),mixue,1,fp-he7b
 Hybrid (no filters),mixue,2,fp-nx36
-Hybrid (no filters),mixue,3,fp-he7b
-Hybrid (no filters),mixue,4,fp-wq2e
-Hybrid (no filters),mixue,5,overture-c2b023c0-b24
-Hybrid,mixue,1,overture-996fd6de-1a2
+Hybrid (no filters),mixue,3,fp-wq2e
+Hybrid (no filters),mixue,4,fp-teul
+Hybrid (no filters),mixue,5,fp-vc23
+Hybrid,mixue,1,fp-he7b
 Hybrid,mixue,2,fp-nx36
-Hybrid,mixue,3,fp-he7b
-Hybrid,mixue,4,fp-wq2e
-Hybrid,mixue,5,overture-c2b023c0-b24
+Hybrid,mixue,3,fp-wq2e
+Hybrid,mixue,4,fp-teul
+Hybrid,mixue,5,fp-vc23
 Hybrid + reranker,mixue,1,overture-996fd6de-1a2
 Hybrid + reranker,mixue,2,overture-c2b023c0-b24
 Hybrid + reranker,mixue,3,fp-teul
@@ -5125,8 +5125,8 @@ BM25 + fuzzy,burger king,4,overture-cbf607eb-cbf
 BM25 + fuzzy,burger king,5,overture-df10d507-b2d
 Embeddings,burger king,1,overture-cbf607eb-cbf
 Embeddings,burger king,2,fp-ftsz
-Embeddings,burger king,3,fp-h3ey
-Embeddings,burger king,4,fp-ed95
+Embeddings,burger king,3,fp-ed95
+Embeddings,burger king,4,fp-h3ey
 Embeddings,burger king,5,fp-lrwd
 Hybrid (no filters),burger king,1,overture-cbf607eb-cbf
 Hybrid (no filters),burger king,2,overture-9a05f836-373
@@ -5153,21 +5153,21 @@ TF-IDF + Cosine,texas chicken,5,fp-pv26
 BM25 + fuzzy,texas chicken,1,fp-s7vh
 BM25 + fuzzy,texas chicken,2,fp-si2v
 BM25 + fuzzy,texas chicken,3,fp-mhon
-BM25 + fuzzy,texas chicken,4,fp-svya
-BM25 + fuzzy,texas chicken,5,fp-um42
-Embeddings,texas chicken,1,fp-pv26
-Embeddings,texas chicken,2,fp-jtj0
-Embeddings,texas chicken,3,fp-um42
+BM25 + fuzzy,texas chicken,4,fp-um42
+BM25 + fuzzy,texas chicken,5,fp-svya
+Embeddings,texas chicken,1,fp-um42
+Embeddings,texas chicken,2,fp-pv26
+Embeddings,texas chicken,3,fp-jtj0
 Embeddings,texas chicken,4,fp-svya
 Embeddings,texas chicken,5,fp-s7vh
-Hybrid (no filters),texas chicken,1,fp-jtj0
-Hybrid (no filters),texas chicken,2,fp-pv26
-Hybrid (no filters),texas chicken,3,fp-um42
+Hybrid (no filters),texas chicken,1,fp-um42
+Hybrid (no filters),texas chicken,2,fp-jtj0
+Hybrid (no filters),texas chicken,3,fp-pv26
 Hybrid (no filters),texas chicken,4,fp-s7vh
 Hybrid (no filters),texas chicken,5,fp-svya
-Hybrid,texas chicken,1,fp-jtj0
-Hybrid,texas chicken,2,fp-pv26
-Hybrid,texas chicken,3,fp-um42
+Hybrid,texas chicken,1,fp-um42
+Hybrid,texas chicken,2,fp-jtj0
+Hybrid,texas chicken,3,fp-pv26
 Hybrid,texas chicken,4,fp-s7vh
 Hybrid,texas chicken,5,fp-svya
 Hybrid + reranker,texas chicken,1,fp-um42
@@ -5199,12 +5199,12 @@ Hybrid (no filters),dairy queen,1,overture-10d2a109-96f
 Hybrid (no filters),dairy queen,2,overture-2d3c8059-696
 Hybrid (no filters),dairy queen,3,overture-34ecd9c8-272
 Hybrid (no filters),dairy queen,4,overture-df7310d5-f7f
-Hybrid (no filters),dairy queen,5,overture-fd2da2e3-e31
+Hybrid (no filters),dairy queen,5,overture-07e46efc-41d
 Hybrid,dairy queen,1,overture-10d2a109-96f
 Hybrid,dairy queen,2,overture-2d3c8059-696
 Hybrid,dairy queen,3,overture-34ecd9c8-272
 Hybrid,dairy queen,4,overture-df7310d5-f7f
-Hybrid,dairy queen,5,overture-fd2da2e3-e31
+Hybrid,dairy queen,5,overture-07e46efc-41d
 Hybrid + reranker,dairy queen,1,overture-07e46efc-41d
 Hybrid + reranker,dairy queen,2,canby-0040
 Hybrid + reranker,dairy queen,3,overture-44a397ec-472
@@ -5258,8 +5258,8 @@ TF-IDF + Cosine,koi the,5,overture-6c838c1b-9ca
 BM25 + fuzzy,koi the,1,fp-z1gd
 BM25 + fuzzy,koi the,2,fp-lqne
 BM25 + fuzzy,koi the,3,overture-fc5f88d3-9a4
-BM25 + fuzzy,koi the,4,fp-r3ju
-BM25 + fuzzy,koi the,5,fp-uhwx
+BM25 + fuzzy,koi the,4,fp-uhwx
+BM25 + fuzzy,koi the,5,fp-r3ju
 Embeddings,koi the,1,overture-efd5efa9-1ea
 Embeddings,koi the,2,overture-aca40da9-5c3
 Embeddings,koi the,3,osm-n6065690785
@@ -5291,15 +5291,15 @@ TF-IDF + Cosine,carls jr,3,overture-2840a62a-a22
 TF-IDF + Cosine,carls jr,4,fp-tz73
 TF-IDF + Cosine,carls jr,5,fp-h3ey
 BM25 + fuzzy,carls jr,1,fp-tz73
-BM25 + fuzzy,carls jr,2,fp-ed95
-BM25 + fuzzy,carls jr,3,fp-h3ey
+BM25 + fuzzy,carls jr,2,fp-h3ey
+BM25 + fuzzy,carls jr,3,fp-ed95
 BM25 + fuzzy,carls jr,4,fp-lrwd
 BM25 + fuzzy,carls jr,5,fp-ftsz
 Embeddings,carls jr,1,fp-tz73
 Embeddings,carls jr,2,fp-ed95
 Embeddings,carls jr,3,fp-ftsz
-Embeddings,carls jr,4,fp-lrwd
-Embeddings,carls jr,5,fp-h3ey
+Embeddings,carls jr,4,fp-h3ey
+Embeddings,carls jr,5,fp-lrwd
 Hybrid (no filters),carls jr,1,fp-ed95
 Hybrid (no filters),carls jr,2,fp-tz73
 Hybrid (no filters),carls jr,3,fp-ftsz
@@ -5328,8 +5328,8 @@ TF-IDF + Cosine,bonchon,5,overture-b581083d-161
 BM25 + fuzzy,bonchon,1,osm-n5149068021
 BM25 + fuzzy,bonchon,2,overture-efbab6f5-078
 BM25 + fuzzy,bonchon,3,overture-445c7735-a71
-BM25 + fuzzy,bonchon,4,overture-a2f66726-728
-BM25 + fuzzy,bonchon,5,overture-b581083d-161
+BM25 + fuzzy,bonchon,4,canby-0109
+BM25 + fuzzy,bonchon,5,overture-a2f66726-728
 Embeddings,bonchon,1,canby-0043
 Embeddings,bonchon,2,osm-n4881053081
 Embeddings,bonchon,3,osm-n7477608430
@@ -5359,7 +5359,7 @@ TF-IDF + Cosine,dominos pizza,1,osm-n4108937189
 TF-IDF + Cosine,dominos pizza,2,fp-jvs1
 TF-IDF + Cosine,dominos pizza,3,fp-u472
 TF-IDF + Cosine,dominos pizza,4,fp-dk07
-TF-IDF + Cosine,dominos pizza,5,fp-fxab
+TF-IDF + Cosine,dominos pizza,5,fp-z1ov
 BM25 + fuzzy,dominos pizza,1,osm-n4108937189
 BM25 + fuzzy,dominos pizza,2,fp-oy3z
 BM25 + fuzzy,dominos pizza,3,fp-st5y

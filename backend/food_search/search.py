@@ -112,7 +112,7 @@ TEXT_COLS = ["name", "dish_en", "dish_kh", "description", "tags", "area",
 
 # 14 Phnom Penh khans, Khmer names, and popular aliases / communes
 KHAN_DETAILS = {
-    "Boeng Keng Kang": {"kh": "បឹងកេងកង", "aliases": ["bkk", "bkk1", "bkk2", "bkk3", "បកក", "បឹងកេងកង១", "បឹងកេងកង២", "បឹងកេងកង៣", "boeung keng kang", "boeng keng kang"]},
+    "Boeng Keng Kang": {"kh": "បឹងកេងកង", "aliases": ["bkk", "bkk2", "bkk3", "បកក", "បឹងកេងកង២", "បឹងកេងកង៣", "boeung keng kang", "boeng keng kang"]},
     "Chamkar Mon": {"kh": "ចំការមន", "aliases": ["chamkarmon", "chamkar morn", "ttp", "ttp1", "ttp2", "ទួលទំពូង", "toul tom poung", "tuol tom poung", "russian market", "ផ្សារទួលទំពូង", "បឹងត្របែក", "boeung trabek", "phsar doeum thkov", "ផ្សារដើមថ្កូវ"]},
     "Toul Kork": {"kh": "ទួលគោក", "aliases": ["tk", "tuol kouk", "toul kouk", "toul kork", "ទឹកល្អក់", "teuk laak", "បឹងកក់", "boeng kak"]},
     "Daun Penh": {"kh": "ដូនពេញ", "aliases": ["dp", "doun penh", "daun penh", "ផ្សារថ្មី", "phsar thmey", "central market", "riverside", "មាត់ទន្លេ", "វត្តភ្នំ", "wat phnom", "old market", "ផ្សារចាស់", "kandal market", "phsar kandal", "ផ្សារកណ្ដាល"]},
@@ -176,22 +176,74 @@ for city, info in PROVINCE_DETAILS.items():
     CITY_KH[city] = info["kh"]
     for a in info["aliases"]:
         CITY_MAP[a.lower()] = city
-PLACE_NAMES_KH = {**KHAN_KH, **CITY_KH}      # area or city -> Khmer name, for replies in Khmer
+BKK1 = "Boeng Keng Kang 1"
+BKK1_KH = "បឹងកេងកងទី១"
+BKK1_BOUNDARY = DATA_DIR / "boundaries" / "bkk1.geojson"
+BKK1_ALIASES = ("bkk1", "bkk 1", "bkk i", "bkki", BKK1_KH, "បឹងកេងកងទី ១", "បឹងកេងកង១", "បឹងកេងកង ១",
+                "បឹងកេងកងទី1", "បឹងកេងកងទី 1", "បឹងកេងកង1", "បឹងកេងកង 1") + tuple(
+    f"{name} {suffix}" for name in ("boeng keng kang", "boeung keng kang") for suffix in ("1", "i", "ti muoy"))
+PLACE_NAMES_KH = {**KHAN_KH, **CITY_KH, BKK1: BKK1_KH}
 
 # every place name the parser knows, longest first, so "Banteay Meanchey" wins over the khan "Mean Chey"
-PLACE_ALIASES = sorted([(a, "area", v) for a, v in AREA_MAP.items()] + [(a, "city", v) for a, v in CITY_MAP.items()],
-                       key=lambda x: len(x[0]), reverse=True)
+PLACE_ALIASES = ([(alias, "area", BKK1) for alias in sorted(BKK1_ALIASES, key=len, reverse=True)]
+                 + sorted([(a, "area", v) for a, v in AREA_MAP.items()] + [(a, "city", v) for a, v in CITY_MAP.items()],
+                          key=lambda x: len(x[0]), reverse=True))
+
+
+def place_alias_pattern(alias):
+    escaped = re.escape(alias)
+    if not KHMER_RE.search(alias):
+        return rf"(?<![a-z0-9]){escaped}(?![a-z0-9])"
+    return escaped + (r"(?![0-9០-៩])" if alias[-1].isdecimal() else "")
+
+
+BKK1_ADDRESS = re.compile("|".join(map(place_alias_pattern, BKK1_ALIASES)))
 
 
 def canonical_place(value) -> tuple:
     """A place written in the data -> (area, city): 'Boeung Keng Kang' -> ('Boeng Keng Kang', 'Phnom Penh'),
     'Sihanoukville' -> ('Preah Sihanouk', 'Preah Sihanouk'). Unknown names are kept as written, with no city."""
     key = normalize_text(value)
+    if key in BKK1_ALIASES:
+        return "Boeng Keng Kang", HOME_CITY
     if key in AREA_MAP:
         return AREA_MAP[key], HOME_CITY
     if key in CITY_MAP:
         return CITY_MAP[key], CITY_MAP[key]
     return str(value or ""), ""
+
+
+@lru_cache(maxsize=1)
+def bkk1_ring():
+    with BKK1_BOUNDARY.open(encoding="utf-8") as source:
+        return json.load(source)["geometry"]["coordinates"][0]
+
+
+def in_bkk1(d, addresses):
+    """Locate branches using their coordinates or an explicit address if coordinates are missing."""
+    ring = bkk1_ring()
+    lons, lats = zip(*ring)
+    known = d["lng"].between(-180, 180) & d["lat"].between(-90, 90) & d["lng"].ne(0) & d["lat"].ne(0)
+    candidates = d["lng"].between(min(lons), max(lons)) & d["lat"].between(min(lats), max(lats))
+    matched = ~known & addresses.map(normalize_text).str.contains(BKK1_ADDRESS, regex=True)
+    # Ray casting with an explicit check for points on the boundary.
+    x, y = d.loc[candidates, "lng"].to_numpy(), d.loc[candidates, "lat"].to_numpy()
+    inside = np.zeros(len(x), dtype=bool)
+    on_edge = np.zeros(len(x), dtype=bool)
+    for (x1, y1), (x2, y2) in zip(ring, ring[1:]):
+        cross = (x - x1) * (y2 - y1) - (y - y1) * (x2 - x1)
+        on_edge |= ((np.abs(cross) < 1e-12) & (min(x1, x2) <= x) & (x <= max(x1, x2))
+                    & (min(y1, y2) <= y) & (y <= max(y1, y2)))
+        if y1 != y2:
+            inside ^= ((y1 > y) != (y2 > y)) & (x < x1 + (y - y1) * (x2 - x1) / (y2 - y1))
+    matched.loc[candidates] = inside | on_edge
+    return matched
+
+
+def area_matches(d, area):
+    if area == BKK1:
+        return d["in_bkk1"]
+    return d["area_key"].eq(normalize_text(area))
 
 # Bilingual dish categories and synonyms (Khmer <-> English)
 FOOD_CONCEPTS = [
@@ -388,6 +440,8 @@ def clean_df(raw: pd.DataFrame) -> pd.DataFrame:
     d["price_usd"] = d["price_usd"].map(parse_price)
     for c in ["lat", "lng", "rating", "open_hour", "close_hour"]:
         d[c] = pd.to_numeric(d[c], errors="coerce")
+    addresses = raw["address"].reindex(d.index) if "address" in raw.columns else pd.Series("", index=d.index)
+    d["in_bkk1"] = in_bkk1(d, addresses)
 
     # Bilingual enrichment: auto-fill missing dish categories and enrich doc_text with area and food concepts
     doc_texts = []
@@ -1169,32 +1223,26 @@ def parse_query_filters(query):
             f.setdefault(key, value)
             q = re.sub(pattern, " ", q)
 
-    # 4. Place detection: a Phnom Penh khan ("BKK1", "ទួលគោក") and/or a city or province ("Siem Reap", "សៀមរាប")
+    # 4. Place detection: a Phnom Penh area and/or a city or province.
     found = {}
     for alias, kind, value in PLACE_ALIASES:
         if kind in found:
             continue
-        if KHMER_RE.search(alias):
-            pattern = r"(?:" + SPATIAL_PREFIXES + r")?" + re.escape(alias)
-        else:
-            pattern = r"(?:" + SPATIAL_PREFIXES + r")?(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])"
+        pattern = r"(?:" + SPATIAL_PREFIXES + r")?" + place_alias_pattern(alias)
         match = re.search(pattern, q)
         if match:
             found[kind] = value
             q = q[:match.start()] + " " + q[match.end():]
     found_area = found.get("area")
     if found_area:
-        f["area"] = found_area               # every khan is in Phnom Penh, so the khan is enough
+        f["area"] = found_area               # every recognized area is in Phnom Penh
     elif found.get("city"):
         f["city"] = found["city"]
 
-    # Strip remaining aliases of the same place if present (e.g. BKK1 when Boeung Keng Kang was already matched)
+    # Strip repeated aliases and a parent district named alongside BKK1.
     for alias, kind, value in PLACE_ALIASES:
-        if found.get(kind) == value:
-            if KHMER_RE.search(alias):
-                q = re.sub(re.escape(alias), " ", q)
-            else:
-                q = re.sub(r"(?<![a-z0-9])" + re.escape(alias) + r"(?![a-z0-9])", " ", q)
+        if found.get(kind) == value or (found_area == BKK1 and value == "Boeng Keng Kang"):
+            q = re.sub(place_alias_pattern(alias), " ", q)
 
     # 5. Near landmark (e.g. "near CADT", "ជិត CADT", "នៅម្តុំ CADT")
     if "near" not in f and not found_area:
@@ -1241,7 +1289,7 @@ def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=
     relevant = np.ones(len(d), dtype=bool) if relevant is None else relevant
     unverified = [] if unverified is None else unverified
     if f.get("area"):
-        mask &= d["area_key"].eq(normalize_text(f["area"])).to_numpy()
+        mask &= area_matches(d, f["area"]).to_numpy()
     if f.get("city"):
         mask &= d["city_key"].eq(normalize_text(f["city"])).to_numpy()
     relevant = relevant & mask                    # only places in the named khan or city can tell whether a condition is checkable

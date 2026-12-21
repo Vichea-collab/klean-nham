@@ -1,5 +1,5 @@
 id,query,lang,dish,area,max_price,open_now,expect_empty
-01,kuy teav in BKK1,en,kuy teav,Boeng Keng Kang,,,0
+01,kuy teav in BKK1,en,kuy teav,Boeng Keng Kang 1,,,0
 02,រកគុយទាវនៅដូនពេញ,kh,kuy teav,Daun Penh,,,0
 03,គុយទាវ in Sen Sok,mixed,kuy teav,Sen Sok,,,0
 04,រកបាយសាច់ជ្រូកនៅបឹងកេងកង,kh,bai sach chrouk,Boeng Keng Kang,,,0
@@ -8,36 +8,36 @@ id,query,lang,dish,area,max_price,open_now,expect_empty
 07,fish amok in Boeng Keng Kang,en,amok,Boeng Keng Kang,,,0
 08,អាម៉ុក in Daun Penh,mixed,amok,Daun Penh,,,0
 09,រកអាម៉ុកនៅសែនសុខ,kh,amok,Sen Sok,,,0
-10,ឡុកឡាក់ in BKK1,mixed,lok lak,Boeng Keng Kang,,,0
+10,ឡុកឡាក់ in BKK1,mixed,lok lak,Boeng Keng Kang 1,,,0
 11,រកឡុកឡាក់នៅដូនពេញ,kh,lok lak,Daun Penh,,,0
 12,beef lok lak in Sen Sok,en,lok lak,Sen Sok,,,0
-13,num banh chok in BKK1,en,num banh chok,Boeng Keng Kang,,,0
+13,num banh chok in BKK1,en,num banh chok,Boeng Keng Kang 1,,,0
 14,នំបញ្ចុក in Daun Penh,mixed,num banh chok,Daun Penh,,,0
 15,រកនំបញ្ចុកនៅសែនសុខ,kh,num banh chok,Sen Sok,,,0
 16,រកបាយឆានៅបឹងកេងកង,kh,fried rice,Boeng Keng Kang,,,0
 17,fried rice in Daun Penh,en,fried rice,Daun Penh,,,0
 18,បាយឆា in Sen Sok,mixed,fried rice,Sen Sok,,,0
-19,chicken rice in BKK1,en,chicken rice,Boeng Keng Kang,,,0
+19,chicken rice in BKK1,en,chicken rice,Boeng Keng Kang 1,,,0
 20,រកបាយមាន់នៅដូនពេញ,kh,chicken rice,Daun Penh,,,0
 21,បាយមាន់ in Sen Sok,mixed,chicken rice,Sen Sok,,,0
-22,bok lhong in BKK1,en,bok lhong,Boeng Keng Kang,,,0
+22,bok lhong in BKK1,en,bok lhong,Boeng Keng Kang 1,,,0
 23,បុកល្ហុង in Daun Penh,mixed,bok lhong,Daun Penh,,,0
 24,រកបុកល្ហុងនៅសែនសុខ,kh,bok lhong,Sen Sok,,,0
-25,បបរ in BKK1,mixed,borbor,Boeng Keng Kang,,,0
+25,បបរ in BKK1,mixed,borbor,Boeng Keng Kang 1,,,0
 26,រកបបរនៅដូនពេញ,kh,borbor,Daun Penh,,,0
 27,borbor in Sen Sok,en,borbor,Sen Sok,,,0
 28,រកសាច់គោអាំងនៅបឹងកេងកង,kh,beef skewers,Boeng Keng Kang,,,0
 29,beef skewers in Daun Penh,en,beef skewers,Daun Penh,,,0
 30,សាច់គោអាំង in Sen Sok,mixed,beef skewers,Sen Sok,,,0
-31,kuy teav under $4 in BKK1,en,kuy teav,Boeng Keng Kang,4,,0
+31,kuy teav under $4 in BKK1,en,kuy teav,Boeng Keng Kang 1,4,,0
 32,បាយសាច់ជ្រូក under $4 in Sen Sok,mixed,bai sach chrouk,Sen Sok,4,,0
 33,fish amok under $8 in Daun Penh,en,amok,Daun Penh,8,,0
 34,beef lok lak under $5 in Sen Sok,en,lok lak,Sen Sok,5,,0
 35,រកគុយទាវបើកឥឡូវនេះនៅបឹងកេងកង,kh,kuy teav,Boeng Keng Kang,,1,0
 36,អាម៉ុក open now in Daun Penh,mixed,amok,Daun Penh,,1,0
 37,fried rice under $4 open now in Sen Sok,en,fried rice,Sen Sok,4,1,0
-38,បបរ open now in BKK1,mixed,borbor,Boeng Keng Kang,,1,0
+38,បបរ open now in BKK1,mixed,borbor,Boeng Keng Kang 1,,1,0
 39,amok under $0.05 in Daun Penh,en,amok,Daun Penh,0.05,,1
-40,kuy teav under $0.05 in BKK1,en,kuy teav,Boeng Keng Kang,0.05,,1
+40,kuy teav under $0.05 in BKK1,en,kuy teav,Boeng Keng Kang 1,0.05,,1
 41,ស៊ុបភពអង្គារ in Sen Sok,mixed,fictional soup,Sen Sok,,,1
 42,martian moonstone stew in Daun Penh,en,fictional stew,Daun Penh,,,1

@@ -260,7 +260,10 @@ class TestFilters:
     @pytest.mark.parametrize("q,expect", [
         ("kuy teav open now", {"open_now": True}), ("coffee open late", {"open_late": True}),
         ("cheap food under $3", {"max_price": 3.0}), ("food under $5 in Toul Kork", {"max_price": 5.0, "area": "Toul Kork"}),
-        ("rated 4+ restaurant in BKK1", {"min_rating": 4.0, "area": "Boeng Keng Kang"}),
+        ("rated 4+ restaurant in BKK1", {"min_rating": 4.0, "area": "Boeng Keng Kang 1"}),
+        ("coffee in Boeung Keng Kang I", {"area": "Boeng Keng Kang 1"}),
+        ("កាហ្វេនៅបឹងកេងកងទី១", {"area": "Boeng Keng Kang 1"}),
+        ("coffee in Boeng Keng Kang", {"area": "Boeng Keng Kang"}),
         ("coffee in Siem Reap", {"city": "Siem Reap"}), ("pizza near CADT", {"near": "cadt"}),
         ("cafe near. me", {"near": "me"}), ("គុយទាវ ជិតខ្ញុំ", {"near": "me"}), ("កាហ្វេ នៅទួលគោក", {"area": "Toul Kork"}),
         ("ខ្ញុំចង់ញ៉ាំបាយសាច់ជ្រូក", {}),
@@ -270,6 +273,31 @@ class TestFilters:
         text, flt = parse_query_filters(q)
         assert {k: flt.get(k) for k in expect} == expect, flt
         assert "ខ្ញុំ" not in text
+
+    def test_bkk1_uses_boundary_and_explicit_addresses(self):
+        import pandas as pd
+        from food_search import search
+
+        locations = pd.DataFrame({
+            "lat": [11.550, 11.550, None, None, None],
+            "lng": [104.925, 104.918, None, None, None],
+            "area_key": ["boeng keng kang"] * 5,
+        })
+        addresses = pd.Series(["", "BKK1", "Sangkat Boeung Keng Kang I", "Boeung Keng Kang", "BKK10"])
+        locations["in_bkk1"] = search.in_bkk1(locations, addresses)
+        assert search.apply_filters(locations, {"area": search.BKK1}).tolist() == [True, False, True, False, False]
+        assert search.apply_filters(locations, {"area": "Boeng Keng Kang"}).all()
+
+    def test_bkk1_chat_uses_the_sangkat_filter(self, chat, monkeypatch):
+        from food_search import llm, search
+
+        monkeypatch.setattr(llm, "_plan", lambda *args: {
+            "action": "search", "query": "coffee in Boeng Keng Kang", "places": [],
+        })
+        result = chat("find coffee in BKK1", **NO_AI)
+        places = search.get_rows([place["id"] for place in result["results"]])
+        assert result["filters"]["area"] == search.BKK1
+        assert not places.empty and places["in_bkk1"].all()
 
     def test_cheap_keeps_the_dish(self, chat):
         """'cheap kuy teav' used to return ice cream and KFC (the only places with prices)."""
@@ -299,9 +327,17 @@ class TestLocation:
         assert chat("coffee near me")["need_location"] is True
 
     def test_near_me_with_location_sorts_by_distance(self, chat):
+        from urllib.parse import parse_qs, urlsplit
+
         d = chat("coffee near me", location={"lat": 11.5564, "lng": 104.9282}, **NO_AI)
         km = [p["distance_km"] for p in d["results"]]
         assert d["origin"]["kind"] == "me" and km == sorted(km)
+        for place in d["results"]:
+            link = urlsplit(place["directions_url"])
+            params = parse_qs(link.query)
+            assert link.netloc == "www.google.com" and link.path == "/maps/dir/"
+            assert params["api"] == ["1"] and "origin" not in params
+            assert re.fullmatch(r"-?\d+\.\d+,-?\d+\.\d+", params["destination"][0])
 
     def test_near_me_declined(self, chat):
         d = chat("coffee near me", no_location=True, direct=True, **NO_AI)
@@ -717,9 +753,10 @@ class TestAskNext:
         assert a["answer"] is None or a["answer"].startswith("Here's what I found")
         b = chat("coffee near me", location={"lat": 11.5564, "lng": 104.9282}, model="none")
         text = b["answer"] or ""
-        assert re.search(r"\d+ places", text) and "The closest is" in text and " away." in text, text
+        assert re.search(r"\d+ places", text) and "The closest is" in text and "in a straight line." in text, text
         k = chat("កាហ្វេ ជិតខ្ញុំ", location={"lat": 11.5564, "lng": 104.9282}, model="none")
         assert re.search(r"\d+ កន្លែង", k["answer"] or "") and "ជិតបំផុតគឺ" in k["answer"], k["answer"]
+        assert "តាមបន្ទាត់ត្រង់" in k["answer"]
 
 
 class TestQAFixes:

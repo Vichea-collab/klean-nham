@@ -18,7 +18,7 @@ export function RowsTable({ rows, weight, reranked = false, asked }: {
       <div className="demo-table-wrap">
         <table className="demo-rows">
           <thead>
-            <tr><th>#</th><th>Place</th><th>BM25</th><th>Embedding</th><th>Final</th><th>Distance</th></tr>
+            <tr><th>#</th><th>Place</th><th>BM25</th><th>Embedding</th><th>Final</th><th>Straight-line distance</th></tr>
           </thead>
           <tbody>
             {rows.length === 0 ? (

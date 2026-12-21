@@ -1,0 +1,260 @@
+query,title,in_root_set,authority,hub
+Cambodian cooking and cuisine,Bay sach chruk,False,0.0,0.18771756507437343
+Cambodian cooking and cuisine,Cambodian cuisine,True,0.4244442360996739,0.3661746657193296
+Cambodian cooking and cuisine,Coconut milk,True,0.2830734439582549,0.010372474857537653
+Cambodian cooking and cuisine,Fish amok,False,0.13475706741646315,0.061420093134063665
+Cambodian cooking and cuisine,Fish sauce,True,0.5139078058181739,0.232561999356095
+Cambodian cooking and cuisine,Glutinous rice,False,0.1517345700902231,0.10873647036460818
+Cambodian cooking and cuisine,Green papaya salad,False,0.05085397866254843,0.22340255343554105
+Cambodian cooking and cuisine,Kampot pepper,False,0.08724327796098763,0.07898109470976526
+Cambodian cooking and cuisine,Kroeung,False,0.12703636275206764,0.1364532992354015
+Cambodian cooking and cuisine,Kuyteav,False,0.013448567731280486,0.20149284656026167
+Cambodian cooking and cuisine,Laksa,False,0.015042685216335684,0.21283232135152177
+Cambodian cooking and cuisine,Lort cha,False,0.013448567731280486,0.07898109470976526
+Cambodian cooking and cuisine,Num banhchok,False,0.06972495743423986,0.32857517294644595
+Cambodian cooking and cuisine,Num kom,False,0.0,0.06523168169635302
+Cambodian cooking and cuisine,Num pang,False,0.0,0.06523168169635302
+Cambodian cooking and cuisine,Pho,False,0.08009366383557427,0.13782347789300453
+Cambodian cooking and cuisine,Prahok,True,0.3286619992704939,0.23797708400893683
+Cambodian cooking and cuisine,Prahok ktis,False,0.09285044130932434,0.06523168169635302
+Cambodian cooking and cuisine,Rice noodles,False,0.205368390766869,0.08750605396223876
+Cambodian cooking and cuisine,Samlar kako,False,0.0,0.11574285159492416
+Cambodian cooking and cuisine,Samlor machu,False,0.04982448384363118,0.17718205463045675
+Cambodian cooking and cuisine,Samlor machu ktis,False,0.02723062868417091,0.3241939259199654
+Cambodian cooking and cuisine,Saraman curry,False,0.0,0.043504788668255155
+Cambodian cooking and cuisine,Shrimp paste,False,0.3824905123423737,0.2254792931478239
+Cambodian cooking and cuisine,Steamed curry,False,0.11656985563976799,0.13622134969290214
+Cambodian cooking and cuisine,Sticky rice in bamboo,False,0.0,0.0668244625773951
+Cambodian cooking and cuisine,Thai cuisine,False,0.2001164059755423,0.33089255963773423
+Cambodian cooking and cuisine,Tom yum,False,0.05244809614760362,0.030755346843134482
+Cambodian cooking and cuisine,Vietnamese cuisine,True,0.17750247398795796,0.23214808021228328
+Khmer steamed fish curry,Cambodian cuisine,False,0.4736793055176905,0.4352757675856009
+Khmer steamed fish curry,Coconut milk,False,0.23669731066709962,0.0
+Khmer steamed fish curry,Fish amok,True,0.24979404671983818,0.08410421874594269
+Khmer steamed fish curry,Fish sauce,False,0.4271980716095182,0.31055138298768703
+Khmer steamed fish curry,Kroeung,False,0.23274953634864026,0.229616091695075
+Khmer steamed fish curry,Num ansom,False,0.020515571609917165,1.0353552568799375e-24
+Khmer steamed fish curry,Num kom,True,5.0815558310182514e-24,0.10069106410952776
+Khmer steamed fish curry,Prahok,False,0.4034895736715208,0.31166013077735
+Khmer steamed fish curry,Samlor machu,False,0.09323926904199133,0.22689639546756277
+Khmer steamed fish curry,Samlor machu ktis,True,0.04622961621307676,0.4576212349523006
+Khmer steamed fish curry,Saraman curry,True,0.0,0.04822653003094498
+Khmer steamed fish curry,Shrimp paste,False,0.37896619988040553,0.3203785153866022
+Khmer steamed fish curry,Steamed curry,True,0.17608881307326574,0.24944496728641685
+Khmer steamed fish curry,Thai cuisine,False,0.2680607759912343,0.34486938978871207
+kuy teav Cambodian noodle soup,Cambodian cuisine,False,0.35855124018446877,0.3428305648674015
+kuy teav Cambodian noodle soup,Coconut milk,False,0.24185932456656825,0.002376896239332217
+kuy teav Cambodian noodle soup,Fish sauce,False,0.5520465971118116,0.24836791703054004
+kuy teav Cambodian noodle soup,Kampot pepper,False,0.10993915366661192,0.1011296009478669
+kuy teav Cambodian noodle soup,Kroeung,False,0.13687567050024121,0.14484882997160464
+kuy teav Cambodian noodle soup,Kuyteav,True,0.012539584562230822,0.2573056474577002
+kuy teav Cambodian noodle soup,Laksa,True,0.012975008981669374,0.2693330930859406
+kuy teav Cambodian noodle soup,Num banhchok,True,0.07534283052396906,0.4141819230575452
+kuy teav Cambodian noodle soup,Pho,True,0.11940779020500843,0.17770904920295338
+kuy teav Cambodian noodle soup,Prahok,False,0.4321500276141992,0.24223114282928349
+kuy teav Cambodian noodle soup,Rice noodles,False,0.26463613050701046,0.06845112525495355
+kuy teav Cambodian noodle soup,Samlor machu,False,0.07407242453850298,0.23240066369417384
+kuy teav Cambodian noodle soup,Samlor machu ktis,True,0.04257355538659794,0.4043467938655778
+kuy teav Cambodian noodle soup,Shrimp paste,False,0.4116943191055465,0.24597843091947155
+kuy teav Cambodian noodle soup,Vietnamese cuisine,False,0.15339601262103256,0.32606686375068683
+Khmer fermented fish paste prahok,Cambodian cuisine,False,0.37547494785484536,0.3733625144861958
+Khmer fermented fish paste prahok,Coconut milk,False,0.26237779012595436,0.002414326798225928
+Khmer fermented fish paste prahok,Fish amok,False,0.13577380763267038,0.044665438747143904
+Khmer fermented fish paste prahok,Fish sauce,False,0.49066174295798565,0.2772885958725055
+Khmer fermented fish paste prahok,Green papaya salad,False,0.05270416610200089,0.22898852613924328
+Khmer fermented fish paste prahok,Kroeung,False,0.12698354351661156,0.1567377301792299
+Khmer fermented fish paste prahok,Laksa,False,0.01418245846741842,0.23850673392544647
+Khmer fermented fish paste prahok,Num banhchok,True,0.07733019497691987,0.37213123990466945
+Khmer fermented fish paste prahok,Prahok,True,0.40947430080204367,0.26747462756057444
+Khmer fermented fish paste prahok,Prahok ktis,True,0.10909182558039845,0.06391834185525709
+Khmer fermented fish paste prahok,Rice noodles,False,0.18779695064615415,0.08089756298000816
+Khmer fermented fish paste prahok,Samlar kako,False,0.0,0.133624505979223
+Khmer fermented fish paste prahok,Samlor machu,False,0.06342480817282486,0.20380470749630616
+Khmer fermented fish paste prahok,Samlor machu ktis,True,0.03469434922106527,0.37257578733868424
+Khmer fermented fish paste prahok,Shrimp paste,True,0.4602215050156043,0.25229870778299374
+Khmer fermented fish paste prahok,Thai cuisine,False,0.20646506666561812,0.3095996148357938
+Khmer fermented fish paste prahok,Vietnamese cuisine,False,0.1772381155931467,0.26354745930226847
+aromatic paste for Cambodian curries,Cambodian cuisine,False,0.39231972189042535,0.40409054575445813
+aromatic paste for Cambodian curries,Coconut milk,False,0.2643915259519673,0.012256106384666012
+aromatic paste for Cambodian curries,Fish amok,False,0.157179997289633,0.06517231382623893
+aromatic paste for Cambodian curries,Fish sauce,False,0.46027746054702706,0.2639519002300984
+aromatic paste for Cambodian curries,Glutinous rice,False,0.1624416544310627,0.10740157611670838
+aromatic paste for Cambodian curries,Green papaya salad,False,0.05736179762283533,0.23842445617247746
+aromatic paste for Cambodian curries,Kroeung,True,0.14795477861353976,0.1512533022024806
+aromatic paste for Cambodian curries,Laksa,False,0.015574236803247758,0.21716761624745629
+aromatic paste for Cambodian curries,Num banhchok,False,0.0796566421306293,0.3427149791982645
+aromatic paste for Cambodian curries,Prahok,True,0.37534466784957404,0.2537444489773968
+aromatic paste for Cambodian curries,Prahok ktis,False,0.10758535885231918,0.06416177065816413
+aromatic paste for Cambodian curries,Rice noodles,False,0.1690430403030057,0.08297318961933557
+aromatic paste for Cambodian curries,Samlar kako,False,0.0,0.1255473629508082
+aromatic paste for Cambodian curries,Samlor machu,False,0.0570099751696122,0.18484531656144282
+aromatic paste for Cambodian curries,Samlor machu ktis,False,0.030230452730253696,0.3485897813388644
+aromatic paste for Cambodian curries,Shrimp paste,True,0.43416807899691445,0.23875344510120344
+aromatic paste for Cambodian curries,Steamed curry,True,0.13410720269887907,0.1519951050317064
+aromatic paste for Cambodian curries,Thai cuisine,True,0.23192567240838294,0.3507410138482009
+aromatic paste for Cambodian curries,Tom yum,False,0.05936621759769095,0.03793019053720516
+aromatic paste for Cambodian curries,Vietnamese cuisine,False,0.18018634680260667,0.23531340308155613
+Cambodian breakfast grilled pork rice,Bay sach chruk,True,0.0,0.28247662509493876
+Cambodian breakfast grilled pork rice,Cambodian cuisine,False,0.538114663476219,0.3757161442728773
+Cambodian breakfast grilled pork rice,Coconut milk,False,0.1728654718973617,0.0
+Cambodian breakfast grilled pork rice,Fish sauce,False,0.5540142410595429,0.2786578978678688
+Cambodian breakfast grilled pork rice,Kampot pepper,False,0.16213369439135591,0.12371286069294792
+Cambodian breakfast grilled pork rice,Kuyteav,True,0.009506790243945927,0.35035530167328277
+Cambodian breakfast grilled pork rice,Num banhchok,True,0.0934052094045101,0.49165415389400763
+Cambodian breakfast grilled pork rice,Pho,False,0.08774206547473769,0.17439493414935955
+Cambodian breakfast grilled pork rice,Prahok,False,0.374555493486979,0.35517682388784305
+Cambodian breakfast grilled pork rice,Prahok ktis,True,0.16321035318378022,0.12016244252521156
+Cambodian breakfast grilled pork rice,Rice noodles,False,0.2269658166822949,0.042573562286091
+Cambodian breakfast grilled pork rice,Samlar kako,True,0.0,0.20380168526184883
+Cambodian breakfast grilled pork rice,Shrimp paste,False,0.3352230930820271,0.3275145459547968
+Khmer sour soup,Cambodian cuisine,False,0.4848568295211366,0.3786011250149404
+Khmer sour soup,Coconut milk,False,0.21546181463041741,0.014739428685937092
+Khmer sour soup,Fish sauce,False,0.5199544495516657,0.30937178281654504
+Khmer sour soup,Kampot pepper,False,0.13086779800438142,0.10626357306223103
+Khmer sour soup,Kroeung,False,0.1727781746966294,0.18768206519741482
+Khmer sour soup,Kuyteav,True,0.013067033630195813,0.26174336851878977
+Khmer sour soup,Pho,False,0.06655976859728409,0.12230427373052344
+Khmer sour soup,Prahok,False,0.4334835018668583,0.2793795039402658
+Khmer sour soup,Rice noodles,False,0.0784881728145977,0.06393783006541798
+Khmer sour soup,Samlar kako,True,0.0,0.18768206519741482
+Khmer sour soup,Samlor machu,True,0.09540311165933628,0.2493018377450337
+Khmer sour soup,Samlor machu ktis,True,0.05095004778166616,0.46681351831141743
+Khmer sour soup,Shrimp paste,False,0.3622104763711553,0.34161006490769225
+Khmer sour soup,Thai cuisine,False,0.23322508369323208,0.33815306350217145
+Khmer sour soup,Tom yum,True,0.07212096589876844,0.0476644266480464
+Khmer fermented rice noodles num banh chok,Cambodian cuisine,False,0.35510470632995417,0.3614095895468991
+Khmer fermented rice noodles num banh chok,Coconut milk,False,0.19889822494358642,0.004500645479627954
+Khmer fermented rice noodles num banh chok,Fish sauce,False,0.5349342398959408,0.27916747932234925
+Khmer fermented rice noodles num banh chok,Glutinous rice,False,0.19075045914137664,0.10470086117870087
+Khmer fermented rice noodles num banh chok,Green papaya salad,False,0.06497838288393623,0.306186182300834
+Khmer fermented rice noodles num banh chok,Kuyteav,False,0.02434582438440443,0.23449521308684615
+Khmer fermented rice noodles num banh chok,Laksa,False,0.025151186383755724,0.2648898165284302
+Khmer fermented rice noodles num banh chok,Lort cha,False,0.02434582438440443,0.0957230936128259
+Khmer fermented rice noodles num banh chok,Num ansom,True,0.031102224412466805,0.03526272834684568
+Khmer fermented rice noodles num banh chok,Num banhchok,True,0.08901778103731074,0.37880039720133
+Khmer fermented rice noodles num banh chok,Num kom,True,0.006310041861376763,0.06910928377396516
+Khmer fermented rice noodles num banh chok,Num pang,True,0.0,0.06354373773679091
+Khmer fermented rice noodles num banh chok,Pho,False,0.12020047169289984,0.19208902741119674
+Khmer fermented rice noodles num banh chok,Prahok,False,0.28146759392213744,0.2391227081058229
+Khmer fermented rice noodles num banh chok,Rice noodles,True,0.300202125886901,0.13605301047939564
+Khmer fermented rice noodles num banh chok,Shrimp paste,False,0.4462626637056505,0.2523880311352607
+Khmer fermented rice noodles num banh chok,Thai cuisine,False,0.23892635016636582,0.36312200688420093
+Khmer fermented rice noodles num banh chok,Vietnamese cuisine,False,0.23832453056235287,0.3011741950423702
+Cambodian sticky rice cakes wrapped in banana leaves,Cambodian cuisine,False,0.4549757359373803,0.5010766929094611
+Cambodian sticky rice cakes wrapped in banana leaves,Coconut milk,False,0.3560346293210752,0.0
+Cambodian sticky rice cakes wrapped in banana leaves,Fish amok,False,0.3236356358862708,0.2049853691857447
+Cambodian sticky rice cakes wrapped in banana leaves,Glutinous rice,True,0.47305402760676163,0.27106552259111655
+Cambodian sticky rice cakes wrapped in banana leaves,Green papaya salad,False,0.1492114438833593,0.23071790456073674
+Cambodian sticky rice cakes wrapped in banana leaves,Kroeung,False,0.2586061004707658,0.2250171899647619
+Cambodian sticky rice cakes wrapped in banana leaves,Num ansom,True,0.12693885734011895,0.1491704000334826
+Cambodian sticky rice cakes wrapped in banana leaves,Num kom,True,0.04310995890351948,0.16817219901643968
+Cambodian sticky rice cakes wrapped in banana leaves,Steamed curry,True,0.35326202277241386,0.3937600557524469
+Cambodian sticky rice cakes wrapped in banana leaves,Sticky rice in bamboo,True,0.0,0.2396050283424507
+Cambodian sticky rice cakes wrapped in banana leaves,Thai cuisine,False,0.3252831314451549,0.5163060076730085
+pepper from Kampot Cambodia,Bay sach chruk,False,0.0,0.1983370744475764
+pepper from Kampot Cambodia,Cambodian cuisine,True,0.5050263506588084,0.40167840075471806
+pepper from Kampot Cambodia,Coconut milk,False,0.23686620740833933,0.0
+pepper from Kampot Cambodia,Fish amok,True,0.16536455368964162,0.06072906791911505
+pepper from Kampot Cambodia,Fish sauce,False,0.4602502169508288,0.26685343258348104
+pepper from Kampot Cambodia,Glutinous rice,False,0.12119987454172534,0.12240209946715057
+pepper from Kampot Cambodia,Kampot pepper,True,0.10193577394326016,0.07593497498042583
+pepper from Kampot Cambodia,Kroeung,False,0.15016017734079354,0.1689953137823353
+pepper from Kampot Cambodia,Kuyteav,True,0.015979034836916952,0.21616551222928804
+pepper from Kampot Cambodia,Num banhchok,False,0.08225046325988708,0.34131402960988977
+pepper from Kampot Cambodia,Num kom,False,0.0,0.08332242308498344
+pepper from Kampot Cambodia,Num pang,False,0.0,0.08332242308498344
+pepper from Kampot Cambodia,Pho,False,0.09021658551397645,0.13470380246912214
+pepper from Kampot Cambodia,Prahok,False,0.35390823912322433,0.2640428702255914
+pepper from Kampot Cambodia,Prahok ktis,False,0.10983488153165497,0.08332242308498344
+pepper from Kampot Cambodia,Rice noodles,False,0.15277396595393752,0.09685068380476891
+pepper from Kampot Cambodia,Samlar kako,False,0.0,0.14171242985397473
+pepper from Kampot Cambodia,Samlor machu ktis,False,0.0,0.3408827903282266
+pepper from Kampot Cambodia,Saraman curry,True,0.0,0.03907967638216713
+pepper from Kampot Cambodia,Shrimp paste,False,0.35991681137588377,0.2498438508627458
+pepper from Kampot Cambodia,Steamed curry,False,0.13121933804945915,0.16757612335045463
+pepper from Kampot Cambodia,Thai cuisine,False,0.19514619282368048,0.33292734012781255
+pepper from Kampot Cambodia,Vietnamese cuisine,False,0.20343034712565075,0.23379642972909168
+noodle soups in Southeast Asia,Cambodian cuisine,False,0.37782992871704985,0.3756120706340478
+noodle soups in Southeast Asia,Coconut milk,False,0.2618060375161783,0.002436422490525861
+noodle soups in Southeast Asia,Fish amok,False,0.12174781391519782,0.04199475479182944
+noodle soups in Southeast Asia,Fish sauce,False,0.5155091574246203,0.24604290026586112
+noodle soups in Southeast Asia,Glutinous rice,True,0.1654759333371538,0.10530977875904916
+noodle soups in Southeast Asia,Green papaya salad,False,0.050888762489706675,0.24367286499570132
+noodle soups in Southeast Asia,Kampot pepper,False,0.09389611509881338,0.08268976859501091
+noodle soups in Southeast Asia,Kroeung,False,0.11426311328117336,0.137720068185121
+noodle soups in Southeast Asia,Kuyteav,True,0.014798468597484892,0.20976031589852726
+noodle soups in Southeast Asia,Laksa,True,0.01518928068807248,0.2285307226295059
+noodle soups in Southeast Asia,Num ansom,False,0.016892117459173045,0.026543013714928048
+noodle soups in Southeast Asia,Num banhchok,True,0.07504817464112817,0.34672194556599856
+noodle soups in Southeast Asia,Pho,False,0.08991650131344381,0.15006295406391013
+noodle soups in Southeast Asia,Prahok,True,0.3590043711754397,0.2456748585389812
+noodle soups in Southeast Asia,Prahok ktis,False,0.09965695402297624,0.06060545952270642
+noodle soups in Southeast Asia,Rice noodles,False,0.23054773290556682,0.09225743657757202
+noodle soups in Southeast Asia,Samlar kako,False,0.0,0.11819122293649273
+noodle soups in Southeast Asia,Samlor machu,False,0.05401340723753008,0.18708385460485513
+noodle soups in Southeast Asia,Samlor machu ktis,False,0.030009012301357583,0.33673338945940134
+noodle soups in Southeast Asia,Shrimp paste,False,0.41685602191115334,0.23147487497460043
+noodle soups in Southeast Asia,Sticky rice in bamboo,False,0.0,0.06853776850675748
+noodle soups in Southeast Asia,Thai cuisine,False,0.19073009084523446,0.3172535552914586
+noodle soups in Southeast Asia,Vietnamese cuisine,False,0.18947392955897688,0.25854470430518367
+Thai hot sour soup,Cambodian cuisine,False,0.3636917266056479,0.42957874244205313
+Thai hot sour soup,Coconut milk,False,0.19832146373798074,0.014076138372953495
+Thai hot sour soup,Fish sauce,False,0.47919640964479465,0.3111901495940845
+Thai hot sour soup,Glutinous rice,False,0.20397470786877417,0.10269275561987304
+Thai hot sour soup,Green papaya salad,False,0.07446334510986992,0.2792063489199682
+Thai hot sour soup,Kroeung,False,0.1754761319212074,0.13291060021163156
+Thai hot sour soup,Pho,False,0.06967106077443512,0.15853797185818203
+Thai hot sour soup,Prahok,False,0.36369658822276624,0.23093936913128546
+Thai hot sour soup,Rice noodles,False,0.1288109340684905,0.11408576597566764
+Thai hot sour soup,Samlor machu,True,0.06912924948978962,0.19682541545922305
+Thai hot sour soup,Samlor machu ktis,True,0.03596453719757633,0.37832805064934827
+Thai hot sour soup,Shrimp paste,False,0.420988471578178,0.2743850557137617
+Thai hot sour soup,Steamed curry,False,0.1529572765222579,0.15243262063069168
+Thai hot sour soup,Thai cuisine,True,0.2950598619776708,0.40752029585904287
+Thai hot sour soup,Tom yum,True,0.07703537982742611,0.05391423336662249
+Thai hot sour soup,Vietnamese cuisine,True,0.2596335216700432,0.26720748987013393
+Cambodian mixed vegetable stew,Bay sach chruk,False,0.0,0.19772365431147404
+Cambodian mixed vegetable stew,Cambodian cuisine,True,0.4627508805713187,0.3865286718021315
+Cambodian mixed vegetable stew,Coconut milk,False,0.2817741646678957,0.009316778039355258
+Cambodian mixed vegetable stew,Fish amok,False,0.1513907260295513,0.06524123236783652
+Cambodian mixed vegetable stew,Fish sauce,False,0.49581842946298504,0.25031728281660665
+Cambodian mixed vegetable stew,Glutinous rice,False,0.14866630986623816,0.118685038195938
+Cambodian mixed vegetable stew,Green papaya salad,False,0.05547484929003354,0.19807219667772416
+Cambodian mixed vegetable stew,Kampot pepper,False,0.08821729466007756,0.07903861611553605
+Cambodian mixed vegetable stew,Kroeung,False,0.1415004708256333,0.15408932379398801
+Cambodian mixed vegetable stew,Kuyteav,False,0.0,0.16686867548052933
+Cambodian mixed vegetable stew,Laksa,False,0.001485191350535472,0.18726053695377465
+Cambodian mixed vegetable stew,Num banhchok,False,0.061616691698264614,0.31721660396047074
+Cambodian mixed vegetable stew,Num kom,False,0.0,0.07376730478981362
+Cambodian mixed vegetable stew,Num pang,False,0.0,0.07376730478981362
+Cambodian mixed vegetable stew,Prahok,True,0.3524786389872996,0.25658598703154295
+Cambodian mixed vegetable stew,Prahok ktis,False,0.10251916753306901,0.07376730478981362
+Cambodian mixed vegetable stew,Samlar kako,False,0.0,0.12995606700669612
+Cambodian mixed vegetable stew,Samlor machu,False,0.05557566197849927,0.18484226361547557
+Cambodian mixed vegetable stew,Samlor machu ktis,True,0.029465779906438373,0.34863258989530393
+Cambodian mixed vegetable stew,Shrimp paste,True,0.3971145287404865,0.2410251197460753
+Cambodian mixed vegetable stew,Steamed curry,False,0.12749167219298024,0.15248764541123508
+Cambodian mixed vegetable stew,Thai cuisine,False,0.2009306534243065,0.34800018018489814
+Cambodian mixed vegetable stew,Tom yum,True,0.05696004064056901,0.03203043662384313
+Cambodian mixed vegetable stew,Vietnamese cuisine,False,0.15699472015195456,0.19853156576453276
+fermented seafood condiments,Cambodian cuisine,False,0.37392404271511087,0.36281470635003676
+fermented seafood condiments,Coconut milk,False,0.23915327857346205,0.011242465154807143
+fermented seafood condiments,Fish amok,False,0.1236228824273056,0.039014298858723685
+fermented seafood condiments,Fish sauce,False,0.528547232283903,0.2545529378888562
+fermented seafood condiments,Green papaya salad,False,0.0494625887844102,0.22663461346313757
+fermented seafood condiments,Kampot pepper,False,0.09459468294305727,0.08622461629745629
+fermented seafood condiments,Kroeung,False,0.1153466452540023,0.14190677738531068
+fermented seafood condiments,Kuyteav,True,0.015784380544636656,0.2170400961894635
+fermented seafood condiments,Laksa,False,0.017618421449854944,0.23335921656317035
+fermented seafood condiments,Num banhchok,True,0.07497220129671724,0.355098760157813
+fermented seafood condiments,Pho,False,0.09534179108325923,0.15628806680215301
+fermented seafood condiments,Prahok,True,0.37232571274308984,0.25307292763155176
+fermented seafood condiments,Prahok ktis,False,0.10047290323378864,0.06100014367341529
+fermented seafood condiments,Rice noodles,False,0.23802371082399854,0.09675648332292078
+fermented seafood condiments,Samlar kako,False,0.0,0.12173954359464267
+fermented seafood condiments,Samlor machu,False,0.056158824501921736,0.19106308997994784
+fermented seafood condiments,Samlor machu ktis,False,0.031169100158741095,0.3442472989022262
+fermented seafood condiments,Shrimp paste,True,0.4247416167156734,0.24025385565078985
+fermented seafood condiments,Thai cuisine,False,0.1979322153857917,0.3032001245873701
+fermented seafood condiments,Tom yum,True,0.05129662968962848,0.03228969575869091
+fermented seafood condiments,Vietnamese cuisine,False,0.19145738678698812,0.27063791217907535

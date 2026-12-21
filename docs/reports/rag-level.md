@@ -19,11 +19,11 @@ The evaluation section records the ranking comparison, the separate validation q
 |---|---|---|---|
 | Before retrieval | Query rewriting | The chat's planning call rewrites a message into a standalone search that keeps the earlier wishes ("any open now?" after "coffee near me" → "coffee open now near me") | conversation tests |
 | | Query expansion | English ↔ Khmer dish synonyms (`expand_query`), typo correction (`fix_typos`), filler words removed | per kind: typo, dish_kh |
-| | Metadata filters | Price, area, city, rating, open now / late, from the question's words (`parse_query_filters`, `apply_filters`); a condition the data cannot check is reported, not applied | "Hybrid (no filters)" 0.804 vs "Hybrid" 0.914 nDCG@5 |
+| | Metadata filters | Price, area, city, rating, open now / late, from the question's words (`parse_query_filters`, `apply_filters`); a condition the data cannot check is reported, not applied | "Hybrid (no filters)" 0.803 vs "Hybrid" 0.916 nDCG@5 |
 | | Geocoding | "near CADT" → OpenStreetMap → distance ranking | "near" questions |
 | | Multi-query, HyDE | Built and measured, **off by default** (see below) | yes: no clear gain |
-| Retrieval | Hybrid search | BM25 + fuzzy + embeddings, min-max fused, + rating / distance / home-city bonus, dish-must-match rule | BM25 0.828, embeddings 0.493, hybrid 0.914 |
-| After retrieval | Reranking | Cross-encoder `BAAI/bge-reranker-v2-m3` on the top 10 | 0.914 → 0.94 nDCG@5 |
+| Retrieval | Hybrid search | BM25 + fuzzy + embeddings, min-max fused, + rating / distance / home-city bonus, dish-must-match rule | BM25 0.814, embeddings 0.486, hybrid 0.916 |
+| After retrieval | Reranking | Cross-encoder `BAAI/bge-reranker-v2-m3` on the top 10 | 0.916 → 0.940 nDCG@5 |
 | | Relevance cut-off | Places that do not really match are dropped: an honest "nothing matches" instead of filler | tests |
 | | Context compression | The answer prompt gets only the menu items that matter (dish first, cheapest for a price question, 8 at most) instead of whole menus: the prompt for "cheap coffee near CADT" went from 55,249 to 5,326 characters | `llm.prompt_menu`, test |
 
@@ -44,19 +44,19 @@ The evaluation section records the ranking comparison, the separate validation q
 
 ## Evaluation
 
-The 20 December retrieval run used the 160-query cohort, 14,203 places, and 12,356 word-rule judgments. Its top-five pool includes all seven methods. The [run files](../../latest/ir/retrieval/) include dataset and code checksums, the per-query results, English and Khmer breakdowns, and the frozen landmark coordinates.
+The 21 December retrieval run used the 160-query cohort, 14,203 places, and 12,392 word-rule judgments. Its top-five pool includes all seven methods. The [run files](../../latest/ir/retrieval/) include dataset and code checksums, the per-query results, English and Khmer breakdowns, and the frozen landmark coordinates.
 
 | Method | P@5 | nDCG@5 | 95% nDCG interval |
 |---|---:|---:|---:|
-| TF-IDF | 0.78 | 0.797 | 0.744-0.850 |
-| TF-IDF + Cosine | 0.699 | 0.711 | 0.648-0.771 |
-| BM25 + fuzzy | 0.807 | 0.828 | 0.775-0.873 |
-| Embeddings | 0.485 | 0.493 | 0.427-0.558 |
-| Hybrid (no filters) | 0.784 | 0.804 | 0.753-0.853 |
-| Hybrid | 0.896 | 0.914 | 0.879-0.946 |
-| Hybrid + reranker | 0.915 | 0.940 | 0.907-0.967 |
+| TF-IDF | 0.772 | 0.789 | 0.734-0.842 |
+| TF-IDF + Cosine | 0.686 | 0.700 | 0.636-0.760 |
+| BM25 + fuzzy | 0.794 | 0.814 | 0.760-0.862 |
+| Embeddings | 0.478 | 0.486 | 0.421-0.551 |
+| Hybrid (no filters) | 0.782 | 0.803 | 0.753-0.852 |
+| Hybrid | 0.899 | 0.916 | 0.881-0.948 |
+| Hybrid + reranker | 0.915 | 0.940 | 0.906-0.967 |
 
-The 18 December rule-labelled run reported 0.924 nDCG@5 for hybrid with reranking. The current run uses an updated corpus and a refreshed judgment pool. The separately saved 79-query AI-labelled comparison is also from 18 December. The earlier multi-query and HyDE experiments are described in [Embedding experiments](embedding-experiments.md).
+The 20 December run scored 0.914 nDCG@5 for hybrid and 0.940 with reranking. The 21 December run applies the BKK1 boundary and refreshes the judgment pool on the same corpus. The separate 79-query AI-labelled comparison is from 18 December. [Embedding experiments](embedding-experiments.md)
 
 All 42 pilot and 24 separate validation queries parsed their requested filters. The strict search returned zero results on all four expected-empty pilot queries and all five expected-empty validation queries. Independent relevance scores are pending both reviewers' judgments. The filter checks measure parsing and expected empty results. Relevance still needs independent judgments and the prototype's fixed-time results do not establish an establishment's live status.
 

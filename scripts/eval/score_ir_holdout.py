@@ -40,7 +40,7 @@ def score(run, out, annotators):
     combined = pd.concat([a, b]).groupby(keys).label.agg(set)
     labels = {key: int(next(iter(values))) for key, values in combined.items() if values in ({'0'}, {'1'})}
     checks = pd.read_csv(run / 'checks.csv', dtype={'query_id': str}).set_index('query_id')
-    runs = pd.read_csv(run / 'rankings.csv', dtype={'query_id': str})
+    runs = pd.read_csv(run / 'rankings.csv', dtype={'query_id': str, 'place_id': str})
     by_query = []
     excluded = []
     for query, group in pool.groupby('query_id'):

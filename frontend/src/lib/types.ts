@@ -41,6 +41,7 @@ export interface Place {
   open_now: boolean | null;
   distance_km: number | null;
   maps_url: string;
+  directions_url?: string;
   phone: string | null;
   source: string | null;
   source_url: string | null;
@@ -127,6 +128,8 @@ export interface ChatResponse {
   model?: string | null;
   model_label?: string | null;
   no_match?: string | null;
+  /** What the search changed before showing results, such as dropping an opening-hours filter. */
+  retry_note?: string | null;
   /** a condition of the question (under $5, open now) that our data cannot check, said in one sentence */
   unverified_note?: string | null;
   origin?: Origin | null;
