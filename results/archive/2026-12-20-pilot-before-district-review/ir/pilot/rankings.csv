@@ -1,0 +1,388 @@
+query_id,method,rank,place_id
+01,BM25 + fuzzy,1,fp-ex9n
+01,BM25 + fuzzy,2,fp-eqlf
+01,BM25 + fuzzy,3,fp-pmhp
+01,BM25 + fuzzy,4,overture-8d82ddd8-fd9
+01,BM25 + fuzzy,5,overture-ee9351c8-d78
+01,bm25+typo-fix,1,overture-c61e34f8-cc2
+01,bm25+typo-fix,2,osm-n5271783722
+01,bm25+typo-fix,3,overture-3fd648f7-261
+01,bm25+typo-fix,4,overture-8c095081-d75
+01,bm25+typo-fix,5,overture-fbe0c99d-7dc
+02,BM25 + fuzzy,1,fp-bs9r
+02,BM25 + fuzzy,2,overture-e7060e43-7c8
+02,BM25 + fuzzy,3,fp-kd8a
+02,BM25 + fuzzy,4,fp-jarx
+02,BM25 + fuzzy,5,fp-hof7
+02,bm25+typo-fix,1,overture-c7cd2afe-9dc
+02,bm25+typo-fix,2,overture-7b9e78e1-7a7
+02,bm25+typo-fix,3,overture-1400285d-cdc
+02,bm25+typo-fix,4,overture-6c993e3f-23d
+02,bm25+typo-fix,5,overture-fd5eae21-f2b
+03,BM25 + fuzzy,1,fp-bs9r
+03,BM25 + fuzzy,2,overture-e7060e43-7c8
+03,BM25 + fuzzy,3,fp-kd8a
+03,BM25 + fuzzy,4,fp-jarx
+03,BM25 + fuzzy,5,fp-hof7
+03,bm25+typo-fix,1,overture-d9caa618-4ea
+03,bm25+typo-fix,2,overture-6551214b-d1c
+03,bm25+typo-fix,3,overture-e15058e5-5bd
+03,bm25+typo-fix,4,overture-5abcec94-2f6
+03,bm25+typo-fix,5,overture-c4d0cd0d-de7
+04,BM25 + fuzzy,1,overture-b84e2214-80c
+04,BM25 + fuzzy,2,overture-ba1132bb-c75
+04,BM25 + fuzzy,3,overture-92c0e324-f27
+04,BM25 + fuzzy,4,overture-3444dca9-2f1
+04,BM25 + fuzzy,5,overture-784d798a-0a7
+04,bm25+typo-fix,1,fp-gnwc
+04,bm25+typo-fix,2,fp-tl4f
+05,BM25 + fuzzy,1,overture-b84e2214-80c
+05,BM25 + fuzzy,2,overture-92c0e324-f27
+05,BM25 + fuzzy,3,overture-ba1132bb-c75
+05,BM25 + fuzzy,4,overture-3444dca9-2f1
+05,BM25 + fuzzy,5,overture-784d798a-0a7
+05,bm25+typo-fix,1,overture-ba1132bb-c75
+05,bm25+typo-fix,2,fp-eqlf
+05,bm25+typo-fix,3,osm-n11273530625
+05,bm25+typo-fix,4,fp-k4w6
+05,bm25+typo-fix,5,overture-72624d4d-f46
+06,BM25 + fuzzy,1,overture-b84e2214-80c
+06,BM25 + fuzzy,2,overture-ba1132bb-c75
+06,BM25 + fuzzy,3,overture-92c0e324-f27
+06,BM25 + fuzzy,4,overture-3444dca9-2f1
+06,BM25 + fuzzy,5,overture-784d798a-0a7
+06,bm25+typo-fix,1,fp-x2wv
+06,bm25+typo-fix,2,fp-e2gu
+06,bm25+typo-fix,3,fp-d95l
+06,bm25+typo-fix,4,fp-nl18
+06,bm25+typo-fix,5,fp-ty6p
+07,BM25 + fuzzy,1,canby-0013
+07,BM25 + fuzzy,2,canby-0016
+07,BM25 + fuzzy,3,fp-xp0w
+07,BM25 + fuzzy,4,fp-l63i
+07,BM25 + fuzzy,5,canby-0014
+07,bm25,1,fp-tyal
+07,bm25,2,fp-lbid
+07,bm25,3,fp-nlfi
+07,bm25,4,fp-tl4f
+08,BM25 + fuzzy,1,canby-0013
+08,BM25 + fuzzy,2,canby-0016
+08,BM25 + fuzzy,3,canby-0014
+08,BM25 + fuzzy,4,fp-bgwg
+08,BM25 + fuzzy,5,fp-v6s9
+08,bm25,1,fp-kyq4
+08,bm25,2,fp-eibx
+08,bm25,3,fp-adgd
+09,BM25 + fuzzy,1,canby-0013
+09,BM25 + fuzzy,2,canby-0016
+09,BM25 + fuzzy,3,canby-0014
+09,BM25 + fuzzy,4,fp-bgwg
+09,BM25 + fuzzy,5,fp-v6s9
+09,bm25,1,fp-yrz2
+10,BM25 + fuzzy,1,overture-1c39bbab-e7f
+10,BM25 + fuzzy,2,fp-ezl9
+10,BM25 + fuzzy,3,overture-0fcfa98c-8c8
+10,BM25 + fuzzy,4,overture-4840660b-a81
+10,BM25 + fuzzy,5,overture-ca8c62d4-941
+10,bm25,1,fp-nlfi
+10,bm25,2,fp-e2wd
+10,bm25,3,fp-tl4f
+10,bm25,4,fp-lbid
+10,bm25,5,fp-tr01
+11,BM25 + fuzzy,1,overture-1c39bbab-e7f
+11,BM25 + fuzzy,2,fp-ezl9
+11,BM25 + fuzzy,3,overture-0fcfa98c-8c8
+11,BM25 + fuzzy,4,overture-4840660b-a81
+11,BM25 + fuzzy,5,overture-ca8c62d4-941
+11,bm25,1,overture-ed198c81-0af
+11,bm25,2,fp-l5ol
+11,bm25,3,fp-kyq4
+11,bm25,4,fp-q7sh
+11,bm25,5,fp-eibx
+12,BM25 + fuzzy,1,fp-ezl9
+12,BM25 + fuzzy,2,fp-rj8c
+12,BM25 + fuzzy,3,overture-1c39bbab-e7f
+12,BM25 + fuzzy,4,fp-qxt3
+12,BM25 + fuzzy,5,fp-tea5
+12,bm25,1,overture-0c85c486-70e
+12,bm25,2,fp-ezl9
+12,bm25,3,fp-yfa8
+12,bm25,4,fp-rpu5
+12,bm25,5,fp-jc8s
+13,BM25 + fuzzy,1,fp-jx5z
+13,BM25 + fuzzy,2,fp-lt25
+13,BM25 + fuzzy,3,fp-xpvm
+13,BM25 + fuzzy,4,fp-n1cr
+13,BM25 + fuzzy,5,fp-xo0o
+13,bm25,1,overture-38036d91-511
+13,bm25,2,overture-23411cf4-fe3
+13,bm25,3,osm-n6070457911
+13,bm25,4,overture-51025c40-b7d
+13,bm25,5,overture-1117dd30-b0f
+14,BM25 + fuzzy,1,overture-847476db-96b
+14,BM25 + fuzzy,2,overture-1e577177-975
+14,BM25 + fuzzy,3,overture-4d06d565-4b5
+14,BM25 + fuzzy,4,osm-n4861669721
+14,BM25 + fuzzy,5,overture-b00e8854-ab7
+14,bm25,1,overture-b34f1a6d-8f2
+14,bm25,2,overture-7bf721b4-fa1
+14,bm25,3,osm-n5221752969
+14,bm25,4,overture-c89d5291-6c3
+14,bm25,5,overture-05102bca-505
+15,BM25 + fuzzy,1,overture-847476db-96b
+15,BM25 + fuzzy,2,overture-1e577177-975
+15,BM25 + fuzzy,3,overture-4d06d565-4b5
+15,BM25 + fuzzy,4,osm-n4861669721
+15,BM25 + fuzzy,5,overture-b00e8854-ab7
+15,bm25,1,overture-a6442545-246
+15,bm25,2,overture-e6a10599-cf7
+15,bm25,3,overture-179b8343-f60
+15,bm25,4,fp-vgmm
+15,bm25,5,fp-xtsr
+16,BM25 + fuzzy,1,overture-432eb664-03a
+16,BM25 + fuzzy,2,overture-41a186de-f66
+16,BM25 + fuzzy,3,overture-4126ca1e-2dc
+16,BM25 + fuzzy,4,fp-gya6
+16,BM25 + fuzzy,5,fp-tjfo
+16,bm25,1,overture-e71b1d27-95a
+16,bm25,2,overture-b4416fae-772
+16,bm25,3,fp-rqh6
+16,bm25,4,fp-sro4
+16,bm25,5,fp-akz6
+17,BM25 + fuzzy,1,fp-n9sd
+17,BM25 + fuzzy,2,fp-bxeh
+17,BM25 + fuzzy,3,fp-u0q5
+17,BM25 + fuzzy,4,fp-uu9a
+17,BM25 + fuzzy,5,fp-afzl
+17,bm25,1,fp-l5ol
+17,bm25,2,fp-avc8
+17,bm25,3,overture-6b5c8f19-d14
+17,bm25,4,fp-tc6l
+17,bm25,5,fp-eibx
+18,BM25 + fuzzy,1,overture-432eb664-03a
+18,BM25 + fuzzy,2,overture-41a186de-f66
+18,BM25 + fuzzy,3,overture-4126ca1e-2dc
+18,BM25 + fuzzy,4,fp-gya6
+18,BM25 + fuzzy,5,fp-tjfo
+18,bm25,1,fp-d95l
+18,bm25,2,fp-i57z
+18,bm25,3,fp-al7o
+18,bm25,4,fp-e2gu
+18,bm25,5,fp-yfa8
+19,BM25 + fuzzy,1,fp-ll4n
+19,BM25 + fuzzy,2,fp-krkx
+19,BM25 + fuzzy,3,fp-xzzz
+19,BM25 + fuzzy,4,fp-kdfh
+19,BM25 + fuzzy,5,fp-aoep
+19,bm25,1,fp-opgb
+19,bm25,2,overture-21c8002c-230
+19,bm25,3,fp-ncxx
+19,bm25,4,fp-tqr3
+19,bm25,5,fp-zf6m
+20,BM25 + fuzzy,1,overture-1cf4aa51-006
+20,BM25 + fuzzy,2,overture-45793879-77f
+20,BM25 + fuzzy,3,overture-40f2ad59-233
+20,BM25 + fuzzy,4,overture-2f5fba57-66b
+20,BM25 + fuzzy,5,overture-2b0b4eb5-bd6
+20,bm25,1,overture-3ad7ba14-1d5
+20,bm25,2,overture-11680ffb-89c
+20,bm25,3,overture-3aa498cb-b69
+20,bm25,4,overture-597faf2e-ec5
+20,bm25,5,overture-6853f935-56c
+21,BM25 + fuzzy,1,overture-1cf4aa51-006
+21,BM25 + fuzzy,2,overture-45793879-77f
+21,BM25 + fuzzy,3,overture-40f2ad59-233
+21,BM25 + fuzzy,4,overture-2f5fba57-66b
+21,BM25 + fuzzy,5,overture-2b0b4eb5-bd6
+21,bm25,1,overture-92f3b994-74c
+21,bm25,2,overture-45793879-77f
+21,bm25,3,overture-b106a7fd-2ee
+21,bm25,4,overture-bdf8adba-c17
+21,bm25,5,fp-a399
+22,BM25 + fuzzy,1,fp-i0io
+22,BM25 + fuzzy,2,fp-et3u
+22,BM25 + fuzzy,3,fp-nb6y
+22,BM25 + fuzzy,4,fp-rrs5
+22,BM25 + fuzzy,5,fp-ppy5
+22,bm25,1,overture-800e7331-522
+22,bm25,2,overture-8b0f7fe1-04e
+22,bm25,3,overture-6059187d-60f
+22,bm25,4,osm-n5095317122
+22,bm25,5,fp-e2wd
+23,BM25 + fuzzy,1,overture-812c6f2e-762
+23,BM25 + fuzzy,2,overture-c09964e9-6c2
+23,BM25 + fuzzy,3,overture-af87ab65-039
+23,BM25 + fuzzy,4,overture-fada54ad-72d
+23,BM25 + fuzzy,5,overture-ce4d301a-db4
+23,bm25,1,overture-2de1a113-c9c
+23,bm25,2,overture-eff6df13-551
+23,bm25,3,overture-21595ca1-bc8
+23,bm25,4,overture-87e1de15-4b8
+23,bm25,5,osm-n5179793123
+24,BM25 + fuzzy,1,overture-812c6f2e-762
+24,BM25 + fuzzy,2,overture-c09964e9-6c2
+24,BM25 + fuzzy,3,overture-af87ab65-039
+24,BM25 + fuzzy,4,overture-fada54ad-72d
+24,BM25 + fuzzy,5,overture-ce4d301a-db4
+24,bm25,1,overture-e617d83c-9e0
+24,bm25,2,osm-n5459708785
+24,bm25,3,overture-16588f82-f9a
+24,bm25,4,overture-fceac093-de6
+24,bm25,5,fp-qr37
+25,BM25 + fuzzy,1,fp-rlp0
+25,BM25 + fuzzy,2,fp-gkak
+25,BM25 + fuzzy,3,fp-af3q
+25,BM25 + fuzzy,4,osm-n5584371226
+25,BM25 + fuzzy,5,overture-3f3ab56d-cb9
+25,bm25,1,overture-d9511e04-823
+25,bm25,2,osm-n5584371226
+25,bm25,3,overture-d384b1a9-dbf
+25,bm25,4,overture-88915dba-fb8
+25,bm25,5,fp-kpob
+26,BM25 + fuzzy,1,fp-rlp0
+26,BM25 + fuzzy,2,fp-gkak
+26,BM25 + fuzzy,3,fp-af3q
+26,BM25 + fuzzy,4,osm-n5584371226
+26,BM25 + fuzzy,5,overture-3f3ab56d-cb9
+26,bm25,1,overture-54ca7885-a34
+26,bm25,2,overture-c3c88152-16b
+26,bm25,3,osm-n5221752969
+26,bm25,4,overture-7fe9c3f1-3b1
+26,bm25,5,osm-n5615195872
+27,BM25 + fuzzy,1,fp-ax7x
+27,BM25 + fuzzy,2,fp-af3q
+27,BM25 + fuzzy,3,fp-rlp0
+27,BM25 + fuzzy,4,fp-gkak
+27,BM25 + fuzzy,5,fp-w5vi
+28,BM25 + fuzzy,1,overture-d14ea849-d6e
+28,BM25 + fuzzy,2,overture-690be1ca-9c1
+28,BM25 + fuzzy,3,overture-1432bfe2-45d
+28,BM25 + fuzzy,4,overture-ae8938e7-ee5
+28,BM25 + fuzzy,5,overture-0ba794b9-adb
+28,bm25,1,osm-n10980365205
+28,bm25,2,fp-opgb
+28,bm25,3,osm-n7597351577
+28,bm25,4,overture-ecfb64a9-2a1
+28,bm25,5,overture-82dd2118-cfb
+29,BM25 + fuzzy,1,fp-x00g
+29,BM25 + fuzzy,2,fp-x3nu
+29,BM25 + fuzzy,3,fp-u1a7
+29,BM25 + fuzzy,4,fp-d417
+29,BM25 + fuzzy,5,fp-crbp
+29,bm25,1,osm-n5155109505
+29,bm25,2,overture-0f46578a-7a7
+29,bm25,3,overture-7cca4b2d-13e
+29,bm25,4,fp-j1rn
+29,bm25,5,overture-5fa2e161-f79
+30,BM25 + fuzzy,1,overture-d14ea849-d6e
+30,BM25 + fuzzy,2,overture-690be1ca-9c1
+30,BM25 + fuzzy,3,overture-1432bfe2-45d
+30,BM25 + fuzzy,4,overture-ae8938e7-ee5
+30,BM25 + fuzzy,5,overture-0ba794b9-adb
+30,bm25,1,overture-f0a097a7-3f5
+30,bm25,2,overture-b4bef85a-a1e
+30,bm25,3,overture-88ae7d3e-a0a
+30,bm25,4,overture-821c3fe5-9a2
+30,bm25,5,overture-df4fdcd8-338
+31,BM25 + fuzzy,1,fp-ex9n
+31,BM25 + fuzzy,2,fp-eqlf
+31,BM25 + fuzzy,3,fp-pmhp
+31,BM25 + fuzzy,4,overture-8d82ddd8-fd9
+31,BM25 + fuzzy,5,overture-ee9351c8-d78
+31,bm25+typo-fix,1,overture-40f18b69-022
+31,bm25+typo-fix,2,overture-f5cbf9fa-ca7
+31,bm25+typo-fix,3,overture-1081b777-035
+31,bm25+typo-fix,4,overture-7143993d-108
+32,BM25 + fuzzy,1,overture-b84e2214-80c
+32,BM25 + fuzzy,2,overture-ba1132bb-c75
+32,BM25 + fuzzy,3,overture-92c0e324-f27
+32,BM25 + fuzzy,4,overture-3444dca9-2f1
+32,BM25 + fuzzy,5,overture-784d798a-0a7
+32,bm25+typo-fix,1,fp-x2wv
+32,bm25+typo-fix,2,fp-e2gu
+32,bm25+typo-fix,3,fp-d95l
+32,bm25+typo-fix,4,fp-nl18
+33,BM25 + fuzzy,1,canby-0013
+33,BM25 + fuzzy,2,canby-0016
+33,BM25 + fuzzy,3,fp-xp0w
+33,BM25 + fuzzy,4,fp-l63i
+33,BM25 + fuzzy,5,canby-0014
+33,bm25,1,fp-adgd
+34,BM25 + fuzzy,1,fp-ezl9
+34,BM25 + fuzzy,2,fp-rj8c
+34,BM25 + fuzzy,3,overture-1c39bbab-e7f
+34,BM25 + fuzzy,4,fp-qxt3
+34,BM25 + fuzzy,5,fp-tea5
+34,bm25,1,fp-ezl9
+34,bm25,2,fp-yfa8
+34,bm25,3,fp-rpu5
+34,bm25,4,fp-jc8s
+34,bm25,5,fp-n9sd
+35,BM25 + fuzzy,1,fp-bs9r
+35,BM25 + fuzzy,2,overture-e7060e43-7c8
+35,BM25 + fuzzy,3,fp-kd8a
+35,BM25 + fuzzy,4,fp-jarx
+35,BM25 + fuzzy,5,fp-hof7
+35,bm25+typo-fix,1,overture-8c095081-d75
+35,bm25+typo-fix,2,overture-20c52deb-0cd
+35,bm25+typo-fix,3,osm-n5271783722
+35,bm25+typo-fix,4,overture-fbe0c99d-7dc
+35,bm25+typo-fix,5,overture-c61e34f8-cc2
+36,BM25 + fuzzy,1,canby-0013
+36,BM25 + fuzzy,2,canby-0016
+36,BM25 + fuzzy,3,canby-0014
+36,BM25 + fuzzy,4,fp-bgwg
+36,BM25 + fuzzy,5,fp-v6s9
+36,bm25,1,fp-kyq4
+36,bm25,2,fp-eibx
+36,bm25,3,fp-adgd
+37,BM25 + fuzzy,1,fp-n9sd
+37,BM25 + fuzzy,2,fp-bxeh
+37,BM25 + fuzzy,3,fp-u0q5
+37,BM25 + fuzzy,4,fp-uu9a
+37,BM25 + fuzzy,5,fp-afzl
+37,bm25,1,fp-xtsr
+37,bm25,2,fp-w1cp
+37,bm25,3,fp-i57z
+37,bm25,4,fp-yfa8
+37,bm25,5,fp-al7o
+38,BM25 + fuzzy,1,fp-rlp0
+38,BM25 + fuzzy,2,fp-gkak
+38,BM25 + fuzzy,3,fp-af3q
+38,BM25 + fuzzy,4,osm-n5584371226
+38,BM25 + fuzzy,5,overture-3f3ab56d-cb9
+38,bm25,1,fp-kpob
+38,bm25,2,osm-n5456245822
+38,bm25,3,osm-n5228359521
+38,bm25,4,osm-n4414241614
+38,bm25,5,fp-rqh6
+39,BM25 + fuzzy,1,canby-0013
+39,BM25 + fuzzy,2,canby-0016
+39,BM25 + fuzzy,3,fp-oxt8
+39,BM25 + fuzzy,4,canby-0014
+39,BM25 + fuzzy,5,fp-xp0w
+40,BM25 + fuzzy,1,fp-ex9n
+40,BM25 + fuzzy,2,fp-eqlf
+40,BM25 + fuzzy,3,fp-pmhp
+40,BM25 + fuzzy,4,overture-8d82ddd8-fd9
+40,BM25 + fuzzy,5,overture-ee9351c8-d78
+41,BM25 + fuzzy,1,fp-kezy
+41,BM25 + fuzzy,2,osm-n4820433424
+41,BM25 + fuzzy,3,overture-5abcec94-2f6
+41,BM25 + fuzzy,4,fp-caya
+41,BM25 + fuzzy,5,overture-056339df-24e
+41,bm25,1,overture-f25b1ea3-637
+41,bm25,2,overture-2f090c42-ce1
+41,bm25,3,overture-5abcec94-2f6
+41,bm25,4,overture-58cf2457-03c
+41,bm25,5,overture-d94c93fd-856
+42,BM25 + fuzzy,1,fp-e2wd
+42,BM25 + fuzzy,2,fp-hfp9
+42,BM25 + fuzzy,3,fp-w66m
+42,BM25 + fuzzy,4,fp-cw7q
+42,BM25 + fuzzy,5,fp-xgda
+42,bm25+typo-fix,1,overture-0a381e0d-369
+42,bm25+typo-fix,2,overture-40c71fb2-a88
+42,bm25+typo-fix,3,fp-ks64
+42,bm25+typo-fix,4,overture-3e73d3ab-bea
+42,bm25+typo-fix,5,overture-5cc27ab4-163

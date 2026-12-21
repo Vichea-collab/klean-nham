@@ -1,0 +1,16 @@
+{
+  "restaurants_sha256": "c813cbb8e3325f1dce0a8f365bad03071130354c42a310e3a40b45f7c853db15",
+  "previous_queries_sha256": "8cfdbe6271f5bf7b9761fc6846c4e730df39133266e93f83a270bc8cb4e0d072",
+  "previous_judgments_sha256": "98f33315658b2ad24e96610afded4e218551ec31f89128122c31f7a41b323c1c",
+  "search_sha256": "e8afbcec66ce86b8894de97a06f9e4eaa3ac0e11cc1441020a6d2345f5e40532",
+  "landmarks_sha256": "d8e2f79f2111f994daedc425004a94ee75a5c6e276f5a4b3f605222c646a800d",
+  "candidate_queries": 160,
+  "scored_queries": 160,
+  "without_positive_judgments": [],
+  "searchable_places": 14203,
+  "judgments": 12356,
+  "top_k": 5,
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "reranker": "BAAI/bge-reranker-v2-m3",
+  "reranked_queries": 153
+}

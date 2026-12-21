@@ -1,0 +1,25 @@
+id,query,lang,dish,area,max_price,open_now,expect_empty
+H01,where can I eat kuy tieu in Daun Penh,en,kuy teav,Daun Penh,,,0
+H02,មានហាងគុយទាវនៅសែនសុខអត់,kh,kuy teav,Sen Sok,,,0
+H03,morning kuy teav in Boeng Keng Kang,en,kuy teav,Boeng Keng Kang,,,0
+H04,រកបាយសាច់ជ្រូកនៅដូនពេញ,kh,bai sach chrouk,Daun Penh,,,0
+H05,bay sach chrouk in Boeng Keng Kang,en,bai sach chrouk,Boeng Keng Kang,,,0
+H06,where to eat fish amok in Sen Sok,en,fish amok,Sen Sok,,,0
+H07,រកអាម៉ុកត្រីនៅបឹងកេងកង,kh,fish amok,Boeng Keng Kang,,,0
+H08,អាម៉ុកត្រី under $10 in Daun Penh,mixed,fish amok,Daun Penh,10,,0
+H09,គុយទាវ under $5 in Daun Penh,mixed,kuy teav,Daun Penh,5,,0
+H10,find bai sach chrouk under $5 in Boeng Keng Kang,en,bai sach chrouk,Boeng Keng Kang,5,,0
+H11,fish amok under $9 open now in Sen Sok,en,fish amok,Sen Sok,9,1,0
+H12,មានហាងឡុកឡាក់បើកឥឡូវនេះនៅសែនសុខអត់,kh,lok lak,Sen Sok,,1,0
+H13,រកបាយឆាតម្លៃក្រោម 16000 រៀលនៅដូនពេញ,kh,fried rice,Daun Penh,3.9,,0
+H14,beef lok lak open now in BKK1,en,lok lak,Boeng Keng Kang,,1,0
+H15,spicy noodle soup in Sen Sok,en,spicy noodle soup,Sen Sok,,,0
+H16,រកស៊ុបសាច់គោនៅដូនពេញ,kh,beef soup,Daun Penh,,,0
+H17,mushroom soup in Boeng Keng Kang,en,mushroom soup,Boeng Keng Kang,,,0
+H18,fish amok under $0.20 in Sen Sok,en,fish amok,Sen Sok,0.20,,1
+H19,bai sach chrouk under $0.10 in Daun Penh,en,bai sach chrouk,Daun Penh,0.10,,1
+H20,quasar moonstone curry in BKK1,en,fictional curry,Boeng Keng Kang,,,1
+H21,ស៊ុបផ្កាយណិបទូន in Daun Penh,mixed,fictional soup,Daun Penh,,,1
+H22,orbital comet stew in Sen Sok,en,fictional stew,Sen Sok,,,1
+H23,នំបញ្ចុក under $4 in Daun Penh,mixed,num banh chok,Daun Penh,4,,0
+H24,បុកល្ហុង open now in Sen Sok,mixed,bok lhong,Sen Sok,,1,0

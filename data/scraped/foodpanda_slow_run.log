@@ -269,3 +269,102 @@
   fp-vyjh: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
   fp-q4lk: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
   fp-zk17: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-kge4: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-odpt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-k1u3: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-qs2v: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-cquz: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/cquz/latte-lab-chamkar-doung-cquz (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-cquz: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-eq7x: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-m2or: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/m2or/cafio-ii-chbar-ampov (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-m2or: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/m2or/cafio-ii-chbar-ampov (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  500/746 Cafio II (Chbar Ampov) - 34 items, rating 5.0
+  fp-m5rz: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-fn15: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-pja5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-pja5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pja5/hero-tea-ying-ge-hun-chao-shan-gong-fu-nai-cha-eden-garden (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-pja5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pja5/hero-tea-ying-ge-hun-chao-shan-gong-fu-nai-cha-eden-garden (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-pja5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pja5/hero-tea-ying-ge-hun-chao-shan-gong-fu-nai-cha-eden-garden (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-pja5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pja5/hero-tea-ying-ge-hun-chao-shan-gong-fu-nai-cha-eden-garden (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+2323 done, 244 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-pja5: 403 Client Error: Forbidden for url: https://www.foodpanda.com.kh/en/restaurant/pja5/hero-tea-ying-ge-hun-chao-shan-gong-fu-nai-cha-eden-garden
+  403 (14:18, 0 new pages so far): waiting 5 minutes, then one page every ~200 s; retrying this page
+  1/244 Hero Tea-英歌魂潮汕功夫奶茶 (Eden Garden) - 63 items, rating 5.0
+  2/244 None - 0 items, rating None
+  3/244 Bingxue Tea & Ice Cream (Ekkarach II) - 57 items, rating 4.9
+  50/244 Pan Ji Tie Guo Xian Chao Ji-潘记铁锅鲜炒鸡 (Tuek Thla) - 30 items, rating 5.0
+  fp-hejo: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-hejo: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hejo/haha-chicken-kakab (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-hejo: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hejo/haha-chicken-kakab (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-hejo: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hejo/haha-chicken-kakab (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-hejo: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/hejo/haha-chicken-kakab (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+2382 done, 185 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt could not be read (ConnectionError): nothing is fetched from this site for now
+  fp-hejo: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/hejo/haha-chicken-kakab
+  robots.txt unreadable: waiting 10 minutes; retrying this page
+[robots] https://www.foodpanda.com.kh: robots.txt could not be read (ConnectionError): nothing is fetched from this site for now
+  fp-hejo: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/hejo/haha-chicken-kakab
+  robots.txt unreadable: waiting 10 minutes; retrying this page
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-hejo: 403 Client Error: Forbidden for url: https://www.foodpanda.com.kh/en/restaurant/hejo/haha-chicken-kakab
+  403 (21:29, 0 new pages so far): waiting 5 minutes, then one page every ~200 s; retrying this page
+  1/185 Haha Chicken (Kakab) - 14 items, rating None
+  2/185 Coffee Culture (St.430) - 98 items, rating 4.1
+  3/185 Bay Ang Eng (Borey Peng Hout Boeung Snor) - 7 items, rating None
+  fp-pb26: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-pb26: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pb26/starbucks-samdach-sothearos-blvd (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-pb26: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pb26/starbucks-samdach-sothearos-blvd (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-pb26: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pb26/starbucks-samdach-sothearos-blvd (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+  fp-pb26: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Max retries exceeded with url: /en/restaurant/pb26/starbucks-samdach-sothearos-blvd (Caused by NameResolutionError("HTTPSConnection(host='www.foodpanda.com.kh', port=443): Failed to resolve 'www.foodpanda.com.kh' ([Errno 8] nodename nor servname provided, or not known)"))
+5 network errors in a row. Stopping; run again later to resume.
+Failed to create PreventUserIdleSystemSleep assertion
+2399 done, 168 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-pb26: 403 Client Error: Forbidden for url: https://www.foodpanda.com.kh/en/restaurant/pb26/starbucks-samdach-sothearos-blvd
+  403 (09:18, 0 new pages so far): waiting 5 minutes, then one page every ~200 s; retrying this page
+  fp-pb26: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  1/168 Starbucks (Samdach Sothearos Blvd) - 234 items, rating 5.0
+  2/168 Lin Tin Coconut Coffee (Tuol Sangke) - 56 items, rating 4.8
+  3/168 Malaysia Pan Mee (Phsar Kab Ko) - 10 items, rating None
+  fp-hof7: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-h0j5: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-asjf: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-dj3a: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-wo8b: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-cvw2: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-ey6y: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-rldl: ('Connection aborted.', OSError(49, "Can't assign requested address"))
+  fp-i7mt: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-kiyi: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  fp-k9wd: HTTPSConnectionPool(host='www.foodpanda.com.kh', port=443): Read timed out. (read timeout=30)
+  50/168 Pocha Factory (TK) - 82 items, rating None
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+5 network errors in a row. Stopping; run again later to resume.
+Failed to create PreventUserIdleSystemSleep assertion
+2457 done, 110 to fetch
+[robots] https://www.foodpanda.com.kh: robots.txt could not be read (ConnectionError): nothing is fetched from this site for now
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  robots.txt unreadable: waiting 10 minutes; retrying this page
+[robots] https://www.foodpanda.com.kh: robots.txt could not be read (ConnectionError): nothing is fetched from this site for now
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  robots.txt unreadable: waiting 10 minutes; retrying this page
+[robots] https://www.foodpanda.com.kh: robots.txt could not be read (ConnectionError): nothing is fetched from this site for now
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  robots.txt unreadable: waiting 10 minutes; retrying this page
+[robots] https://www.foodpanda.com.kh: robots.txt could not be read (ConnectionError): nothing is fetched from this site for now
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  robots.txt unreadable: waiting 10 minutes; retrying this page
+[robots] https://www.foodpanda.com.kh: robots.txt read
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+  fp-rujg: robots.txt does not allow https://www.foodpanda.com.kh/en/restaurant/rujg/home-brew-coffee-and-bakery-boeng-trabaek
+5 network errors in a row. Stopping; run again later to resume.

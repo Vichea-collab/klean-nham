@@ -113,6 +113,49 @@ class TestDishSearch:
         on_menu = [p["name"] for p in d["results"][:5] if any("amok" in m["name"].lower() for m in p["matched"])]
         assert len(on_menu) >= 2 and not re.search(r"salmon", names(d)), [p["name"] for p in d["results"][:5]]
 
+    @pytest.mark.parametrize("query, alternative", [
+        ("kuy teav", "udon"), ("បាយសាច់ជ្រូក", "com tam"), ("amok", "seafood"),
+    ])
+    def test_exact_khmer_dish_requires_a_name_or_menu_match(self, client, query, alternative):
+        from food_search import search
+
+        results = search.hybrid_search(query, 5, variants=[alternative])
+        keys = search.dish_keys(query)
+        assert len(results) == 5 and search._compact(alternative) not in keys
+        for place in results.itertuples(index=False):
+            assert (any(key in search._compact(place.name) for key in keys)
+                    or search.matching_dishes(search.menu_entries(place.menu), keys, k=1)), place.name
+
+    @pytest.mark.parametrize("query", ["martian moonstone stew in Daun Penh", "ស៊ុបភពអង្គារ in Sen Sok"])
+    def test_a_generic_category_does_not_substitute_for_a_rare_dish(self, client, query):
+        from food_search import search
+
+        assert search.search_with_retry(query, variants=["noodle soup"]).empty
+
+    def test_generic_food_search_still_returns_places(self, client):
+        from food_search import search
+
+        assert not search.hybrid_search("spicy noodle soup in Sen Sok").empty
+
+    def test_amok_and_amok_pastry_are_distinct_menu_matches(self):
+        from food_search import search
+
+        menu = [{"name_en": "Mini Amok Puff"}, {"name_en": "Fish Amok"}, {"name_en": "Tofu Amok"},
+                {"name_en": "Fish Amok Burger"}]
+        assert search.matching_dishes(menu, search.dish_keys("amok")) == menu[1:3]
+        assert search.matching_dishes(menu, search.dish_keys("fish amok")) == menu[1:2]
+        assert search.matching_dishes(menu, search.dish_keys("amok puff")) == menu[:1]
+
+    def test_dish_serving_window_is_separate_from_venue_hours(self):
+        from datetime import datetime
+        from food_search import search
+
+        breakfast = {"name_en": "Kuy Teav", "serving_hours": "Mo-Su 07:00-11:00"}
+        amok = {"name_en": "Fish Amok"}
+        items = [breakfast, amok]
+        assert search.available_menu(items, datetime(2026, 12, 20, 8, tzinfo=search.TZ)) == items
+        assert search.available_menu(items, datetime(2026, 12, 20, 19, tzinfo=search.TZ)) == [amok]
+
     def test_card_shows_the_matching_dish(self, chat):
         d = chat("lok lak in Sen Sok", **NO_AI)
         assert any("lok lak" in m["name"].lower() for p in d["results"] for m in p.get("matched") or [])
@@ -917,7 +960,7 @@ class TestFusion:
     def test_nothing_open_drops_open_now_and_says_so(self, monkeypatch):
         from datetime import datetime
         # every place shut at night: the real data has 24-hour ones, and more with each platform merge
-        monkeypatch.setattr(self.S, "df", self.S.df.assign(open_hour=8.0, close_hour=20.0))
+        monkeypatch.setattr(self.S, "df", self.S.df.assign(opening_hours="", open_hour=8.0, close_hour=20.0))
         night = datetime(2026, 11, 17, 3, 30, tzinfo=self.S.TZ)
         assert len(self.S.hybrid_search("amok open now", 5, now=night)) == 0
         r = self.S.search_with_retry("amok open now", 5, now=night)

@@ -1,0 +1,10 @@
+{
+  "restaurants_sha256": "c813cbb8e3325f1dce0a8f365bad03071130354c42a310e3a40b45f7c853db15",
+  "queries_sha256": "ff082b212c0c1786192783554d07d071ee4d810b0113716b373b0aaa6036d46e",
+  "searchable_places": 14203,
+  "queries": 42,
+  "top_k": 5,
+  "open_at": "2026-12-20T19:00:00+07:00",
+  "embedding_model": "paraphrase-multilingual-MiniLM-L12-v2",
+  "reranker": "BAAI/bge-reranker-v2-m3"
+}

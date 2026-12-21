@@ -292,3 +292,9 @@ Fixed since then:
 - a real microphone recording in the browser;
 - the browser's location permission prompt;
 - Safari on iPhone.
+
+## 20 December IR presentation checks
+
+The frozen 14,203-place corpus passed 294 offline tests. The 26 tests marked for network access were excluded from that suite. The strict retrieval checks passed all four expected-empty pilot cases and all five separate validation cases.
+
+The local API rehearsal used the same frozen corpus and the deterministic card response. The Khmer fish-amok search in BKK returned three places. A Sen Sok fish-amok search below $9 returned two places with item prices. The fictional stew search returned zero places and a no-match response. The model-generated answer checks have their own [30-answer report](../../latest/ir/generation/eval_generation_summary.csv).

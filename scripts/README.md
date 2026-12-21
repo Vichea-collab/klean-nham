@@ -12,7 +12,7 @@ places and their search) and **Machine Learning** (the dish photo model). Run ev
 | `eval/` | `eval_build`, `eval_run`, `eval_generation`, `eval_sheet`, `eval_agree`, `eval_questions_extra`, `grade_snapshot` | IR |
 | `photos/` | Khmer photo collection and checking, train/test split, training, evaluation, Grad-CAM, K-fold, K-Means | ML |
 
-The scope is **Phnom Penh**. `data/restaurants.csv` has 14,541 rows; the app uses 14,441 after cleaning.
+The scope is **Phnom Penh**. `data/restaurants.csv` has 14,302 rows. The app filters 100 PandaSend courier listings and searches 14,202 places.
 
 ## 📂 Data sources
 
@@ -20,11 +20,11 @@ Places in `data/restaurants.csv` by source (a place found in several sources cou
 
 | Source | Places | What it gives |
 |---|---:|---|
-| Overture Maps | 10,771 | names, coordinates, phone numbers, online pages |
-| Foodpanda | 2,404 | dishes and delivery listings; menus where the place's page has one |
-| OpenStreetMap (Overpass API) | 1,614 | names (English and Khmer), coordinates, opening hours |
-| Canby Publications | 127 | cuisines, hours, phones, addresses |
-| Cambodia Yellow Pages | 20 | coordinates, phones, addresses, hours |
+| Overture Maps | 10,754 | names, coordinates, phone numbers, online pages |
+| Foodpanda | 2,194 | dishes and delivery listings; menus where the place's page has one |
+| OpenStreetMap (Overpass API) | 1,605 | names (English and Khmer), coordinates, opening hours |
+| Canby Publications | 124 | cuisines, hours, phones, addresses |
+| Cambodia Yellow Pages | 16 | coordinates, phones, addresses, hours |
 | FoodChow | 5 | ordering directory listings |
 
 There are also collectors for WOWNOW Telegram deals, GrabFood and Wikidata (Khmer dish names); no place in the current
@@ -72,6 +72,8 @@ The website itself has a `robots.txt` too (`frontend/public/robots.txt`): search
 and stay out of `/api/` and the API docs.
 
 ## 🚀 Collecting and merging
+
+The [web scraping notebook](../notebook/web_scraping.ipynb) demonstrates HTML extraction with the Canby scraper and previews the saved source files. Run the commands below to refresh collection files or merge them.
 
 ```bash
 ./venv/bin/python scripts/collect/run_all.py                              # lists the scrapers

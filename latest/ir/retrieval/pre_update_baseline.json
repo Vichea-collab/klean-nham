@@ -1,0 +1,9 @@
+{
+  "source_commit": "7c0e4b0d45082b1fd595d70370c14a77f92cd0b7",
+  "restaurants_sha256": "78f76ccdc8df108f457eea9d5c88b34015c657c52f781f273159d1b380a249bd",
+  "search_sha256": "9f0e5be54b7f0a54eb7b774b3dc6b222a8408060e7fa619499f14e48c3023455",
+  "hours_sha256": "9001e68816838989ba5749af60f78d00e75918095fb44260c220d298323a1ebc",
+  "snapshot_dir": ".backups/ir-final-evaluation.8wsVTfej/baseline",
+  "pilot_queries": 42,
+  "pilot_expected_empty_checks_passed": 2
+}

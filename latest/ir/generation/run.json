@@ -1,0 +1,21 @@
+{
+  "restaurants_sha256": "c813cbb8e3325f1dce0a8f365bad03071130354c42a310e3a40b45f7c853db15",
+  "search_sha256": "e8afbcec66ce86b8894de97a06f9e4eaa3ac0e11cc1441020a6d2345f5e40532",
+  "answer_code_sha256": "7524b693930b2b7fd83b4d476397c009321a886d025be4aa36e122b76c6f4146",
+  "queries_sha256": "d0ca19103fdc8435defbc7cef03a61f7afc9d999941a56ce1e2fcbb770bfe983",
+  "check_at": "2026-12-20T19:00:00+07:00",
+  "answers": 30,
+  "kinds": {
+    "search": 24,
+    "followup": 6
+  },
+  "judges": {
+    "gemini:gemini-3.6-flash": 10,
+    "gemini:gemini-3.1-flash-lite": 20
+  },
+  "answer_providers": {
+    "gemini": 22,
+    "facts": 6,
+    "no-results": 2
+  }
+}

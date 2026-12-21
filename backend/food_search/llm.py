@@ -192,14 +192,13 @@ def prompt_menu(r, query) -> str:
     up to 60,000 characters; with 5 places the prompt was 55,000 characters for "cheap coffee near CADT", 17 Nov).
     Items that name the question's food come first, then the cheapest ones for a price question, else the first
     ones; sold-out items are left out."""
-    from .search import _compact, dish_keys
+    from .search import dish_keys, matching_dishes
     items = [it for it in menu_items(r) if not it.get("sold_out")]
     if not items:
         return "none"
     text, flt = parse_query_filters(query or "")
     keys = [k for k in dish_keys(text) if len(k) >= 3]
-    said = lambda it: _compact(" ".join(str(it.get(f) or "") for f in ("name", "name_en", "name_kh", "description")))
-    hits = [it for it in items if keys and any(k in said(it) for k in keys)]
+    hits = matching_dishes(items, keys, k=None)
     rest = [it for it in items if it not in hits]
     if flt.get("max_price") is not None:
         price = lambda it: it.get("price_usd") if isinstance(it.get("price_usd"), (int, float)) else 1e9
@@ -905,20 +904,12 @@ def place_facts(n, r, hour_now) -> str:
     phone = str(r["phone_public"] if isinstance(r, (pd.Series, dict)) else getattr(r, "phone_public", "") or "").strip()
     desc = str(r["description"] if isinstance(r, (pd.Series, dict)) else getattr(r, "description", "") or "").strip()
     area_val = r["area"] if isinstance(r, (pd.Series, dict)) else getattr(r, "area", "")
-    menu_raw = r.get("menu", "") if isinstance(r, (pd.Series, dict)) else getattr(r, "menu", "")
-    menu_str = ""
-    if menu_raw and isinstance(menu_raw, str):
-        try:
-            import json as _json
-            items = _json.loads(menu_raw)
-            if isinstance(items, list):
-                menu_str = ", ".join(f"{it.get('name_en') or it.get('name')} (${float(it.get('price_usd', 0)):.2f})" for it in items[:8])
-        except Exception:
-            menu_str = ""
+    items = menu_items(r)
+    menu_str = ", ".join(menu_line(it, "en") for it in items[:8])
     return (f"{n}. name: {name_val} | food: {food} | type: {kinds} | area: {area_val or NOT_IN_DATA}"
             f" | distance: {'unknown' if pd.isna(d) else (f'{round(d * 100) * 10:.0f} m' if d < 1 else f'{d:.1f} km')}"
             f" | opening hours: {hours} | price: {fmt_price(price_val) if pd.notna(price_val) else NOT_IN_DATA}"
-            f" | menu: {menu_str or NOT_IN_DATA}"
+            f" | menu: {menu_str or NOT_IN_DATA} | stored menu items: {len(items) if items else NOT_IN_DATA}"
             f" | delivery: {delivery_text(r)}"
             f" | phone: {phone if phone and phone.lower() != 'nan' else NOT_IN_DATA}"
             f" | link: {page if page else NOT_IN_DATA}"
@@ -1007,17 +998,17 @@ LABELS = {
 # what the user can do when our data does not have the detail they asked for
 NO_DATA_TIPS = {
     "en": {"rating": "Open a place in Google Maps (use Directions) to read its reviews.",
-           "hours": "Their Facebook page or Google Maps listing usually shows the hours.",
-           "price": "Their page or a delivery app (Foodpanda, Grab) usually lists prices.",
-           "menu": "Their Facebook page or a delivery app usually shows the menu.",
-           "phone": "Their Facebook page or Google Maps listing usually has a phone number.",
+           "hours": "Check the restaurant's own listing for its current hours.",
+           "price": "Check the restaurant's current menu for its prices.",
+           "menu": "Check the restaurant's own page or delivery listing for the menu.",
+           "phone": "Check the restaurant's own listing for contact details.",
            "delivery": "Search their name in Foodpanda or Grab to check.",
            "link": "Try searching their name on Facebook."},
     "kh": {"rating": "បើកហាងក្នុង Google Maps ដើម្បីអានការវាយតម្លៃ។",
-           "hours": "ទំព័រ Facebook ឬ Google Maps របស់ពួកគេ ជាធម្មតាមានម៉ោងបើក។",
-           "price": "ទំព័ររបស់ពួកគេ ឬកម្មវិធីដឹកជញ្ជូន (Foodpanda, Grab) ជាធម្មតាមានតម្លៃ។",
-           "menu": "ទំព័រ Facebook ឬកម្មវិធីដឹកជញ្ជូន ជាធម្មតាមានម៉ឺនុយ។",
-           "phone": "ទំព័រ Facebook ឬ Google Maps ជាធម្មតាមានលេខទូរស័ព្ទ។",
+           "hours": "សូមពិនិត្យទំព័រផ្លូវការរបស់ហាងសម្រាប់ម៉ោងបើកបច្ចុប្បន្ន។",
+           "price": "សូមពិនិត្យម៉ឺនុយបច្ចុប្បន្នរបស់ហាងសម្រាប់តម្លៃ។",
+           "menu": "សូមពិនិត្យទំព័ររបស់ហាង ឬកម្មវិធីដឹកជញ្ជូនសម្រាប់ម៉ឺនុយ។",
+           "phone": "សូមពិនិត្យទំព័ររបស់ហាងសម្រាប់ព័ត៌មានទំនាក់ទំនង។",
            "delivery": "ស្វែងរកឈ្មោះពួកគេក្នុង Foodpanda ឬ Grab។",
            "link": "សាកស្វែងរកឈ្មោះពួកគេលើ Facebook។"},
 }
@@ -1101,7 +1092,11 @@ def menu_line(item, lang) -> str:
     name = (item.get("name_kh") if lang == "kh" else "") or item.get("name_en") or item.get("name_kh") or item.get("name")
     from .search import menu_price_usd
     price = menu_price_usd(item)
-    return f"{name} — {fmt_price(price)}" if pd.notna(price) else str(name)
+    line = f"{name} — {fmt_price(price)}" if pd.notna(price) else str(name)
+    if item.get("serving_hours"):
+        label = "ម៉ោងមានម្ហូប" if lang == "kh" else "dish served"
+        line += f" ({label} {item['serving_hours']})"
+    return line
 
 
 def _cell(text) -> str:
@@ -1379,14 +1374,14 @@ def menus_overview(rows, numbers, lang, hour_now) -> str:
     return "\n".join(lines) + "\n\n" + L["menu_full"].format(n=have[0][0])
 
 
-def answer_followup(message, history, places, numbers=None, model_id=None) -> dict:
+def answer_followup(message, history, places, numbers=None, model_id=None, now=None) -> dict:
     """Answers a question about places already shown, from their rows only (no new search), in the shape that fits
     the question (see 'answer shapes'). places = the rows shown last; numbers = which of them (1-based) it is about,
     [] = all. Returns {text, provider, model, label, numbers, shape}; provider 'facts' = built from the data, no model."""
     lang = detect_lang(message)
     named = [n for n in (numbers or []) if 1 <= n <= len(places)]
     numbers = named or list(range(1, len(places) + 1))
-    hour = _hour_now()
+    hour = now or _hour_now()
     rows = list(places.itertuples())                 # (a pandas Series' .name is its index, not the place's name)
     picked = [rows[n - 1] for n in numbers]
     fields = asked_fields(message)

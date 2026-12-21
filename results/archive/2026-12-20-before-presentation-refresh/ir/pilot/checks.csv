@@ -1,0 +1,43 @@
+query_id,query,lang,dish,expected_area,parsed_area,price_below_usd,parsed_budget_usd,requested_open_now,parsed_open_now,filters_parsed,expected_no_match,hybrid_count,reranked,unverified,no_match_check,candidate_count
+01,kuy teav in BKK1,en,kuy teav,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+02,រកគុយទាវនៅដូនពេញ,kh,kuy teav,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+03,គុយទាវ in Sen Sok,mixed,kuy teav,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
+04,រកបាយសាច់ជ្រូកនៅបឹងកេងកង,kh,bai sach chrouk,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,3,True,,,8
+05,bai sach chrouk in Daun Penh,en,bai sach chrouk,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,9
+06,បាយសាច់ជ្រូក in Sen Sok,mixed,bai sach chrouk,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
+07,fish amok in Boeng Keng Kang,en,amok,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+08,អាម៉ុក in Daun Penh,mixed,amok,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+09,រកអាម៉ុកនៅសែនសុខ,kh,amok,Sen Sok,Sen Sok,,,False,False,True,False,1,False,,,6
+10,ឡុកឡាក់ in BKK1,mixed,lok lak,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+11,រកឡុកឡាក់នៅដូនពេញ,kh,lok lak,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+12,beef lok lak in Sen Sok,en,lok lak,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,9
+13,num banh chok in BKK1,en,num banh chok,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+14,នំបញ្ចុក in Daun Penh,mixed,num banh chok,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+15,រកនំបញ្ចុកនៅសែនសុខ,kh,num banh chok,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
+16,រកបាយឆានៅបឹងកេងកង,kh,fried rice,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+17,fried rice in Daun Penh,en,fried rice,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+18,បាយឆា in Sen Sok,mixed,fried rice,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
+19,chicken rice in BKK1,en,chicken rice,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+20,រកបាយមាន់នៅដូនពេញ,kh,chicken rice,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+21,បាយមាន់ in Sen Sok,mixed,chicken rice,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,9
+22,bok lhong in BKK1,en,bok lhong,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+23,បុកល្ហុង in Daun Penh,mixed,bok lhong,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+24,រកបុកល្ហុងនៅសែនសុខ,kh,bok lhong,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
+25,បបរ in BKK1,mixed,borbor,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,8
+26,រកបបរនៅដូនពេញ,kh,borbor,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+27,borbor in Sen Sok,en,borbor,Sen Sok,Sen Sok,,,False,False,True,False,0,False,,,5
+28,រកសាច់គោអាំងនៅបឹងកេងកង,kh,beef skewers,Boeng Keng Kang,Boeng Keng Kang,,,False,False,True,False,5,True,,,10
+29,beef skewers in Daun Penh,en,beef skewers,Daun Penh,Daun Penh,,,False,False,True,False,5,True,,,10
+30,សាច់គោអាំង in Sen Sok,mixed,beef skewers,Sen Sok,Sen Sok,,,False,False,True,False,5,True,,,10
+31,kuy teav under $4 in BKK1,en,kuy teav,Boeng Keng Kang,Boeng Keng Kang,4,4.0,False,False,True,False,4,True,,,9
+32,បាយសាច់ជ្រូក under $4 in Sen Sok,mixed,bai sach chrouk,Sen Sok,Sen Sok,4,4.0,False,False,True,False,5,True,,,10
+33,fish amok under $8 in Daun Penh,en,amok,Daun Penh,Daun Penh,8,8.0,False,False,True,False,2,True,,,6
+34,beef lok lak under $5 in Sen Sok,en,lok lak,Sen Sok,Sen Sok,5,5.0,False,False,True,False,5,True,,,9
+35,រកគុយទាវបើកឥឡូវនេះនៅបឹងកេងកង,kh,kuy teav,Boeng Keng Kang,Boeng Keng Kang,,,True,True,True,False,5,True,hours,,10
+36,អាម៉ុក open now in Daun Penh,mixed,amok,Daun Penh,Daun Penh,,,True,True,True,False,5,True,,,10
+37,fried rice under $4 open now in Sen Sok,en,fried rice,Sen Sok,Sen Sok,4,4.0,True,True,True,False,5,True,,,10
+38,បបរ open now in BKK1,mixed,borbor,Boeng Keng Kang,Boeng Keng Kang,,,True,True,True,False,5,True,,,10
+39,amok under $0.05 in Daun Penh,en,amok,Daun Penh,Daun Penh,0.05,0.05,False,False,True,True,0,False,,True,5
+40,kuy teav under $0.05 in BKK1,en,kuy teav,Boeng Keng Kang,Boeng Keng Kang,0.05,0.05,False,False,True,True,0,False,,True,5
+41,ស៊ុបភពអង្គារ in Sen Sok,mixed,fictional soup,Sen Sok,Sen Sok,,,False,False,True,True,5,True,,False,9
+42,martian moonstone stew in Daun Penh,en,fictional stew,Daun Penh,Daun Penh,,,False,False,True,True,5,True,,False,10

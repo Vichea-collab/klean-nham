@@ -1007,9 +1007,35 @@ def _compact(text) -> str:
 DISH_TERMS = {_compact(x) for c in FOOD_CONCEPTS for x in c["en"] + c["kh"]} - BROAD_DISH_WORDS
 
 
+EXACT_DISH_ALIASES = (
+    ("kuy teav", "kuyteav", "kuy tiew", "kuy tieu", "kuy tiev", "koy teav", "គុយទាវ"),
+    ("bai sach chrouk", "bay sach chrouk", "bai sach chruk", "បាយសាច់ជ្រូក"),
+    ("amok", "amok trey", "អាម៉ុក", "អាមុក"),
+    ("borbor", "bor bor", "bobor", "bo bor", "បបរ"),
+)
+AMOK_ADAPTATION = re.compile(r"\bamok[\s-]+(?:puffs?|pies?|pizzas?|burgers?|sandwich(?:es)?)\b")
+
+
+def exact_dish_aliases(text) -> list:
+    """Return equivalent names for dishes that require evidence in a name or menu."""
+    text = normalize_text(text).replace("-", " ")
+    if adaptation := AMOK_ADAPTATION.search(text):
+        return [adaptation.group()]
+    if re.search(r"\b(?:fish amok|amok fish|amok trey)\b", text) or khmer_has("អាម៉ុកត្រី", text):
+        return ["fish amok", "amok fish", "amok trey", "អាម៉ុកត្រី"]
+    aliases = []
+    for group in EXACT_DISH_ALIASES:
+        if any(khmer_has(name, text) if KHMER_RE.search(name)
+               else re.search(r"\b" + re.escape(name) + r"\b", text) for name in group):
+            aliases.extend(group)
+    return aliases
+
+
 def dish_keys(query_text, expand=True) -> list:
     """What a menu item must contain to be the dish asked for: the question's own dish words ("kuy teav" -> "kuyteav",
     also without a plural s) and their synonyms in FOOD_CONCEPTS ("គុយទាវ"). [] when no dish is named."""
+    if expand and (aliases := exact_dish_aliases(query_text)):
+        return list(dict.fromkeys(_compact(name) for name in aliases))
     t = normalize_text(query_text)
     words = [w for w in WORD_RE.findall(t) if w not in DISH_STOP and not re.fullmatch(r"\$?\d+", w)]
     keys = []
@@ -1059,6 +1085,8 @@ def matching_dishes(items, keys, k=2, max_price=None) -> list:
             if it.get("sold_out") or not 0 < price <= max_price:
                 continue
         name = " ".join(str(it.get(f) or "") for f in ("name_en", "name_kh", "name"))
+        if ("amok" in keys or "fishamok" in keys) and AMOK_ADAPTATION.search(normalize_text(name)):
+            continue
         key = _compact(name)
         if any(k in key for k in keys):
             found.append(it)
@@ -1072,11 +1100,20 @@ def dish_menu_price(menu, keys):
                 if (price := menu_price_usd(it)) > 0), default=np.nan)
 
 
+def available_menu(items, now):
+    """Apply documented serving windows without inferring an item's hours from the venue."""
+    return [item for item in items
+            if not item.get("serving_hours")
+            or open_status({"opening_hours": item["serving_hours"]}, now) is not False]
+
+
 def expand_query(text: str) -> str:
     """Expand search text with cross-lingual food synonyms (Khmer <-> English)."""
     t = normalize_text(text)
     if not t:
         return ""
+    if aliases := exact_dish_aliases(t):
+        return f"{text} {' '.join(aliases)}"
     additions = []
     for c in FOOD_CONCEPTS:
         matched = False
@@ -1193,7 +1230,8 @@ def price_ceiling(filters):
     return math.nextafter(maximum, -math.inf) if filters.get("strict_price") else maximum
 
 
-def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=None) -> np.ndarray:
+def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=None,
+                  min_hours=MIN_CHECKABLE) -> np.ndarray:
     """Boolean mask. relevant = the rows that match the words of the question: a price, rating or opening-hours
     condition is applied only if at least MIN_CHECKABLE of those rows have the value to check. Otherwise the condition
     cannot really be checked in our data: it is not applied and its name ('price', 'rating', 'hours') is added to
@@ -1208,9 +1246,9 @@ def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=
         mask &= d["city_key"].eq(normalize_text(f["city"])).to_numpy()
     relevant = relevant & mask                    # only places in the named khan or city can tell whether a condition is checkable
 
-    def condition(name, match, known):
+    def condition(name, match, known, minimum=MIN_CHECKABLE):
         nonlocal mask
-        if (known & relevant).sum() >= MIN_CHECKABLE:      # checkable (none may pass: an honest "nothing under $3")
+        if (known & relevant).sum() >= minimum:             # checkable (none may pass: an honest "nothing under $3")
             mask &= match
         elif name not in unverified:
             unverified.append(name)
@@ -1229,7 +1267,7 @@ def apply_filters(d: pd.DataFrame, f: dict, now=None, relevant=None, unverified=
             now = now or datetime.now(TZ)
             states = [status(row, now) for row in d.itertuples(index=False)]
             condition("hours", np.array([value is True for value in states], dtype=bool),
-                      np.array([value is not None for value in states], dtype=bool))
+                      np.array([value is not None for value in states], dtype=bool), minimum=min_hours)
     return mask
 
 
@@ -1348,13 +1386,32 @@ def rerank_head(text, out, n) -> pd.DataFrame:
     return pd.concat([head.iloc[np.argsort(-np.asarray(scores), kind="stable")], out.iloc[n:]])
 
 
+def rare_food_qualifiers(text, fixed):
+    """Preserve rare qualifiers in broad food searches where a category alone is weak evidence."""
+    category = {"soup", "stew", "curry", "noodle", "noodles", "salad", "porridge"}
+    words = set(WORD_RE.findall(text)) - DISH_STOP
+    qualifiers = set()
+    if words & category:
+        substitutions = (set(WORD_RE.findall(fixed)) - words) & set(FOOD_VOCAB or ())
+        qualifiers.update(word for word in words - category if len(word) >= 4 and doc_freq(word) < 3
+                          and not any(fuzz.ratio(word, alt) >= 80 and doc_freq(alt) >= 3 for alt in substitutions))
+    for run in KHMER_RE.findall(text):
+        if run.startswith("ស៊ុប"):
+            suffix = run.removeprefix("ស៊ុប")
+            if len(suffix) >= 5 and doc_freq(suffix) < 3:
+                qualifiers.add(suffix)
+    return qualifiers
+
+
 def text_relevance(text, weight=None):
     """How well each place matches one wording of the question: (score, match mask, method, typo-fixed text, bm25,
     embedding). score = weight * embeddings + (1 - weight) * BM25 (both scaled 0..1) plus the menu floor;
     match = the places that really match (a keyword hit, close in meaning, or the named dish, see below)."""
     weight = HYBRID_WEIGHT if weight is None else weight
     fixed = fix_typos(text)
-    search_text = expand_query(fixed)                # both halves search the corrected words ("carry" -> "curry")
+    original_aliases = exact_dish_aliases(text)
+    exact_aliases = original_aliases or exact_dish_aliases(fixed)
+    search_text = expand_query(text if original_aliases else fixed)
     bm, method = bm25_scores(search_text)
     em = embedding_scores(search_text)
     bmn, emn = minmax(bm), minmax(em)
@@ -1362,23 +1419,31 @@ def text_relevance(text, weight=None):
     # relevant = a real keyword match (not just a shared word piece: Khmer n-grams match almost every place) or close
     # in meaning. Measured: "kuy teav" -> 1,026 places, "lok lak" -> 104; bubble tea (0.035) no longer counts for kuy teav
     match_mask = (bmn >= MIN_BM25_SHARE) | (em >= MIN_EMBED_SIM)
-    keys = [k for k in dish_keys(text) if k not in BROAD_DISH_WORDS]    # "rice" is on every menu
+    keys = list(dict.fromkeys(_compact(name) for name in exact_aliases)) if exact_aliases else [
+        k for k in dish_keys(text) if k not in BROAD_DISH_WORDS]    # "rice" is on every menu
     if keys:
         on_menu = df["menu_key"].map(lambda m: bool(m) and any(k in m for k in keys)).to_numpy()
-        menu_floor = weight + (1 - weight) * MIN_BM25_SHARE
-        score = score + np.where(on_menu, np.maximum(0, menu_floor - score), 0)
         # The question is a known dish ("lok lak", "kuy teav", "piza" -> pizza, "បាយសាច់ជ្រូក"): a place must name it
         # (its name, Khmer name or another spelling, in the place's text or menu). Closeness in meaning and broad
         # related words ("beef" for lok lak, "pho" for kuy teav) still rank, but alone they are not a match. QA 10 Nov:
         # "lok lak in Toul Kork" listed Carl's Jr. (0.55 close in meaning) and a coffee shop with beef on its menu;
         # "cheap kuy teav" listed 5 KOI Thé shops. A description ("spicy noodle soup") or an unknown word keeps the
         # looser test.
-        own = set(dish_keys(text)[:2] + dish_keys(fixed)[:2])            # the question's own words, squeezed
-        if own & DISH_TERMS:
+        if exact_aliases:
+            # Indexed descriptions and tags include broad cuisine terms and generated aliases.
+            name_match = df["name"].map(_compact).str.contains("|".join(map(re.escape, keys))).to_numpy()
+            menu_match = np.zeros(len(df), dtype=bool)
+            menu_match[on_menu] = df.loc[on_menu, "menu"].map(
+                lambda menu: bool(matching_dishes(menu_entries(menu), keys, k=1)))
+            on_menu = menu_match
+            match_mask = name_match | on_menu
+        elif set(dish_keys(text)[:2] + dish_keys(fixed)[:2]) & DISH_TERMS:
             strict_keys = [k for k in dict.fromkeys(dish_keys(fixed) + keys) if k not in BROAD_DISH_WORDS]
             names_it = df["doc_key"].map(lambda t: any(k in t for k in strict_keys)).to_numpy() | on_menu
             if names_it.any():
                 match_mask = names_it
+        menu_floor = weight + (1 - weight) * MIN_BM25_SHARE
+        score = score + np.where(on_menu, np.maximum(0, menu_floor - score), 0)
     return score, match_mask, method, fixed, bmn, emn
 
 
@@ -1422,6 +1487,7 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
     out["home"] = 0.0
     if not (flt.get("area") or flt.get("city") or user_loc):      # no place named: Phnom Penh first
         out["home"] = HOME_CITY_BONUS * out["city"].eq(HOME_CITY)
+    exact_aliases = exact_dish_aliases(text) or exact_dish_aliases(fixed)
     bonus = (out["rating_boost"] + out["distance"] + out["home"]).to_numpy()
     out["final"] = score + bonus
     # other wordings / HyDE (not for "near": those are sorted by distance; not for conditions alone)
@@ -1443,13 +1509,29 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
             used.append("hyde")
         # the question alone finds a few places: the wordings may add places. Finding none is left to search_with_retry,
         # which only takes a wording that names a dish we know ("zzqxw stuff" must not bring places that say "stuff")
-        if alt_match.any() and 0 < match_mask.sum() < k:
+        if not exact_aliases and alt_match.any() and 0 < match_mask.sum() < k:
             match_mask = match_mask | alt_match
+    qualifiers = rare_food_qualifiers(text, fixed) if text and not exact_aliases else set()
+    if qualifiers:
+        match_mask &= df["doc_key"].map(lambda doc: all(word in doc for word in qualifiers)).to_numpy()
+    if exact_aliases and flt.get("open_now"):
+        serving_at = now if isinstance(now, datetime) else datetime.now(TZ)
+        serving_keys = [_compact(name) for name in exact_aliases]
+        scheduled = out.index[match_mask & out["menu"].str.contains('"serving_hours"', regex=False).to_numpy()]
+        for index in scheduled:
+            items = menu_entries(out.at[index, "menu"])
+            current = available_menu(items, serving_at)
+            if matching_dishes(items, serving_keys, k=1) and not matching_dishes(current, serving_keys, k=1):
+                match_mask[out.index.get_loc(index)] = False
+            out.at[index, "menu"] = json.dumps(current, ensure_ascii=False)
     if flt.get("max_price") is not None and text:
         from .dishes import equivalent_names
-        aliases = equivalent_names(text) or equivalent_names(fixed)
-        keys = list(dict.fromkeys(dish_keys(text, expand=False) + dish_keys(fixed, expand=False)
-                                  + [_compact(name) for name in aliases]))
+        if exact_aliases:
+            keys = list(dict.fromkeys(_compact(name) for name in exact_aliases))
+        else:
+            aliases = equivalent_names(text) or equivalent_names(fixed)
+            keys = list(dict.fromkeys(dish_keys(text, expand=False) + dish_keys(fixed, expand=False)
+                                      + [_compact(name) for name in aliases]))
         generic = {"food", "foods", "place", "places", "restaurant", "restaurants", "shop", "shops", "ម្ហូប", "អាហារ"}
         if set(keys) - generic:
             # A venue price cannot substantiate the price of a specific dish.
@@ -1459,7 +1541,8 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
             out["price_usd"] = np.nan
             out.loc[has_menu, "price_usd"] = out.loc[has_menu, "menu"].map(lambda menu: dish_menu_price(menu, keys))
     unverified = []
-    keep = apply_filters(out, flt, now, match_mask, unverified)
+    # Sparse evidence can still establish whether an exact-dish branch is open.
+    keep = apply_filters(out, flt, now, match_mask, unverified, min_hours=1 if exact_aliases else MIN_CHECKABLE)
     if text:                                   # never pad with places that do not match: none left (a dish we do not
         keep &= match_mask                     # have, "martian soup", or nothing "under $3") = an honest "no match"
     fused = len(lists) > 1 and keep.any()
@@ -1500,7 +1583,8 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
     matched_count = len(out)
     out = out.head(k).reset_index(drop=True)
     out.attrs.update(budget_keys=budget_keys, matched_count=matched_count, filters=flt, method=method, query_text=text, unverified=unverified, fused=used if fused else [],
-                     reranked=reranked, n_match=int(match_mask.sum()) if text else None)
+                     reranked=reranked, n_match=int(match_mask.sum()) if text else None,
+                     require_dish_evidence=bool(exact_aliases or qualifiers))
     return out
 
 
@@ -1523,6 +1607,8 @@ def search_with_retry(query, k=TOP_K, user_loc=None, variants=None, hyde=None, n
         return out
     flt = dict(out.attrs.get("filters", {}))
     if not out.attrs.get("n_match"):                     # 1. the words found nothing: another wording
+        if out.attrs.get("require_dish_evidence"):
+            return out
         for v in variants or []:
             v_text = parse_query_filters(str(v))[0]
             if not v_text or v_text == out.attrs["query_text"] or not set(dish_keys(v_text)[:3]) & DISH_TERMS:

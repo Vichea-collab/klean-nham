@@ -1,4 +1,4 @@
-"""Fill missing Phnom Penh menus and add source opening-hours schedules.
+"""Fill missing Phnom Penh menus, branch locations, and source opening-hours schedules.
 
 Pass a Phnom Penh Overpass JSON export with --osm. The Foodpanda scraper's local
 cache is read as a snapshot. Preview to --out, or use --apply after reviewing
@@ -29,6 +29,10 @@ DAYS = {day[:2].lower(): day[:2] for day in ("Monday", "Tuesday", "Wednesday", "
 WEEKDAYS = tuple(DAYS.values())
 CLOCK = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d|24:00")
 MATCH_DISTANCE_M = 60
+# The preprocessing notebook uses these bounds to flag place coordinates for review.
+PHNOM_PENH_BOUNDS = (11.40, 11.75, 104.75, 105.05)
+KHAN_IN_ADDRESS = re.compile(r"\bkhan\s+([^,;/]+)", re.IGNORECASE)
+CITY_SUFFIX = re.compile(r"\s+(?:phnom\s+penh|cambodia)\b.*", re.IGNORECASE)
 
 
 def foodpanda_hours(specs) -> str:
@@ -65,6 +69,13 @@ def foodpanda_sources():
                 continue  # The scraper may still be appending the last line.
             if raw.get("gone") or not raw.get("id") or canonical_place(raw.get("city") or "")[1] != "Phnom Penh":
                 continue
+            lat, lng = raw.get("lat"), raw.get("lng")
+            south, north, west, east = PHNOM_PENH_BOUNDS
+            if isinstance(lat, (float, int)) and isinstance(lng, (float, int)):
+                if not (south <= lat <= north and west <= lng <= east):
+                    continue
+            else:
+                lat = lng = None
             url = raw.get("url") or ""
             parsed = urlsplit(url)
             if (parsed.scheme != "https" or parsed.hostname != "www.foodpanda.com.kh"
@@ -73,9 +84,13 @@ def foodpanda_sources():
             items = [{"name_en": item["name"], "description": item.get("description", ""),
                       "price_usd": item.get("price_usd"), "category": item.get("category", "")}
                      for item in raw.get("menu") or [] if item.get("name") and not item.get("sold_out")]
+            areas = {canonical_place(CITY_SUFFIX.sub("", name).strip()) for name in
+                     KHAN_IN_ADDRESS.findall(str(raw.get("address") or ""))}
+            districts = {area for area, city in areas if city == "Phnom Penh" and area != city}
             records[raw["id"]] = dict(id=raw["id"], url=url, names=name_keys(raw.get("name")),
-                                      lat=raw.get("lat"), lng=raw.get("lng"), menu=items,
-                                      menu_url=url if items else "", hours=foodpanda_hours(raw.get("hours")))
+                                      lat=lat, lng=lng, menu=items,
+                                      menu_url=url if items else "", hours=foodpanda_hours(raw.get("hours")),
+                                      district=next(iter(districts)) if len(districts) == 1 else "")
     return list(records.values())
 
 
@@ -133,6 +148,14 @@ def match_sources(rows, records):
 
 def enrich(rows, records, menu_source):
     for row, record in match_sources(rows, records):
+        lat, lng = record["lat"], record["lng"]
+        if (menu_source == "foodpanda" and row["id"] == record["id"]
+                and row["source_url"].rstrip("/") == record["url"].rstrip("/")
+                and lat is not None and lng is not None):
+            if not row["lat"] and not row["lng"]:
+                row["lat"], row["lng"] = str(lat), str(lng)
+            if row["area"] == "Phnom Penh" and record["district"]:
+                row["area"] = record["district"]
         if not row["menu"] and record["menu"]:
             row["menu"] = json.dumps(record["menu"], ensure_ascii=False)
             row["menu_source"] = menu_source
@@ -160,7 +183,8 @@ def counts(rows):
         return all(pd.notna(pd.to_numeric(row[column], errors="coerce")) for column in ("open_hour", "close_hour"))
 
     return (sum(bool(r["menu"]) for r in rows), sum(count_hours(r) for r in rows),
-            sum(bool(r["opening_hours"]) for r in rows))
+            sum(bool(r["opening_hours"]) for r in rows), sum(bool(r["lat"] and r["lng"]) for r in rows),
+            sum(canonical_place(r["area"])[0] != "Phnom Penh" for r in rows))
 
 
 def main():
@@ -177,7 +201,7 @@ def main():
             frame[column] = ""
     rows = frame.to_dict("records")
     places = [r for r in rows if canonical_place(r["area"])[1] == "Phnom Penh" and "pandasend" not in r["source_url"].lower()]
-    print(f"Places with menus / hours / full schedules before: {counts(places)}")
+    print(f"Places with menus / hours / full schedules / coordinates / district before: {counts(places)}")
     enrich(places, foodpanda_sources(), "foodpanda")
     print(f"After Foodpanda: {counts(places)}")
     enrich(places, osm_sources(args.osm), "openstreetmap")

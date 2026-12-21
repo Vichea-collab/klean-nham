@@ -30,3 +30,6 @@ models/archive/notebook_run/
 
 # documents, reports and slides (local only)
 docs/
+
+# notes for AI coding agents (local only)
+AGENTS.md

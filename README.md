@@ -7,7 +7,7 @@ English or Khmer, or send a photo of a dish, and get places to eat in Phnom Penh
 |---|---|---|
 | **Question** | Which places answer this question? | What dish is in this photo? |
 | **Methods** | BM25, TF-IDF, Boolean, embeddings, hybrid ranking, reranking, RAG | small CNN, EfficientNet-B0 (transfer learning), CLIP zero-shot, K-fold, K-Means |
-| **Data** | 14,441 places (names, menus, areas, hours) | Food-101 + photos of 33 Khmer dishes (134 dishes) |
+| **Data** | 14,203 places (names, menus, areas, hours) | Food-101 + photos of 33 Khmer dishes (134 dishes) |
 | **Main notebook** | `notebook/rag_chatbot.ipynb` | `notebook/food_classification.ipynb` |
 | **Details** | [Part 1](#part-1-information-retrieval) | [Part 2](#part-2-machine-learning) |
 
@@ -32,7 +32,7 @@ Available as a website, a Telegram Mini App and a Telegram bot, plus a "How it w
 
 ## Part 1: Information Retrieval
 
-1. **Collect and clean** (`notebook/data_preprocessing.ipynb`): places from several sources -> `data/restaurants.csv`.
+1. **Collect and clean**: [Web scraping](notebook/web_scraping.ipynb) shows how the project collects listings and previews the saved source files. [Data preprocessing](notebook/data_preprocessing.ipynb) walks through cleaning and merging open data. The [collection scripts](scripts/README.md) build the app's `data/restaurants.csv`.
 2. **Retrieve**: typo correction and English ↔ Khmer dish words, then BM25 + multilingual embeddings (ChromaDB) mixed
    into one score, with filters (price, area, open now, near me). TF-IDF and Boolean search are there to compare.
 3. **Rerank** (optional): a cross-encoder re-orders the best places.
@@ -42,22 +42,23 @@ Available as a website, a Telegram Mini App and a Telegram bot, plus a "How it w
 A dish's name alone ("kuy teav", "គុយទាវ") or "what is amok?" says what the dish is; places come once the user asks
 where to eat it ("where can I eat kuy teav?", "kuy teav near me").
 
-**Retrieval results**, nDCG@5 (`results/eval_results.csv`, 160 questions labelled by word rules;
-`results/eval_results_llm.csv`, 79 questions labelled by an AI model as a second opinion):
+**Retrieval results** on 20 December 2026 use 14,203 searchable places and 160 rule-labelled queries. The top five from every tested method went into the refreshed pool.
 
-| Method | Word-rule labels | AI labels |
-|---|---:|---:|
-| TF-IDF | 0.640 | |
-| BM25 + fuzzy | 0.817 | 0.587 |
-| Embeddings only | 0.493 | 0.498 |
-| Hybrid | 0.876 | 0.738 |
-| **Hybrid + reranker** | **0.924** | **0.809** |
+| Method | P@5 | nDCG@5 | 95% nDCG interval |
+|---|---:|---:|---:|
+| TF-IDF | 0.78 | 0.797 | 0.744-0.850 |
+| TF-IDF + Cosine | 0.699 | 0.711 | 0.648-0.771 |
+| BM25 + fuzzy | 0.807 | 0.828 | 0.775-0.873 |
+| Embeddings | 0.485 | 0.493 | 0.427-0.558 |
+| Hybrid (no filters) | 0.784 | 0.804 | 0.753-0.853 |
+| Hybrid | 0.896 | 0.914 | 0.879-0.946 |
+| Hybrid + reranker | 0.915 | 0.940 | 0.907-0.967 |
 
-The word-rule labels were judged again on the current data. The AI labels were not, so that column reads low:
-61 of the 386 places in the reranker's top 5 were never judged by the AI and count as wrong.
+The 18 December rule-labelled run reported 0.924 nDCG@5 for hybrid with reranking. The current run uses an updated corpus and a refreshed judgment pool. The separately saved 79-query AI-labelled comparison is also from 18 December.
 
-**Answer results** (`results/eval_generation_summary.csv`, 200 answers graded by an AI judge, mostly Gemini 3.1 Flash
-Lite): faithfulness 0.94 (share of claims the place data supports), relevance 0.72 (scaled 0 to 1).
+All 42 pilot and 24 separate validation queries parsed their requested filters. The strict search returned zero results on all four expected-empty pilot queries and all five expected-empty validation queries. Independent relevance scores are pending both reviewers' judgments. [Validation files](latest/ir/holdout)
+
+The 20 December answer sample covers 24 searches and six follow-ups and scored **0.949 faithfulness** and **0.900 relevance** on a 0–1 scale with model judges. The older 200-answer sample was graded on 30 November and reported 0.940 faithfulness and 0.724 relevance. The query mixes differ. [Answer evaluation](latest/ir/generation/eval_generation_summary.csv)
 
 **AI models:** `LLM_MODELS` in `.env` lists the models users can choose from (first = default), e.g.
 `gemini:gemini-3.5-flash-lite,gemini:gemini-3.6-flash`. If the chosen one is busy, the next one answers.
@@ -75,7 +76,7 @@ Users can also pick it in the model menu (web) or with `/model` (Telegram). Deci
 or new search) always uses the default model when it is available; the chosen model writes the answer.
 
 **Better ranking (optional):** a cross-encoder re-orders the 10 best places for each question
-(nDCG@5 0.876 → 0.924 on the word-rule labels; `docs/reports/embedding-experiments.md` has the first measurement). It is off by default; set
+(nDCG@5 0.914 → 0.94 in the current rule-labelled evaluation). It is off by default; set
 `RERANK_MODEL=BAAI/bge-reranker-v2-m3` in `.env` (2.2 GB download once, about 0.2 s more per search, not used for "near me").
 
 **Search again when nothing is found (always on):** if the conditions leave no place ("amok open now" at 3 am, "sushi
@@ -91,20 +92,18 @@ label set (see `docs/reports/embedding-experiments.md`), so they are off. To try
 
 **RAG level:** `docs/reports/rag-level.md` says which RAG techniques the app uses, how each is measured, and what is left.
 
-### Run the retrieval evaluation
+### Reproduce the IR evaluation
+
+The release groups the retrieval results, judgments, ranked IDs, frozen landmarks and hashes in
+[`latest/ir/retrieval`](latest/ir/retrieval). Run each evaluation into a fresh directory.
 
 ```bash
-venv/bin/python scripts/eval/eval_run.py --rerank BAAI/bge-reranker-v2-m3 --fusion   # retrieval: P@5, Recall@5, MRR, nDCG@5
-venv/bin/python scripts/eval/eval_run.py --queries data/eval/queries_llm.csv --tag llm --rerank BAAI/bge-reranker-v2-m3 --fusion
-venv/bin/python scripts/eval/eval_generation.py                                      # answers: faithfulness + relevance
+venv/bin/python scripts/eval/refresh_retrieval.py --landmarks latest/ir/retrieval/landmarks.json --out results/retrieval_check
+venv/bin/python scripts/eval/eval_ir_pilot.py --queries data/eval/ir_holdout_queries.csv --out results/holdout_check --rerank BAAI/bge-reranker-v2-m3
+venv/bin/python scripts/eval/eval_generation.py --queries latest/ir/generation/queries.csv --followups 6 --check-at 2026-12-20T19:00:00+07:00 --out results/generation_check
 ```
 
-`eval_run.py` scores 160 questions (`data/eval/queries.csv`, word-rule labels) or 79 (`queries_llm.csv`, labels by an AI
-model) for each method, with 95% bootstrap intervals, into `results/eval_results*.csv`. `--fusion` adds multi-query,
-HyDE and the full live search; the AI's wordings are saved in `data/eval/expansions.json`, so re-runs need no AI.
-`eval_generation.py` grades the AI's answers with an AI judge, a stronger model when one is available (the RAGAS idea): each factual claim is
-checked against the place data the bot was given (faithfulness) and the answer is rated for how well it answers the
-question (relevance), for the 160 search answers and 40 follow-up answers, into `results/eval_generation*.csv`.
+Use [`latest/ir/holdout/annotators`](latest/ir/holdout/annotators) for the two independent review sheets. The scoring tool keeps incomplete and disputed queries visible.
 
 ## Part 2: Machine Learning
 
@@ -160,7 +159,9 @@ Upload a photo to identify a dish, then ask for its recipe, cooking time, ingred
 ## How the code fits together
 
 ```
-[ notebook/data_preprocessing.ipynb ]  collect and clean the places  ->  data/restaurants.csv
+[ notebook/web_scraping.ipynb ]        parse listings and inspect data/scraped/
+[ notebook/data_preprocessing.ipynb ]  clean open-data sources -> data/raw/restaurants_open_data.csv
+[ scripts/collect/ and scripts/clean/ ] build the app's data/restaurants.csv
 [ notebook/food_classification.ipynb ] train and test the photo models ->  models/
             │
             ▼
@@ -176,7 +177,8 @@ Upload a photo to identify a dish, then ask for its recipe, cooking time, ingred
 food-search/
 ├── notebook/
 │   ├── rag_chatbot.ipynb          tests and evaluates the app's code (imports backend/food_search)
-│   ├── data_preprocessing.ipynb   step 1: collect and clean the data into data/restaurants.csv
+│   ├── web_scraping.ipynb         web scraping examples and saved source files
+│   ├── data_preprocessing.ipynb   collect and clean the open-data sources
 │   └── food_classification.ipynb  ML: Food-101 photo classifier (CNN vs EfficientNet-B0 vs CLIP zero-shot) -> models/
 │
 ├── backend/                   the app's code (edited directly)

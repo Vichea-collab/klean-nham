@@ -102,14 +102,21 @@ def ask(prompt, model_ids, json_mode=False):
 
 
 def judge(question, places, answer, judge_ids) -> dict:
-    text, judge_id = ask(JUDGE_PROMPT.format(question=question, places=places, answer=answer), judge_ids, json_mode=True)
-    if text is None:
-        return {}
-    try:
-        v = json.loads(text[text.find("{"):text.rfind("}") + 1])
-    except ValueError:
-        return {}
-    return score_verdict(v, judge_id)
+    prompt = JUDGE_PROMPT.format(question=question, places=places, answer=answer)
+    remaining = list(judge_ids)
+    while remaining:
+        text, judge_id = ask(prompt, remaining, json_mode=True)
+        if text is None:
+            break
+        try:
+            parsed = json.loads(text[text.find("{"):text.rfind("}") + 1])
+            verdict = score_verdict(parsed, judge_id)
+            if verdict:
+                return verdict
+        except ValueError:
+            pass
+        remaining.remove(judge_id)
+    return {}
 
 
 def score_verdict(v, judge_id):
@@ -135,6 +142,7 @@ def prompt_places(prompt) -> str:
 
 
 def main():
+    global CACHE
     ap = argparse.ArgumentParser()
     ap.add_argument("--queries", default=str(ROOT / "data/eval/queries.csv"))
     ap.add_argument("--limit", type=int, default=0, help="only the first N search questions")
@@ -145,7 +153,19 @@ def main():
     ap.add_argument("--workers", type=int, choices=range(1, 9), default=1,
                     help="concurrent independent evaluation cases (default 1)")
     ap.add_argument("--answers-only", action="store_true", help="save answers and evidence for later grading")
+    ap.add_argument("--out", type=Path, default=ROOT / "results", help="directory for the evaluation and resumable cache")
+    ap.add_argument("--check-at", help="fixed ISO timestamp for questions about opening hours")
     args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    CACHE = args.out / CACHE.name
+    if args.check_at:
+        from datetime import datetime
+        check_at = datetime.fromisoformat(args.check_at)
+        if check_at.tzinfo is None:
+            ap.error("--check-at requires a timezone offset")
+        check_at = check_at.astimezone(S.TZ)
+    else:
+        check_at = None
     S.init()
     model = args.model or L.DEFAULT_MODEL_ID
     judges = [j.strip() for j in args.judge.split(",") if j.strip()]
@@ -158,14 +178,14 @@ def main():
     expansions = json.loads(exp_path.read_text()) if exp_path.exists() else {}
     cache, rows, follow_left = load_cache(), [], args.followups
     geo = {}
-    hour_now = L._hour_now()
+    hour_now = check_at or L._hour_now()
     cases = []
     for question, lang in zip(q["query"], q["lang"]):
         near = S.parse_query_filters(question)[1].get("near")
         if near and near != "me" and near not in geo:
             geo[near] = S.geocode_place(near)
         exp = (expansions.get(question) or {}) if (L.RAG_FUSION or L.RAG_HYDE) else {}
-        top = S.search_with_retry(question, S.TOP_K, geo.get(near), exp.get("variants"), exp.get("hyde"))
+        top = S.search_with_retry(question, S.TOP_K, geo.get(near), exp.get("variants"), exp.get("hyde"), now=check_at)
         cases.append((question, lang, top, ""))
         if follow_left and len(top) >= 3:
             msg = FOLLOWUPS[lang][follow_left % len(FOLLOWUPS[lang])]
@@ -180,7 +200,10 @@ def main():
         if msg:
             places = "\n".join(L.place_facts(n, r, hour_now) for n, (_, r) in enumerate(top.iterrows(), 1))
         # Resume only when the model, evidence and grading instructions still match.
-        version = hashlib.sha256(json.dumps([prompt, places, model, DEFAULT_JUDGES.split(","), JUDGE_PROMPT],
+        version_inputs = [prompt, places, model, DEFAULT_JUDGES.split(","), JUDGE_PROMPT]
+        if msg:
+            version_inputs.extend([L.NO_DATA_TIPS, L.mentioned_places(msg, top)])
+        version = hashlib.sha256(json.dumps(version_inputs,
                                              ensure_ascii=False).encode()).hexdigest()
         key = f"{kind}|{question}|{msg}|{version}"
         row = cache.get(key)
@@ -189,7 +212,7 @@ def main():
                 shown = "; ".join(f"{n}. {r.name}" for n, r in enumerate(top.itertuples(), 1))
                 history = [{"role": "user", "text": question},
                            {"role": "assistant", "text": f"{L.search_lead(top, lang)} Places shown: {shown}"}]
-                out = L.answer_followup(msg, history, top, None, model)
+                out = L.answer_followup(msg, history, top, L.mentioned_places(msg, top), model, now=hour_now)
                 answer, provider = out["text"], out["provider"]
                 used = out["model"] or provider
             elif len(top):
@@ -227,21 +250,21 @@ def main():
     if args.answers_only:
         if len(rows) < len(cases):
             sys.exit(f"Only prepared {len(rows)} of {len(cases)} answers")
-        snapshot = ROOT / "results/eval_generation_answers.jsonl"
+        snapshot = args.out / "eval_generation_answers.jsonl"
         with snapshot.open("w", encoding="utf-8") as stream:
             for row in rows:
                 stream.write(json.dumps(row, ensure_ascii=False) + "\n")
         return
     if not rows:
         sys.exit("nothing graded (the models were busy): run it again later, finished answers are kept")
-    write_report(rows)
+    write_report(rows, output_dir=args.out)
     if len(rows) != len(cases):
         sys.exit(f"Evaluation incomplete: {len(rows)}/{len(cases)} graded. Re-run to resume.")
 
 
-def write_report(rows, suffix=""):
+def write_report(rows, suffix="", output_dir=ROOT / "results"):
     per = pd.DataFrame(rows)
-    per.drop(columns=["key", "places"], errors="ignore").to_csv(ROOT / f"results/eval_generation{suffix}.csv", index=False)
+    per.drop(columns=["key", "places"], errors="ignore").to_csv(output_dir / f"eval_generation{suffix}.csv", index=False)
     rng = np.random.default_rng(0)
     summary = {}
     groups = [("all", per)] + [(k, g) for k, g in per.groupby("kind")] + \
@@ -260,7 +283,7 @@ def write_report(rows, suffix=""):
         res["unsupported claims"] = int((g["claims"] - g["supported"]).sum())
         summary[name] = res
     table = pd.DataFrame(summary).T
-    table.to_csv(ROOT / f"results/eval_generation_summary{suffix}.csv")
+    table.to_csv(output_dir / f"eval_generation_summary{suffix}.csv")
     print("\n" + table.to_string())
     bad = per[per["faithfulness"] < 1]
     if len(bad):

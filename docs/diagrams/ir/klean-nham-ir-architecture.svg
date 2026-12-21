@@ -162,8 +162,8 @@ text { font-family: Inter, "DejaVu Sans", Arial, sans-serif; fill: #172c41; }
 <rect x="427" y="1019" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <use href="#mark-python" xlink:href="#mark-python" transform="translate(444.5 1038.5) scale(0.28)"/>
 <text x="489" y="1048" class="node">Ranking metrics</text>
-<text x="489" y="1069" class="detail">Precision@5, Recall@5,</text>
-<text x="489" y="1086" class="detail">MRR and nDCG@5</text>
+<text x="489" y="1069" class="detail">P@5, Recall@5, F1@5,</text>
+<text x="489" y="1086" class="detail">MAP@5, MRR, nDCG@5</text>
 <rect x="735" y="1019" width="270" height="85" rx="10" fill="none" stroke="#89b2af"/>
 <use href="#mark-gemini" xlink:href="#mark-gemini" transform="translate(745 1042.5) scale(0.2)"/><use href="#mark-ollama" xlink:href="#mark-ollama" transform="translate(768 1042.5) scale(0.2)"/>
 <text x="797" y="1048" class="node">Answer quality</text>
