@@ -58,6 +58,7 @@ export interface ChatRequest {
   query: string;
   location?: Coords | null;
   no_location?: boolean;
+  near_place?: string;
   model?: string | null;
   /** the conversation (the server keeps no state): recent messages, places shown last, the last search */
   history?: Turn[];

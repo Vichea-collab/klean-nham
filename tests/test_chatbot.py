@@ -168,6 +168,49 @@ class TestDishSearch:
                                              "foodchow", "yellowpages", "canby", "wownow", "wikidata"}, kinds
 
 
+class TestMenuDescriptions:
+    """Menu listings and follow-ups about a product."""
+
+    def test_copied_menu_line_gets_the_product_description(self, conversation):
+        menu, reply = conversation(["The Pizza Company (ភីហ្សាខមភើនី) show me menu",
+                                    "Super Supreme Pizza (Pan) — $9.90 what is this"], **NO_AI)
+        item = next(item for place in menu["results"] for item in place["menu"]
+                    if item["name"] == "Super Supreme Pizza (Pan)")
+        assert "pepperoni" in item["description"] and "mozzarella" in item["description"]
+        assert reply["kind"] == "followup" and reply["provider"] == "facts" and not reply["results"]
+        assert item["description"] in reply["answer"]
+
+    def test_menu_followup_lists_the_stored_descriptions(self, chat):
+        reply = chat("menu of number 1", context_ids=["osm-n2982762055"], **NO_AI)
+        assert reply["kind"] == "followup"
+        assert "Super Supreme Pizza (Pan) — $9.90 — Topped with ham, pepperoni" in reply["answer"]
+
+    def test_cheapest_compares_the_products_from_the_search(self, chat):
+        reply = chat("Which one is the cheapest?", last_query="mango dragonfruit",
+                     context_ids=["fp-tom1", "fp-pb26"], **NO_AI)
+        assert reply["kind"] == "followup" and reply["provider"] == "facts"
+        assert "Mango Dragonfruit" in reply["answer"] and "$3.95" in reply["answer"]
+        assert "$3.80" not in reply["answer"]
+
+    def test_same_name_with_a_copied_price_resolves_the_matching_product(self, monkeypatch, chat):
+        import pandas as pd
+        from food_search import api
+
+        rows = pd.DataFrame([
+            {"name": "First café", "menu": json.dumps([{"name_en": "Iced tea", "name_kh": "តែទឹកកក",
+                                                        "price_usd": 2, "description": "Green tea with lemon."}])},
+            {"name": "Second café", "menu": json.dumps([{"name": "Iced tea", "price_usd": 3}])},
+        ])
+        monkeypatch.setattr(api, "get_rows", lambda ids: rows)
+        reply = chat("Iced tea — $3.00 what is this", context_ids=["first", "second"], **NO_AI)
+        assert reply["kind"] == "followup" and "no description" in reply["answer"]
+        assert "lemon" not in reply["answer"]
+        en = chat("What are the ingredients in the iced tea?", context_ids=["first"], **NO_AI)
+        assert en["kind"] == "followup" and "Green tea with lemon." in en["answer"]
+        kh = chat("តែទឹកកកជាអ្វី?", context_ids=["first", "second"], **NO_AI)
+        assert kh["lang"] == "kh" and "Green tea with lemon." in kh["answer"]
+
+
 class TestDishQuestions:
     """4b. Questions about a dish itself (EN/KH)"""
 
@@ -325,6 +368,29 @@ class TestLocation:
 
     def test_near_me_without_location_asks(self, chat):
         assert chat("coffee near me")["need_location"] is True
+
+    @pytest.mark.parametrize("query", ["which one is near me", "near me", "which one is closest?"])
+    def test_near_me_followup_resumes_against_shown_places(self, chat, query):
+        context = {"context_ids": ["fp-tom1", "fp-pb26"], "last_query": "mango dragonfruit", **NO_AI}
+        ask = chat(query, **context)
+        assert ask["kind"] == "followup" and ask["need_location"] is True
+        skipped = chat(query, no_location=True, **context)
+        assert not skipped.get("need_location") and "Share your location" in skipped["answer"]
+        reply = chat(query, location={"lat": 11.561, "lng": 104.933}, **context)
+        assert reply["kind"] == "followup" and reply["provider"] == "facts"
+        assert "2. Starbucks Samdach Sothearos" in reply["answer"] and "straight line" in reply["answer"]
+
+    def test_followup_uses_the_landmark_selected_in_the_location_sheet(self, chat, monkeypatch):
+        from food_search import api
+
+        monkeypatch.setattr(api, "geocode_place", lambda name, city: (11.535, 104.973) if name == "Veal Sbov" else None)
+        reply = chat("which one is near me", near_place="Veal Sbov", context_ids=["fp-tom1", "fp-pb26"], **NO_AI)
+        assert reply["kind"] == "followup" and "1. Starbucks Veal Sbov" in reply["answer"]
+        assert "from Veal Sbov" in reply["answer"]
+
+    def test_bare_near_me_searches_when_no_places_have_been_shown(self, chat):
+        reply = chat("near me", no_location=True, direct=True, **NO_AI)
+        assert reply["kind"] == "search" and reply["results"]
 
     def test_near_me_with_location_sorts_by_distance(self, chat):
         from urllib.parse import parse_qs, urlsplit

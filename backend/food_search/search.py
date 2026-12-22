@@ -996,8 +996,9 @@ FILTER_PHRASES = [  # (regex, filter name, value)
 ]
 
 
-NEAR_ME_RE = re.compile(r"\b(?:near[\s.,]*me|nearby|near\s+here|around\s+me|around\s+here|close\s+to\s+me|closest|nearest)\b"
-                        r"|ជិតខ្ញុំ|នៅជិតខ្ញុំ|ក្បែរខ្ញុំ|ជុំវិញខ្ញុំ|ជិតៗ")
+USER_LOCATION_RE = re.compile(r"\b(?:near[\s.,]*me|nearby|near\s+here|around\s+me|around\s+here|close\s+to\s+me)\b"
+                              r"|ជិតខ្ញុំ|នៅជិតខ្ញុំ|ក្បែរខ្ញុំ|ជុំវិញខ្ញុំ|ជិតៗ", re.I)
+NEAR_ME_RE = re.compile(USER_LOCATION_RE.pattern + r"|\b(?:closest|nearest)\b", re.I)
 
 SPATIAL_PREFIXES = r"(?:នៅម្ដុំ|នៅម្តុំ|ម្ដុំ|ម្តុំ|នៅក្បែរ|ក្បែរ|នៅជិត|ជិត|នៅ|ឯ|in|around|at|near)\s*"
 
@@ -1525,6 +1526,7 @@ def hybrid_search(query, k=TOP_K, user_loc=None, weight=None, filters=None,
         score, match_mask, method, fixed, bmn, emn = text_relevance(text, weight)
     else:                                    # query was only conditions, e.g. "open now"
         score, match_mask, method = np.zeros(len(df)), np.ones(len(df), dtype=bool), "filters-only"
+        fixed = text
         bmn = emn = np.zeros(len(df))
     out["bm25"], out["embed"] = bmn, emn
     out["rating_boost"] = RATING_BOOST * out["rating"].fillna(0) / 5

@@ -45,9 +45,9 @@ from .config import ENABLE_DEMO, FRONTEND_DIST, HYBRID_WEIGHT, MAX_PHOTO_MB, MAX
 from .hours import has_hours, hours_rule, open_status, parse_schedule
 from .llm import (followup_origin, CONTEXT_PLACES, delivery_platforms, DEFAULT_MODEL_ID, HISTORY_TURNS, MODELS, MODELS_BY_ID, NO_LLM, no_match,
                   answer_followup, asked_fields, build_prompt, chat_reply, generate_answer, plan_turn, safe_error, search_answer,
-                  unverified_note, is_more_request, expand_search, retry_note,
+                  unverified_note, is_more_request, expand_search, menu_description, menu_item_answer, retry_note,
                   valid_model_id)
-from .search import (bm25_search, boolean_search, detect_lang, dish_keys, embedding_search, geocode_place, get_rows,
+from .search import (USER_LOCATION_RE, bm25_search, boolean_search, detect_lang, dish_keys, embedding_search, geocode_place, get_rows,
                      haversine_km, hybrid_search, matching_dishes, parse_query_filters,
                      search_with_retry, tfidf_cosine_search, tfidf_search, PLACE_NAMES_KH)
 
@@ -227,7 +227,7 @@ def place_json(r, lang, hour_now) -> dict:
                         "name": name_dish,
                         "name_en": it.get("name_en") or it.get("name", ""),
                         "name_kh": it.get("name_kh", ""),
-                        "description": it.get("description", ""),
+                        "description": menu_description(it),
                         "category": it.get("category", ""),
                         "price_usd": num(search.menu_price_usd(it)) or 0,
                         "price_khr": int(it.get("price_khr") or 0),
@@ -391,6 +391,7 @@ class ChatRequest(BaseModel):
                        examples=["kuy teav open now", "coffee near CADT", "ម្ហូបខ្មែរ បើកឥឡូវ"])
     location: Location | None = Field(None, description="The user's position, only needed for 'near me'.")
     no_location: bool = Field(False, description="The user declined to share a location: answer 'near me' without distances.")
+    near_place: str | None = Field(None, max_length=60, description="Landmark selected for a distance follow-up.")
     model: str | None = Field(None, max_length=100, description="A model id from /api/config, or 'none' for results only. "
                                                               "Unknown ids are ignored (the default model answers).")
     # the conversation: the server keeps no state, the client sends what it showed
@@ -501,6 +502,10 @@ async def answer_chat(body: ChatRequest, request: Request):
     focus = body.dish_id if body.dish_id in dishes.DISHES else None
     if is_more_request(query):                   # "more", "continue", "next": the next places of the last list
         return await asyncio.to_thread(more_reply, body, query, lang, user_loc)
+    places = get_rows(body.context_ids[:CONTEXT_PLACES]) if body.context_ids and not body.direct else None
+    if item_answer := menu_item_answer(query, places, lang):
+        return {"kind": "followup", "query": query, "lang": lang, "answer": item_answer, "provider": "facts",
+                "model": None, "model_label": None, "shape": "direct", "results": [], "filters": {}}
     named = dishes.find_dish(query)
     kind = dishes.recipe_intent(query, has_dish=bool(named or focus))
     if kind:                                     # "how do I make it?", "how long does pad thai take?": the recipe
@@ -520,22 +525,6 @@ async def answer_chat(body: ChatRequest, request: Request):
     query = dishes.resolve_reference(query, focus)   # "where can I eat it?" after a photo of pizza -> "... pizza?"
     search_query, rewritten = query, False
     if not body.direct:
-        places = get_rows(body.context_ids[:CONTEXT_PLACES]) if body.context_ids else None
-        landmark = followup_origin(query) if places is not None and len(places) else None
-        spot = await asyncio.to_thread(geocode_place, landmark) if landmark else None
-        if spot:                                                 # "which one is closest to Independence Monument?"
-            places = places.assign(distance_km=haversine_km(spot[0], spot[1], places["lat"], places["lng"]))
-            places.attrs["origin"] = landmark
-        elif places is not None and len(places) and user_loc:
-            places = places.assign(distance_km=haversine_km(user_loc[0], user_loc[1], places["lat"], places["lng"]))
-        elif places is not None and len(places) and body.last_query:      # "kuy teav near CADT", then "how far is 2?"
-            near_flt = parse_query_filters(body.last_query)[1]
-            if near_flt.get("near") and near_flt["near"] != "me":
-                spot = await asyncio.to_thread(geocode_place, near_flt["near"], near_flt.get("city"))
-                if spot:
-                    places = places.assign(distance_km=haversine_km(spot[0], spot[1], places["lat"], places["lng"]))
-                    i = body.last_query.lower().rfind(near_flt["near"].lower())
-                    places.attrs["origin"] = body.last_query[i:i + len(near_flt["near"])] if i >= 0 else near_flt["near"]
         plan = await asyncio.to_thread(plan_turn, query, history, places, model, body.last_query)
         if plan["action"] == "chat":
             out = await asyncio.to_thread(chat_reply, query, history, model)
@@ -543,13 +532,34 @@ async def answer_chat(body: ChatRequest, request: Request):
                     "model": out["model"], "model_label": out["label"], "results": [], "filters": {},
                     "suggestions": next_questions("chat", query, lang)}
         if plan["action"] == "followup" and places is not None and len(places):    # about the shown places: no search
-            out = await asyncio.to_thread(answer_followup, query, history, places, plan["places"], model)
+            last_filters = parse_query_filters(body.last_query or "")[1]
+            if "distance" in asked_fields(query):
+                landmark = body.near_place or followup_origin(query)
+                city = None
+                if not (landmark or user_loc or USER_LOCATION_RE.search(query)) and last_filters.get("near") not in (None, "me"):
+                    landmark = as_typed(body.last_query, last_filters["near"])
+                    city = last_filters.get("city")
+                spot = await asyncio.to_thread(geocode_place, landmark, city) if landmark else user_loc
+                if spot:
+                    places = places.assign(distance_km=haversine_km(spot[0], spot[1], places["lat"], places["lng"]))
+                    places.attrs["distance_origin_known"] = True
+                    if landmark:
+                        places.attrs["origin"] = landmark
+                elif landmark:
+                    text = (f"I couldn't find {landmark} on the map. Try another landmark or share your location."
+                            if lang == "en" else f"ខ្ញុំរក {landmark} មិនឃើញលើផែនទីទេ។ សូមសាកល្បងទីតាំងផ្សេង ឬចែករំលែកទីតាំងរបស់អ្នក។")
+                    return {"kind": "followup", "query": query, "lang": lang, "answer": text, "provider": "facts",
+                            "shape": "direct", "results": [], "filters": {}}
+                elif not body.no_location:
+                    return {"kind": "followup", "query": query, "lang": lang, "need_location": True}
+            out = await asyncio.to_thread(answer_followup, query, history, places, plan["places"], model,
+                                          last_query=body.last_query)
             picked = places.iloc[[n - 1 for n in out["numbers"]]]
             return {"kind": "followup", "query": query, "lang": lang, "answer": out["text"], "provider": out["provider"],
                     "model": out["model"], "model_label": out["label"], "numbers": out["numbers"], "shape": out["shape"],
                     # an answer built from the data already says it: cards under it would repeat it
                     "results": places_json(picked, lang) if out["provider"] != "facts" else [], "filters": {},
-                    "suggestions": next_questions("followup", query, lang, places, parse_query_filters(body.last_query or "")[1])}
+                    "suggestions": next_questions("followup", query, lang, places, last_filters)}
         search_query = plan["query"] or query
         rewritten = search_query.strip().lower() != query.strip().lower()
     if parse_query_filters(search_query)[1].get("near") == "me" and not user_loc and not body.no_location:

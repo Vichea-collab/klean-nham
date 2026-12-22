@@ -22,6 +22,7 @@ export interface MenuItem {
   name: string;
   name_en?: string;
   name_kh?: string;
+  description?: string;
   price_usd: number;
   price_khr?: number;
 }

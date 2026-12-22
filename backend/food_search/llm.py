@@ -14,7 +14,9 @@ from .config import (
     TELEGRAM_TOKEN, TG_API_HASH, TOP_K, TZ,
 )
 from .hours import has_hours, hours_rule, legacy_hours, open_status
-from .search import BKK1, KHMER_RE, PLACE_NAMES_KH, about_food, detect_lang, parse_query_filters, place_count
+from .search import (BKK1, EXTRA_SECTION, KHMER_RE, NEAR_ME_RE, PLACE_NAMES_KH, USER_LOCATION_RE, _compact,
+                     about_food, detect_lang, dish_keys, matching_dishes, menu_entries, menu_price_usd,
+                     normalize_text, parse_query_filters, place_count)
 
 log = logging.getLogger("food_search.llm")
 
@@ -711,6 +713,9 @@ def heuristic_plan(message, places) -> dict:
         return {"action": "chat", "query": "", "places": []}       # small talk, "I'm hungry", "write me a poem"
     if places is not None and len(places):
         picked = mentioned_places(message, places)
+        if NEAR_ME_RE.fullmatch(message.strip(" ?!.។")) or (
+                "distance" in asked_fields(message) and WHICH_SHOWN_RE.search(message)):
+            return {"action": "followup", "query": "", "places": picked}
         about_all = SUPERLATIVE_RE.search(message) or COMPARE_RE.search(message)       # "which one is cheapest?"
         if picked or ((FOLLOWUP_RE.search(message) or about_all) and not NEW_SEARCH_RE.search(message)):
             return {"action": "followup", "query": "", "places": picked}
@@ -844,7 +849,7 @@ def _plan(message, history, places, model_id) -> dict:
     else:
         if heuristic_plan(message, None)["action"] == "chat":
             return {"action": "chat", "query": "", "places": []}   # small talk / off-topic first ("weather today?")
-        if ANOTHER_RE.match(message):                # "another one?", "មួយទៀត?": another of the places shown
+        if ANOTHER_RE.match(message) or NEAR_ME_RE.fullmatch(message.strip(" ?!.។")):
             return {"action": "followup", "query": "", "places": []}
         flt = parse_query_filters(message)[1]
         if (not mentioned_places(message, places) and not POINTS_BACK_RE.search(message)
@@ -858,7 +863,8 @@ def _plan(message, history, places, model_id) -> dict:
         if quick["action"] == "chat" or (quick["action"] == "followup" and quick["places"]):
             return quick                             # obvious (a greeting, or "number 2" / a place's name): no AI call
         if quick["action"] == "followup" and (WHICH_RE.search(message) or SUPERLATIVE_RE.search(message)
-                                              or COMPARE_RE.search(message) or LIST_RE.search(message)):
+                                              or COMPARE_RE.search(message) or LIST_RE.search(message)
+                                              or NEAR_ME_RE.fullmatch(message.strip(" ?!.។"))):
             return quick                             # about all the places shown
         if quick["action"] == "followup":            # "is it open?" right after an answer about one place
             focus = focus_from_history(history, places)
@@ -960,6 +966,7 @@ FIELD_RES = {      # what a question can ask about a place (checked in this orde
     "delivery": r"\b(deliver|delivers|delivery|foodpanda|grab|grabfood|takeaway|take away|order online)\b|ដឹក|ដឹកជញ្ជូន|ផ្ញើ",
 }
 FIELD_RES = {k: re.compile(v, re.I) for k, v in FIELD_RES.items()}
+WHICH_SHOWN_RE = re.compile(r"\bwhich\s+(?:ones?\b|of\s+(?:these|those|them)\b)|មួយណា", re.I)
 DEFAULT_FIELDS = ["food", "area", "price", "hours", "distance"]      # "compare 1 and 2" without saying what
 COMPARE_RE = re.compile(r"\b(compare|comparison|vs\.?|versus|difference|differences|differ|side by side|table)\b|"
                         r"ប្រៀបធៀប|ខុសគ្នា|តារាង", re.I)
@@ -1020,14 +1027,15 @@ NO_DATA_TIPS = {
 
 def asked_fields(message) -> list:
     """The place details a question asks for, e.g. 'phone and hours?' -> ['hours', 'phone']."""
-    return [f for f, rx in FIELD_RES.items() if rx.search(message)]
+    return [f for f, rx in FIELD_RES.items()
+            if rx.search(message) or (f == "distance" and USER_LOCATION_RE.search(message))]
 
 
 def answer_shape(message, n_places, fields) -> str:
     """direct | list | table (see above). n_places = how many places the question is about."""
     if n_places >= 2 and COMPARE_RE.search(message):
         return "table"
-    if WHICH_RE.search(message) or n_places == 0:
+    if WHICH_RE.search(message) or SUPERLATIVE_RE.search(message) or NEAR_ME_RE.fullmatch(message.strip(" ?!.។")) or n_places == 0:
         return "direct"                       # "which one is open now?": the model picks and says why
     if "menu" in fields:
         return "list"
@@ -1043,13 +1051,63 @@ def _val(r, col):
     return "" if v is None or (isinstance(v, float) and np.isnan(v)) or str(v).strip().lower() == "nan" else v
 
 
+MENU_NAME_FIELDS = ("name_en", "name_kh", "name")
+MENU_DETAIL_PREFIX = re.compile(
+    r"^(?:please\s+)?(?:what(?:['’]s|\s+is)\s+(?:(?:in|on)\s+)?|"
+    r"(?:what\s+(?:are the\s+)?)?(?:ingredients|toppings)\s+(?:are\s+)?(?:in|of|on|for)\s+|"
+    r"tell me (?:more )?about\s+|describe\s+|(?:តើ\s*)?(?:សូម\s*)?(?:ប្រាប់ខ្ញុំអំពី|គ្រឿងផ្សំរបស់)\s*)"
+)
+MENU_DETAIL_SUFFIX = re.compile(
+    r"(?:\s+(?:what(?:['’]s|\s+is)\s+(?:it|this|that)|ingredients|toppings)|ជាអ្វី(?:ទៅ)?|មានគ្រឿងផ្សំអ្វីខ្លះ)$"
+)
+MENU_COPIED_PRICE = re.compile(r"\s*[—–-]?\s*\$\s*(\d+(?:\.\d{1,2})?)$")
+MENU_DESCRIPTION_MISSING = {
+    "en": "The menu data has no description for this item.",
+    "kh": "ទិន្នន័យម៉ឺនុយមិនមានការពិពណ៌នាសម្រាប់មុខម្ហូបនេះទេ។",
+}
+
+
 def menu_items(r) -> list:
-    raw = _val(r, "menu")
-    try:
-        items = json.loads(raw) if isinstance(raw, str) and raw.strip().startswith("[") else []
-    except ValueError:
-        return []
-    return [it for it in items if isinstance(it, dict) and (it.get("name_en") or it.get("name_kh") or it.get("name"))]
+    return [it for it in menu_entries(_val(r, "menu")) if any(it.get(f) for f in MENU_NAME_FIELDS)]
+
+
+def menu_description(item) -> str:
+    """Keep stored wording, with whitespace normalized for menu listings and replies."""
+    description = item.get("description")
+    return " ".join(description.split()) if isinstance(description, str) else ""
+
+
+def menu_item_answer(message, places, lang) -> str:
+    """Find the named product in the menus of the places shown, including price text copied from a menu."""
+    if places is None or places.empty or INJECTION_RE.search(message):
+        return ""
+    text = normalize_text(message).rstrip("?!.។？ ")
+    name, prefix = MENU_DETAIL_PREFIX.subn("", text, count=1)
+    name, suffix = MENU_DETAIL_SUFFIX.subn("", name, count=1)
+    price = MENU_COPIED_PRICE.search(name)
+    if not (prefix or suffix or price):
+        return ""
+    if price:
+        name = name[:price.start()]
+    name = name.strip(" \"'“”‘’")
+    names = {_compact(name), _compact(re.sub(r"^(the|a|an)\s+", "", name))} - {""}
+    if not names:
+        return ""
+
+    matches = [(row.name, item) for row in places.itertuples(index=False) for item in menu_items(row)
+               if any(_compact(item.get(field)) in names for field in MENU_NAME_FIELDS)]
+    if price:
+        priced = [(place, item) for place, item in matches if fmt_price(menu_price_usd(item)) == fmt_price(price[1])]
+        matches = priced or matches
+    details = {}
+    for place, item in matches:
+        line = menu_line(item, lang)
+        description = menu_description(item) or MENU_DESCRIPTION_MISSING[lang]
+        details.setdefault((line, description), place)
+    if len(details) == 1:
+        line, description = next(iter(details))
+        return f"**{line}**\n\n{description}"
+    return "\n\n".join(f"**{line} ({place})**\n{description}" for (line, description), place in details.items())
 
 
 def field_value(r, field, lang, hour_now) -> str:
@@ -1092,15 +1150,15 @@ def field_value(r, field, lang, hour_now) -> str:
     return ""
 
 
-def menu_line(item, lang) -> str:
+def menu_line(item, lang, with_description=False) -> str:
     name = (item.get("name_kh") if lang == "kh" else "") or item.get("name_en") or item.get("name_kh") or item.get("name")
-    from .search import menu_price_usd
     price = menu_price_usd(item)
     line = f"{name} — {fmt_price(price)}" if pd.notna(price) else str(name)
     if item.get("serving_hours"):
         label = "ម៉ោងមានម្ហូប" if lang == "kh" else "dish served"
         line += f" ({label} {item['serving_hours']})"
-    return line
+    description = menu_description(item) if with_description else ""
+    return f"{line} — {description}" if description else line
 
 
 def _cell(text) -> str:
@@ -1138,7 +1196,7 @@ def facts_answer(shape, fields, rows, numbers, lang, hour_now):
             other = [f"{L[f]}: {values[n][f]}" for f in fields if f != "menu" and values[n][f]]
             if other:
                 head += " — " + " · ".join(other)
-            blocks.append(head + ("\n" + "\n".join(f"- {menu_line(it, lang)}" for it in items[:12])
+            blocks.append(head + ("\n" + "\n".join(f"- {menu_line(it, lang, with_description=True)}" for it in items[:12])
                                   if items else f" — {L['menu_of']}: {L['unknown']}"))
         return "\n\n".join(blocks)
     if shape == "list":                       # the places that have it; the others in one line, not one each
@@ -1206,8 +1264,8 @@ FACT_TEXT = {
            "area": "{p} is in {v}.", "link": "{p}: {v}", "rating": "{p} is rated {v}.", "food": "{p} serves {v}.",
            "delivery": "Yes, {p} delivers: order on {v}.",
            "unknown": "Our data has no {what} for {p}.",
-           "no_location": "I don't know where you are yet. Share your location, or ask again with “near me”, and I'll "
-                          "give the distance.",
+           "no_location": "Share your location to compare the distances to these places.",
+           "no_map_locations": "Our data has no map coordinates for these places, so I can't compare their distances.",
            "no_xy": "Our data has no map location for {p}, so I can't tell the distance.",
            "try_page": " Their {link} may have it.", "try_phone": " You could call them: {phone}."},
     "kh": {"open_yes": "បាទ {p} កំពុងបើក ({v})។", "open_no": "ទេ {p} បិទហើយ។ ម៉ោងបើក៖ {v}។",
@@ -1216,7 +1274,8 @@ FACT_TEXT = {
            "area": "{p} នៅ {v}។", "link": "{p}៖ {v}", "rating": "{p} ទទួលបាន {v}។", "food": "{p} លក់ {v}។",
            "delivery": "បាទ {p} មានសេវាដឹកជញ្ជូន៖ កុម្ម៉ង់តាម {v}។",
            "unknown": "ទិន្នន័យរបស់យើងមិនមាន{what}សម្រាប់ {p} ទេ។",
-           "no_location": "ខ្ញុំមិនទាន់ដឹងថាអ្នកនៅឯណាទេ។ សូមចែករំលែកទីតាំង ឬសួរម្តងទៀតដោយថា “ជិតខ្ញុំ”។",
+           "no_location": "សូមចែករំលែកទីតាំងរបស់អ្នក ដើម្បីប្រៀបធៀបចម្ងាយទៅហាងទាំងនេះ។",
+           "no_map_locations": "ទិន្នន័យរបស់យើងមិនមានកូអរដោនេរបស់ហាងទាំងនេះទេ ដូច្នេះមិនអាចប្រៀបធៀបចម្ងាយបានទេ។",
            "no_xy": "ទិន្នន័យរបស់យើងមិនមានទីតាំងលើផែនទីសម្រាប់ {p} ទេ ដូច្នេះមិនអាចប្រាប់ចម្ងាយបាន។",
            "try_page": " {link} របស់ពួកគេប្រហែលជាមាន។", "try_phone": " អាចទូរស័ព្ទទៅ៖ {phone}។"},
 }
@@ -1234,7 +1293,8 @@ def fact_sentence(message, fields, n, r, lang, hour_now, places):
     f = fields[0]
     v = field_value(r, f, lang, hour_now)
     if f == "distance" and not v:
-        located = "distance_km" in places.columns and places["distance_km"].notna().any()
+        located = places.attrs.get("distance_origin_known") or (
+            "distance_km" in places and places["distance_km"].notna().any())
         return F["no_xy"].format(p=p) if located else F["no_location"]
     if f == "hours" and v:
         opened = open_status(r, hour_now)
@@ -1310,7 +1370,7 @@ def which_answer(message, fields, rows, numbers, lang, hour_now, places):
     if f == "distance":
         known = {n: _val(r, "distance_km") for n, r in zip(numbers, rows) if _val(r, "distance_km") != ""}
         if not known:
-            return FACT_TEXT[lang]["no_location"]
+            return FACT_TEXT[lang]["no_map_locations" if places.attrs.get("distance_origin_known") else "no_location"]
         best = min(known.values())
         win = [n for n, d in known.items() if d == best]
         text = W["distance"].format(w=named(win), be=be(win), v=field_value(rows[numbers.index(win[0])], f, lang, hour_now))
@@ -1378,7 +1438,40 @@ def menus_overview(rows, numbers, lang, hour_now) -> str:
     return "\n".join(lines) + "\n\n" + L["menu_full"].format(n=have[0][0])
 
 
-def answer_followup(message, history, places, numbers=None, model_id=None, now=None) -> dict:
+CHEAPEST_RE = re.compile(r"\bcheapest\b|ថោកជាងគេ", re.I)
+CHEAPEST_ITEM = {
+    "en": ("The lowest listed price is **{item}** at {place}.",
+           "The menus I found have no prices for the matching items."),
+    "kh": ("តម្លៃទាបបំផុតក្នុងម៉ឺនុយគឺ **{item}** នៅ {place}។",
+           "ម៉ឺនុយដែលខ្ញុំរកឃើញមិនមានតម្លៃសម្រាប់មុខម្ហូបដែលត្រូវគ្នាទេ។"),
+}
+
+
+def cheapest_menu_answer(last_query, rows, numbers, lang):
+    """Compare the products from the prior search using their listed menu prices."""
+    text, _ = parse_query_filters(last_query or "")
+    keys = dish_keys(text)
+    with_menu = "menu" in asked_fields(last_query or "")
+    matches = []
+    for n, row in zip(numbers, rows):
+        items = menu_items(row)
+        if with_menu:
+            items = [item for item in items if not EXTRA_SECTION.search(str(item.get("category") or ""))]
+        else:
+            items = matching_dishes(items, keys, k=None)
+        matches.extend((n, row.name, item) for item in items if not item.get("sold_out"))
+    if not matches:
+        return None
+    priced = [(menu_price_usd(item), n, place, item) for n, place, item in matches]
+    best = min((match for match in priced if match[0] > 0), key=lambda match: match[0], default=None)
+    lead, missing = CHEAPEST_ITEM[lang]
+    if best is None:
+        return missing, []
+    _, n, place, item = best
+    return lead.format(item=menu_line(item, lang), place=f"{n}. {place}"), [n]
+
+
+def answer_followup(message, history, places, numbers=None, model_id=None, now=None, last_query=None) -> dict:
     """Answers a question about places already shown, from their rows only (no new search), in the shape that fits
     the question (see 'answer shapes'). places = the rows shown last; numbers = which of them (1-based) it is about,
     [] = all. Returns {text, provider, model, label, numbers, shape}; provider 'facts' = built from the data, no model."""
@@ -1390,11 +1483,17 @@ def answer_followup(message, history, places, numbers=None, model_id=None, now=N
     picked = [rows[n - 1] for n in numbers]
     fields = asked_fields(message)
     shape = answer_shape(message, len(numbers), fields)
+    if fields == ["price"] and CHEAPEST_RE.search(message):
+        if cheapest := cheapest_menu_answer(last_query, picked, numbers, lang):
+            text, winners = cheapest
+            return {"text": text, "provider": "facts", "model": None, "label": None, "numbers": winners,
+                    "shape": "direct"}
     if "menu" in fields and not named and len(numbers) > 1 and not LIST_RE.search(message):
         # "do any of them have a menu?": which ones do, with a taste of each (16 Nov: it listed the 10 names again)
         text = menus_overview(picked, numbers, lang, hour)
         return {"text": text, "provider": "facts", "model": None, "label": None, "numbers": [], "shape": "list"}
-    if shape == "direct" and len(numbers) > 1 and (WHICH_RE.search(message) or SUPERLATIVE_RE.search(message)):
+    if shape == "direct" and (WHICH_RE.search(message) or SUPERLATIVE_RE.search(message)
+                              or NEAR_ME_RE.fullmatch(message.strip(" ?!.។"))):
         text = which_answer(message, fields, picked, numbers, lang, hour, places)
         if text:
             return {"text": text, "provider": "facts", "model": None, "label": None, "numbers": numbers,

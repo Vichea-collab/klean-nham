@@ -365,6 +365,13 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--t-xs);
 }
+.menu-dish-description {
+  margin: 2px 0 5px;
+  color: var(--muted);
+  font-size: var(--t-xs);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 .act {

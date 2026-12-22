@@ -84,10 +84,13 @@ export function PlaceCard({ place: p, rank }: { place: Place; rank: number }) {
           <span className="menu-heading">{t("menuTitle")}</span>
           <div className="menu-chips">
             {p.menu.map((dish, i) => (
-              <div key={i} className="menu-chip">
-                <span className="menu-dish-name">• {dish.name}</span>
-                <span className="menu-dish-dots" aria-hidden="true" />
-                {dish.price_usd > 0 && <span className="menu-dish-price">${dish.price_usd.toFixed(2)}</span>}
+              <div key={i}>
+                <div className="menu-chip">
+                  <span className="menu-dish-name">• {dish.name}</span>
+                  <span className="menu-dish-dots" aria-hidden="true" />
+                  {dish.price_usd > 0 && <span className="menu-dish-price">${dish.price_usd.toFixed(2)}</span>}
+                </div>
+                {dish.description?.trim() && <p className="menu-dish-description">{dish.description}</p>}
               </div>
             ))}
           </div>

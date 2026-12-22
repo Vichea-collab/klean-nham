@@ -25,7 +25,7 @@ from . import dishes, voice
 from .config import ADMIN_IDS, GOOGLE_MAPS_API_KEY, MAX_VOICE_MB, MAX_VOICE_SECONDS, RATE_LIMIT_PER_MIN, TZ, WEBAPP_URL
 from .hours import has_hours, open_status
 from .llm import (expand_search, CONTEXT_PLACES, DEFAULT_MODEL_ID, HISTORY_TURNS, MODELS, MODELS_BY_ID, NO_LLM, answer_followup, no_match,
-                  asked_fields, chat_reply, followup_origin, fmt_place_hours, fmt_price, menu_items, menu_line, plan_turn, safe_error,
+                  asked_fields, chat_reply, followup_origin, fmt_place_hours, fmt_price, menu_item_answer, menu_items, menu_line, plan_turn, safe_error,
                   search_answer, search_lead, unverified_note, is_more_request)
 from . import search as search_module
 from .search import (search_with_retry, detect_lang, dish_keys, geocode_place, haversine_km,
@@ -665,6 +665,11 @@ async def handle_text(message, context, query, speak=False):
         remember(context, "user", query)
         await send_more(message, context)
         return
+    if item_answer := menu_item_answer(query, shown, detect_lang(query)):
+        await send_followup_text(message, item_answer)
+        remember(context, "user", query)
+        remember(context, "assistant", item_answer)
+        return
     if dishes.recipe_intent(query, has_dish=bool(named or focus)):      # "how do I make it?", "how long?"
         remember(context, "user", query)
         await send_recipe_answer(message, context, query, named or focus)
@@ -694,13 +699,11 @@ async def handle_text(message, context, query, speak=False):
             shown.attrs["origin"] = landmark
         elif origin and origin != "me":
             shown.attrs["origin"] = origin                     # "how far is 2?" after "... near CADT": from CADT
-        out = await asyncio.to_thread(answer_followup, query, history, shown, plan["places"], model)
-        text = llm_to_telegram_html(out["text"])               # AI sentence, or a list / table built from the data
+        out = await asyncio.to_thread(answer_followup, query, history, shown, plan["places"], model,
+                                      last_query=context.user_data.get("last_query"))
         rows = list(shown.itertuples())                         # (a pandas Series' .name is its index, not the place)
         numbered = [(n, rows[n - 1]) for n in out["numbers"][:6]]
-        await message.reply_text(text, parse_mode=ParseMode.HTML,
-                                 reply_markup=InlineKeyboardMarkup(map_buttons(numbered)),
-                                        link_preview_options=LinkPreviewOptions(is_disabled=True))
+        await send_followup_text(message, out["text"], InlineKeyboardMarkup(map_buttons(numbered)))
         remember(context, "assistant", out["text"])
         return
 
@@ -841,6 +844,19 @@ async def photo_handler(update, context):
 
 
 TG_MAX_CHARS = 4000          # Telegram allows 4096 characters per message
+
+
+async def send_followup_text(message, answer, buttons=None):
+    """Keep each menu line intact when descriptions make a reply span multiple messages."""
+    options = {"parse_mode": ParseMode.HTML, "link_preview_options": LinkPreviewOptions(is_disabled=True)}
+    chunk = ""
+    for line in llm_to_telegram_html(answer).splitlines(keepends=True):
+        if chunk.strip() and len(chunk) + len(line) > TG_MAX_CHARS:
+            await message.reply_text(chunk.strip(), **options)
+            chunk = ""
+        chunk += line
+    if chunk.strip():
+        await message.reply_text(chunk.strip(), reply_markup=buttons, **options)
 
 
 async def send_dish(message, context, dish, with_buttons=True, lead=None, lang=None):

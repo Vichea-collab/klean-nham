@@ -46,6 +46,10 @@ const RECENT_MAX = 8;
 const HISTORY_MAX = 12;        // messages sent with each question (the server uses the last 12)
 const CONTEXT_MAX = 10;        // places a follow-up question can refer to ("number 7")
 
+const lastPlaceReply = (messages: Message[]) => [...messages].reverse().find(
+  (m): m is Extract<Message, { kind: "reply" }> =>
+    m.kind === "reply" && (m.data.kind === "search" || m.data.kind === "dish") && (m.data.results?.length ?? 0) > 0);
+
 /** What the assistant said, as plain text for the conversation history (names + numbers of the places shown). */
 function summary(data: ChatResponse): string {
   const places = (data.results ?? []).slice(0, 5)
@@ -161,12 +165,14 @@ export function useChat({
     }
   }, [speakReply]);
 
-  /** Asks the server (with the conversation so far); for "… near me" without a location, opens the location
-   *  sheet and then searches directly. */
-  const chatBody = useCallback((query: string) => ({
-    query, location: locationRef.current, model: modelRef.current, history: historyRef.current,
-    context_ids: contextIdsRef.current, last_query: lastQueryRef.current, dish_id: dishRef.current,
-  }), [modelRef]);
+  const chatBody = useCallback((query: string) => {
+    const last = lastPlaceReply(messagesRef.current);
+    const shown = last ? (last.data.numbers?.[0] ?? 1) - 1 + (last.shown ?? PLACE_PAGE) : PLACE_PAGE;
+    return {
+      query, location: locationRef.current, model: modelRef.current, history: historyRef.current,
+      context_ids: contextIdsRef.current.slice(0, shown), last_query: lastQueryRef.current, dish_id: dishRef.current,
+    };
+  }, [modelRef]);
 
   const ask = useCallback(
     async (query: string, first?: Promise<ChatResponse>) => {
@@ -178,10 +184,15 @@ export function useChat({
         setStatus("locating");
         const choice = await askLocation();
         setStatus("typing");
-        if (choice.kind === "place") searched = withPlace(searched, choice.place);
-        data = await api.chat({ query: searched, ...base, location: locationRef.current, direct: true,
-                                no_location: choice.kind === "skip" });
-        if (searched !== query) data = { ...data, search_query: searched };       // show what was searched
+        if (data.kind === "followup") {
+          data = await api.chat({ ...chatBody(query), no_location: choice.kind === "skip",
+                                  near_place: choice.kind === "place" ? choice.place : undefined });
+        } else {
+          if (choice.kind === "place") searched = withPlace(searched, choice.place);
+          data = await api.chat({ query: searched, ...base, location: locationRef.current, direct: true,
+                                  no_location: choice.kind === "skip" });
+          if (searched !== query) data = { ...data, search_query: searched };       // show what was searched
+        }
       } else if (data.search_query) {
         searched = data.search_query;
       }
@@ -199,9 +210,7 @@ export function useChat({
    *  after the ones already shown; that list ends where this one starts). Nothing left: says so. No list yet: false (the
    *  server answers: tell me what to look for first). */
   const showMore = useCallback((query: string): boolean => {
-    const source = [...messagesRef.current].reverse().find(
-      (m): m is Extract<Message, { kind: "reply" }> =>
-        m.kind === "reply" && (m.data.kind === "search" || m.data.kind === "dish") && (m.data.results?.length ?? 0) > 0);
+    const source = lastPlaceReply(messagesRef.current);
     if (!source) return false;
     const all = source.data.results ?? [];
     const numbers = source.data.numbers ?? all.map((_, i) => i + 1);
